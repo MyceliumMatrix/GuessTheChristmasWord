@@ -4,28 +4,26 @@ FROM python:3.11-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
-# Install necessary dependencies (gunicorn)
+# Install dependencies and Gunicorn
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt && \
-    pip install gunicorn flask_cors
+    pip install --no-cache-dir gunicorn flask-cors
 
-# Copy application files
-COPY app.py templates/ scores.json .
-# If scores.json doesn't exist yet, create it here to avoid empty container errors
-#RUN touch scores.json
+# Copy application files (keep templates/ in its own directory)
+COPY app.py scores.json .
+COPY templates/ ./templates/
 
-# Expose the port Gunicorn will listen on (Internal)
-EXPOSE 5000
+# Create a non-root user on Debian-based python:3.11-slim
+RUN addgroup --gid 1000 appgroup && \
+    adduser --uid 1000 --gid 1000 --shell /usr/sbin/nologin --disabled-password --gecos "" appuser
 
-# Set up permissions for non-root user if needed (optional but good practice)
-RUN addgroup -g 1000 -S appgroup && \
-    adduser -u 1000 -s /bin/false -G appgroup appuser
-
-# Change ownership to ensure score persistence works correctly
+# Ensure score persistence works for the non-root user
 RUN chown -R appuser:appgroup /app
 
 USER appuser
 
-# Run the app with Gunicorn (Binding to 127.0.0.1 for tunnel security)
-CMD ["gunicorn", "--bind", "127.0.0.1:5000", "--workers", "4", "app:app"]
+EXPOSE 5000
+
+# Bind to 0.0.0.0 inside the container so mapped ports/tunnels can reach Gunicorn
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "app:app"]
