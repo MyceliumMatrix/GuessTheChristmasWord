@@ -11,7 +11,8 @@ RUN pip install --no-cache-dir -r requirements.txt && \
     pip install --no-cache-dir gunicorn flask-cors
 
 # Copy application files (keep templates/ in its own directory)
-COPY app.py scores.json .
+COPY app.py .
+COPY data/ ./data/
 COPY templates/ ./templates/
 
 # Create a non-root user on Debian-based python:3.11-slim
