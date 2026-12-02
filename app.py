@@ -12,7 +12,8 @@ from flask import Flask, jsonify, render_template, request
 
 BASE_DIR = Path(__file__).resolve().parent
 TEMPLATE_DIR = BASE_DIR / "templates"
-SCORES_FILE = BASE_DIR / "scores.json"
+DATA_DIR = BASE_DIR / "data"
+SCORES_FILE = DATA_DIR / "scores.json"
 FILE_LOCK = threading.Lock()
 
 app = Flask(__name__, template_folder=str(TEMPLATE_DIR))
@@ -39,6 +40,7 @@ def load_scores() -> list[dict]:
 
 
 def save_scores_atomic(entries: list[dict]) -> None:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
     tmp_file = SCORES_FILE.with_suffix(".json.tmp")
     tmp_file.write_text(json.dumps(entries, indent=2), encoding="utf-8")
     tmp_file.replace(SCORES_FILE)
