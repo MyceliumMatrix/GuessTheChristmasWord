@@ -8,16 +8,21 @@ import threading
 from datetime import datetime
 from pathlib import Path
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, jsonify, render_template, request, send_from_directory
 
 BASE_DIR = Path(__file__).resolve().parent
 TEMPLATE_DIR = BASE_DIR / "templates"
 DATA_DIR = BASE_DIR / "data"
 SCORES_FILE = DATA_DIR / "scores.json"
+MUSIC_DIR = TEMPLATE_DIR / "holiday-music"
 FILE_LOCK = threading.Lock()
 
 app = Flask(__name__, template_folder=str(TEMPLATE_DIR))
 CORS(app)
+
+@app.get("/holiday-music/<path:filename>")
+def serve_holiday_music(filename: str):
+    return send_from_directory(MUSIC_DIR, filename)
 
 def holiday_tag(dt: datetime) -> str:
     if dt.month == 12 and dt.day == 24:
