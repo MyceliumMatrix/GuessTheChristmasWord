@@ -585,116 +585,163 @@
     }
 
     /* =========================================================================
-       3. SYNTHESIZED HOLIDAY SOUNDTRACK & SFX (Web Audio API — zero external MP3s)
-       ========================================================================= */
-    class HolidayAudioEngine {
-      constructor() {
-        this.ctx = null;
-        this.musicOn = true;
-        this.loopTimer = null;
-        this.noteIndex = 0;
-        // Gentle bell melody notes (frequencies in Hz) - inspired by winter chimes
-        this.melody = [
-          659.25, 659.25, 659.25, 0,
-          659.25, 659.25, 659.25, 0,
-          659.25, 783.99, 523.25, 587.33,
-          659.25, 0, 0, 0,
-          698.46, 698.46, 698.46, 698.46,
-          698.46, 659.25, 659.25, 659.25,
-          659.25, 587.33, 587.33, 659.25,
-          587.33, 0, 783.99, 0
-        ];
+   3. HOLIDAY SOUNDTRACK (External Shuffle Playlist) & SYNTHESIZED SFX & fisher yates shuffle!
+   ========================================================================= */
+const HOLIDAY_MUSIC_CONFIG = {
+  folderPath: "./holiday-music/", // Separate folder path relative to your game HTML
+  tracks: [
+    "Brenda_Lee_-_Rockin_Around_The_Christmas_Tree_Official_Music_Video.flac",
+    "Frank_Sinatra_-_Have_Yourself_A_Merry_Little_Christmas_Official_Video.flac",
+    "jose-feliciano-feliz-navidad-official-audio-204-cp-3.flac",
+    "the-grinch-you-re-a-mean-one-mr-grinch-lyric-video-illumination-tbhmly.flac"
+    // Add or rename your audio files (.mp3, .ogg, .wav) here
+  ],
+  musicVolume: 0.35 // 0.0 to 1.0
+};
+
+class HolidayAudioEngine {
+  constructor(config = HOLIDAY_MUSIC_CONFIG) {
+    this.ctx = null;
+    this.musicOn = true;
+    this.folderPath = config.folderPath.endsWith("/")
+      ? config.folderPath
+      : `${config.folderPath}/`;
+    this.tracks = [...config.tracks];
+    this.musicVolume = config.musicVolume;
+
+    this.shuffleQueue = [];
+    this.currentTrackIndex = -1;
+    this.bgmAudio = new Audio();
+    this.bgmAudio.loop = false; // Handled manually so each track shuffles next
+    this.bgmAudio.volume = this.musicVolume;
+    this.bgmAudio.preload = "auto";
+
+    this.bgmAudio.addEventListener("ended", () => {
+      if (this.musicOn) {
+        this.playNextShuffledTrack();
       }
+    });
 
-      ensureContext() {
-        if (!this.ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) {
-            this.ctx = new AudioCtx();
-          }
-        }
-        if (this.ctx && this.ctx.state === "suspended") {
-          this.ctx.resume().catch(() => {});
-        }
-        return this.ctx;
+    this.bgmAudio.addEventListener("error", () => {
+      // Skip missing/unplayable files gracefully if a track fails to load
+      if (this.musicOn && this.shuffleQueue.length > 0) {
+        this.playNextShuffledTrack();
       }
+    });
+  }
 
-      playTone(freq, duration = 0.28, volume = 0.045, type = "sine") {
-        if (!this.musicOn || !freq) return;
-        const ctx = this.ensureContext();
-        if (!ctx) return;
-
-        try {
-          const now = ctx.currentTime;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, now);
-
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-
-          osc.start(now);
-          osc.stop(now + duration + 0.02);
-        } catch (e) {
-          // Safe fallback if audio is blocked
-        }
-      }
-
-      playSfx(kind) {
-        if (!this.musicOn) return;
-        if (kind === "correct") {
-          this.playTone(587.33, 0.14, 0.055, "triangle");
-          setTimeout(() => this.playTone(880, 0.2, 0.055, "triangle"), 75);
-        } else if (kind === "miss") {
-          this.playTone(233.08, 0.22, 0.055, "sawtooth");
-        } else if (kind === "win") {
-          [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
-            setTimeout(() => this.playTone(f, 0.28, 0.06, "triangle"), idx * 95);
-          });
-        } else if (kind === "lose") {
-          [392.0, 349.23, 311.13, 261.63].forEach((f, idx) => {
-            setTimeout(() => this.playTone(f, 0.25, 0.05, "sine"), idx * 120);
-          });
-        }
-      }
-
-      startLoop() {
-        this.stopLoop();
-        if (!this.musicOn) return;
-        this.loopTimer = setInterval(() => {
-          if (!this.musicOn) return;
-          const note = this.melody[this.noteIndex % this.melody.length];
-          this.noteIndex += 1;
-          if (note) {
-            this.playTone(note, 0.36, 0.024, "sine");
-          }
-        }, 420);
-      }
-
-      stopLoop() {
-        if (this.loopTimer) {
-          clearInterval(this.loopTimer);
-          this.loopTimer = null;
-        }
-      }
-
-      toggle() {
-        this.musicOn = !this.musicOn;
-        if (this.musicOn) {
-          this.ensureContext();
-          this.startLoop();
-          this.playTone(783.99, 0.18, 0.045, "triangle");
-        } else {
-          this.stopLoop();
-        }
-        return this.musicOn;
+  ensureContext() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        this.ctx = new AudioCtx();
       }
     }
+    if (this.ctx && this.ctx.state === "suspended") {
+      this.ctx.resume().catch(() => {});
+    }
+    return this.ctx;
+  }
+
+  // Fisher-Yates shuffle so tracks play randomly without immediate repeats
+  buildShuffleQueue(excludeIndex = -1) {
+    const indices = this.tracks.map((_, i) => i);
+    for (let i = indices.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [indices[i], indices[j]] = [indices[j], indices[i]];
+    }
+    if (indices.length > 1 && indices[0] === excludeIndex) {
+      [indices[0], indices[1]] = [indices[1], indices[0]];
+    }
+    this.shuffleQueue = indices;
+  }
+
+  playNextShuffledTrack() {
+    if (!this.musicOn || this.tracks.length === 0) return;
+
+    if (this.shuffleQueue.length === 0) {
+      this.buildShuffleQueue(this.currentTrackIndex);
+    }
+
+    const nextIndex = this.shuffleQueue.shift();
+    this.currentTrackIndex = nextIndex;
+    this.bgmAudio.src = `${this.folderPath}${encodeURIComponent(this.tracks[nextIndex])}`;
+    this.bgmAudio.volume = this.musicVolume;
+    this.bgmAudio.play().catch(() => {
+      // Autoplay may wait until the player's first click/keypress
+    });
+  }
+
+  playTone(freq, duration = 0.28, volume = 0.045, type = "sine") {
+    if (!this.musicOn || !freq) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    try {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    } catch (e) {
+      // Safe fallback if audio is blocked
+    }
+  }
+
+  playSfx(kind) {
+    if (!this.musicOn) return;
+    if (kind === "correct") {
+      this.playTone(587.33, 0.14, 0.055, "triangle");
+      setTimeout(() => this.playTone(880, 0.2, 0.055, "triangle"), 75);
+    } else if (kind === "miss") {
+      this.playTone(233.08, 0.22, 0.055, "sawtooth");
+    } else if (kind === "win") {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+        setTimeout(() => this.playTone(f, 0.28, 0.06, "triangle"), idx * 95);
+      });
+    } else if (kind === "lose") {
+      [392.0, 349.23, 311.13, 261.63].forEach((f, idx) => {
+        setTimeout(() => this.playTone(f, 0.25, 0.05, "sine"), idx * 120);
+      });
+    }
+  }
+
+  startLoop() {
+    if (!this.musicOn) return;
+    // Start a fresh shuffled track if nothing is currently loaded or paused
+    if (!this.bgmAudio.src || this.bgmAudio.ended) {
+      this.playNextShuffledTrack();
+    } else {
+      this.bgmAudio.play().catch(() => {});
+    }
+  }
+
+  stopLoop() {
+    this.bgmAudio.pause();
+  }
+
+  toggle() {
+    this.musicOn = !this.musicOn;
+    if (this.musicOn) {
+      this.ensureContext();
+      this.startLoop();
+      this.playTone(783.99, 0.18, 0.045, "triangle");
+    } else {
+      this.stopLoop();
+    }
+    return this.musicOn;
+  }
+}
 
     /* =========================================================================
        4. SNOW & CELEBRATION CONFETTI CANVAS
