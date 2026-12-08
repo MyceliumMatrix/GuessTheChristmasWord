@@ -550,6 +550,50 @@
     </div>
   </button>
 
+  <!-- EASTER EGG MEME / GIF MODAL -->
+  <div id="easter-egg-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-4">
+    <div class="card-enter w-full max-w-md rounded-3xl bg-[#102b28] border-2 border-[#f6c257] shadow-2xl overflow-hidden text-center p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <span id="ee-badge" class="inline-flex items-center gap-1.5 rounded-full bg-[#be3a3e] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#fff4da]">
+          🎁 Easter Egg Unlocked!
+        </span>
+        <button
+          id="close-ee-btn"
+          type="button"
+          class="tactile-btn rounded-xl bg-[#173a33] hover:bg-[#be3a3e] text-[#fff4da] px-3 py-1 text-sm font-bold cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <h3 id="ee-title" class="font-festive text-2xl font-extrabold text-[#f6c257]">
+        Holiday Legend!
+      </h3>
+
+      <!-- Local GIF / Meme Image -->
+      <div class="rounded-2xl overflow-hidden bg-[#081819] border border-[#4c7052]/60 flex items-center justify-center min-h-[180px]">
+        <img
+          id="ee-media"
+          src=""
+          alt="Holiday Easter Egg Meme"
+          class="w-full max-h-64 object-contain"
+        />
+      </div>
+
+      <p id="ee-caption" class="text-sm text-[#fff4da] font-medium">
+        You unlocked a secret holiday meme!
+      </p>
+
+      <button
+        id="ee-continue-btn"
+        type="button"
+        class="tactile-btn w-full rounded-xl bg-[#49a674] hover:bg-[#57ba84] text-[#081819] font-bold py-2.5 text-sm shadow cursor-pointer"
+      >
+        Keep Playing ▶
+      </button>
+    </div>
+  </div>
+
   <script>
     /* =========================================================================
        1. WORD BANK (Preserves all original Pygame words/hints + festive extras)
@@ -800,6 +844,69 @@
       "Rudolph", "Ginger Snap", "North Star", "Holly Berry",
       "Frosty Pal", "Sugar Plum"
     ];
+
+         // gifs  
+
+      /* =========================================================================
+       EASTER EGGS CONFIG (Word triggers + Win Streak triggers)
+       ========================================================================= */
+    const EASTER_EGGS = {
+      folderPath: "./memes/",
+      // Triggered when a player guesses one of these exact words:
+      words: {
+        KEVIN: {
+          badge: "😱 Home Alone Classic",
+          title: "KEVIN!!",
+          file: "kevin-scream.gif",
+          caption: "When you realize you forgot to put the turkey in the oven."
+        },
+        BUDDY: {
+          badge: "🍝 North Pole Diet",
+          title: "SANTA! I KNOW HIM!",
+          file: "buddy-elf.gif",
+          caption: "Remember the four main food groups: candy, candy canes, candy corns, and syrup."
+        },
+        GRINCH: {
+          badge: "💚 Whoville Alert",
+          title: "You're a Mean One!",
+          file: "grinch-smile.gif",
+          caption: "Your heart just grew three sizes."
+        },
+        WINTERTIRES: {
+          badge: "🇨🇦 Canadian Survival",
+          title: "Grip Unlocked!",
+          file: "winter-tires.gif",
+          caption: "Ready for black ice, slush, and a 4 AM snowplow windrow."
+        },
+        TIMHORTONS: {
+          badge: "☕ Double-Double",
+          title: "True Canadian Mode",
+          file: "timmies.gif",
+          caption: "Warming up the car with a remote starter and a holiday cup."
+        },
+        ELFONASHELF: {
+          badge: "🧝 Sneaky Scout",
+          title: "He's Watching...",
+          file: "elf-shelf.gif",
+          caption: "Don't forget to click the little guy hiding on your screen for bonus points!"
+        }
+      },
+      // Triggered when a player reaches these exact win streaks:
+      streaks: {
+        3: {
+          badge: "🔥 3-Win Streak!",
+          title: "Hat Trick!",
+          file: "streak-3.gif",
+          caption: "Three words in a row without losing—you're on fire!"
+        },
+        5: {
+          badge: "👑 5-Win Streak!",
+          title: "Unstoppable Holiday Genius!",
+          file: "streak-5.gif",
+          caption: "Five straight wins! Santa is taking notes."
+        }
+      }
+    };
 
     /* =========================================================================
        2. LEADERBOARD & PERSISTENCE (Local + optional Cloud hooks)
@@ -1166,6 +1273,8 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
         this.difficulty = "Easy";
         this.score = 0;
         this.wins = 0;
+        this.streak = 0;
+        this.unlockedEggs = new Set();
         this.maxMisses = 6;
         this.misses = 0;
         this.guessed = new Set();
@@ -1265,6 +1374,13 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
           this.playerName = cleaned || "Holiday Guest";
           this.headerPlayerName.textContent = this.playerName;
           this.hudPlayer.textContent = this.playerName;
+
+          this.eeModal = document.getElementById("easter-egg-modal");
+        document.getElementById("close-ee-btn").addEventListener("click", () => this.closeEasterEgg());
+        document.getElementById("ee-continue-btn").addEventListener("click", () => this.closeEasterEgg());
+        this.eeModal.addEventListener("click", (e) => {
+          if (e.target === this.eeModal) this.closeEasterEgg();
+        });
         });
 
         document.getElementById("quick-name-btn").addEventListener("click", () => {
@@ -1517,7 +1633,7 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
 
         if (this.word.includes(letter)) {
           if (btn) btn.classList.add("bg-[#49a674]/30", "border-[#49a674]");
-          this.statusMessage.textContent = "Nice one! That's in the word.";
+          this.statusMessage.textContent = "hell ya! That's in the word.";
           this.statusMessage.className = "mt-3 text-sm sm:text-base font-semibold text-[#49a674] min-h-[1.5rem]";
           this.audio.playSfx("correct");
         } else {
@@ -1546,6 +1662,7 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
           this.roundEndPanel.classList.remove("hidden");
         } else if (this.misses >= this.maxMisses) {
           this.roundState = "lost";
+          this.streak = 0;
           this.statusMessage.textContent = `The word was "${this.word}". Better luck on the next one!`;
           this.statusMessage.className = "mt-3 text-sm sm:text-base font-bold text-[#be3a3e] min-h-[1.5rem]";
           this.audio.playSfx("lose");
@@ -1554,6 +1671,9 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
 
         this.updateHud();
         this.renderWordAndChances();
+
+        this.streak += 1;
+          this.checkEasterEgg(this.word, this.streak);
       }
 
     async recordScoreToLeaderboard(silentAutoSave = false) {
@@ -1711,6 +1831,7 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
           .join("");
       }
 
+// elf on a shelf script
          placeShelfElf() {
         const elf = document.getElementById("shelf-elf");
         if (!elf) return;
@@ -1742,7 +1863,7 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
           "🎄 Sneaky! You spotted the Elf on the Shelf! (+5 bonus pts)",
           "🍪 I'm only here for the Christmas cookies! (+5 bonus pts)"
         ];
-
+        
         elf.addEventListener("click", () => {
           this.audio.playSfx("correct");
           if (!foundAlready) {
@@ -1756,6 +1877,40 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
             this.showToast("🧝 I'll pick a new hiding spot next time you open the game!");
           }
         });
+      }
+
+    checkEasterEgg(word, streak) {
+        const wordKey = `word:${word}`;
+        const streakKey = `streak:${streak}`;
+
+        let egg = null;
+        if (EASTER_EGGS.words[word] && !this.unlockedEggs.has(wordKey)) {
+          egg = EASTER_EGGS.words[word];
+          this.unlockedEggs.add(wordKey);
+        } else if (EASTER_EGGS.streaks[streak] && !this.unlockedEggs.has(streakKey)) {
+          egg = EASTER_EGGS.streaks[streak];
+          this.unlockedEggs.add(streakKey);
+        }
+
+        if (!egg) return;
+
+        document.getElementById("ee-badge").textContent = egg.badge;
+        document.getElementById("ee-title").textContent = egg.title;
+        document.getElementById("ee-caption").textContent = egg.caption;
+
+        const img = document.getElementById("ee-media");
+        const folder = EASTER_EGGS.folderPath.endsWith("/")
+          ? EASTER_EGGS.folderPath
+          : `${EASTER_EGGS.folderPath}/`;
+        img.src = `${folder}${encodeURIComponent(egg.file)}`;
+
+        this.eeModal.classList.remove("hidden");
+        this.eeModal.classList.add("flex");
+      }
+
+      closeEasterEgg() {
+        this.eeModal.classList.add("hidden");
+        this.eeModal.classList.remove("flex");
       }
 
       escapeHtml(str) {
