@@ -835,7 +835,7 @@
     ["SILENTNIGHT", "An 1818 Austrian carol originally written in German as Stille Nacht."],
     ["AULDLANGSYNE", "The traditional Scottish poem sung at midnight on New Year's Eve."],
     ["MULLINGSPICES", "Cinnamon, cloves, and star anise simmered in hot cider or wine."],
-    ["GINGERSNAPS", "Crisp molasses-and-spice cookies rolled in coarse sugar before baking."]
+    ["GINGERSNAPS", "Crisp molasses-and-spice cookies rolled in coarse sugar before baking."],
     ["MANGOTREE", "A tropical tree often decorated in place of a pine for Christmas in India."],
   ]
 };
@@ -900,7 +900,7 @@
         MANGOTREE: {
           badge: "📦 Temu PineTree Special",
           title: "ORDERED A XMAS TREE ON TEMU, GOT A FRUIT SALAD",
-          file: "Christmas In India GIF.gif",
+          file: "merry-christmas-india.gif",
           caption: "Santa took one bite of the ghost-pepper vindaloo left by the fireplace and melted half the North Pole before finding the mango tree."
         },
       },
@@ -915,7 +915,7 @@
         "Merry Christmas GIF by Tailgating Challenge.gif",
         "india-christmas-tree.gif",
         "miko.gif",
-        
+
       ],
       streakMilestones: {
         3: {
@@ -1333,7 +1333,7 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
         this.headerPlayerName = document.getElementById("header-player-name");
         this.menuBestScore = document.getElementById("menu-best-score");
         this.menuTopScores = document.getElementById("menu-top-scores");
-
+        this.eeModal = document.getElementById("easter-egg-modal");
         this.hudPlayer = document.getElementById("hud-player");
         this.hudDay = document.getElementById("hud-day");
         this.hudDiff = document.getElementById("hud-diff");
@@ -1405,7 +1405,7 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
           this.headerPlayerName.textContent = this.playerName;
           this.hudPlayer.textContent = this.playerName;
 
-          this.eeModal = document.getElementById("easter-egg-modal");
+        
         document.getElementById("close-ee-btn").addEventListener("click", () => this.closeEasterEgg());
         document.getElementById("ee-continue-btn").addEventListener("click", () => this.closeEasterEgg());
         this.eeModal.addEventListener("click", (e) => {
@@ -1683,6 +1683,7 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
           const pointsEarned = 10 + (this.maxMisses - this.misses) * 2;
           this.score += pointsEarned;
           this.wins += 1;
+          this.streak += 1;
           this.statusMessage.textContent = `HO HO HO! You got "${this.word}" (+${pointsEarned} pts) 🎉`;
           this.statusMessage.className = "mt-3 text-sm sm:text-base font-bold text-[#f6c257] min-h-[1.5rem]";
           this.fx.burstConfetti();
@@ -1690,6 +1691,7 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
           // Automatically save score once on win so friends always see progress
           this.recordScoreToLeaderboard(true);
           this.roundEndPanel.classList.remove("hidden");
+           this.checkEasterEgg(this.word, this.streak);
         } else if (this.misses >= this.maxMisses) {
           this.roundState = "lost";
           this.streak = 0;
@@ -1701,9 +1703,6 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
 
         this.updateHud();
         this.renderWordAndChances();
-
-        this.streak += 1;
-          this.checkEasterEgg(this.word, this.streak);
       }
 
     async recordScoreToLeaderboard(silentAutoSave = false) {
