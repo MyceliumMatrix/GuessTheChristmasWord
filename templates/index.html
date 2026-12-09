@@ -802,7 +802,7 @@
     ["REMOTESTARTER", "A key-fob feature that warms up a frozen car cabin from inside the house."],
     ["SNOWSHOEING", "Walking across deep ungroomed snow using wide webbed frames on your boots."],
     ["CROSSCOUNTRY", "Nordic skiing across flat or rolling trails rather than down chairlift slopes."],
-    ["ICEISHING", "Drilling a hole through a frozen lake to drop a line inside a heated hut."],
+    ["ICEFISHING", "Drilling a hole through a frozen lake to drop a line inside a heated hut."],
     ["CANADAGOOSE", "A heavy-duty parka brand famous for surviving extreme Arctic temperatures."],
     ["TIMHORTONS", "The Canadian coffee stop where roll-up rims and holiday cups mark winter commutes."],
     ["SANTAPARADE", "An annual city procession of floats ending with Santa's arrival before December."],
@@ -836,6 +836,7 @@
     ["AULDLANGSYNE", "The traditional Scottish poem sung at midnight on New Year's Eve."],
     ["MULLINGSPICES", "Cinnamon, cloves, and star anise simmered in hot cider or wine."],
     ["GINGERSNAPS", "Crisp molasses-and-spice cookies rolled in coarse sugar before baking."]
+    ["MANGOTREE", "A tropical tree often decorated in place of a pine for Christmas in India."],
   ]
 };
 
@@ -889,23 +890,50 @@
           title: "He's Watching...",
           file: "elf-shelf.gif",
           caption: "Don't forget to click the little guy hiding on your screen for bonus points!"
-        }
+        },
+         ICEFISHING: {
+          badge: "is it a nibble or a byte?",
+          title: "SOMETHING'S FISHY... (AND IT'S YOUR STREAK)",
+          file: "Fishing On Ice GIF by Karl's Bait & Tackle.gif",
+          caption: "No idea how fish got into the North Pole, but they're vibing harder than the elves!"
+        },
+        MANGOTREE: {
+          badge: "📦 Temu PineTree Special",
+          title: "ORDERED A XMAS TREE ON TEMU, GOT A FRUIT SALAD",
+          file: "Christmas In India GIF.gif",
+          caption: "Santa took one bite of the ghost-pepper vindaloo left by the fireplace and melted half the North Pole before finding the mango tree."
+        },
       },
-      // Triggered when a player reaches these exact win streaks:
-      streaks: {
+
+      // Any GIFs in streakPool can be drawn via Fisher-Yates on streak milestones
+      streakPool: [
+        "MerryChristmasTittys.gif",
+        "streak-3.gif",
+        "streak-5.gif",
+        "Santa Claus Christmas GIF.gif",
+        "Merry Christmas Dog GIF by Sou Eu Na Vida.gif",
+        "Merry Christmas GIF by Tailgating Challenge.gif",
+        "india-christmas-tree.gif",
+        "miko.gif",
+        
+      ],
+      streakMilestones: {
         3: {
-          badge: "🔥 3-Win Streak!",
-          title: "Hat Trick!",
-          file: "streak-3.gif",
-          caption: "Three words in a row without losing—you're on fire!"
+          badge: "🔥 3-Word Streak!",
+          title: "Three Words in a Row!",
+          caption: "Three full words solved back-to-back—holiday momentum is rolling!"
         },
         5: {
-          badge: "👑 5-Win Streak!",
-          title: "Unstoppable Holiday Genius!",
-          file: "streak-5.gif",
-          caption: "Five straight wins! Santa is taking notes."
+          badge: "👑 5-Word Streak!",
+          title: "Five Words in a Row!",
+          caption: "Five straight wins! Nobody at the table can touch this run."
+        },
+        10: {
+          badge: "🏆 10-Word Streak!",
+          title: "Ten Words in a Row — Unstoppable!",
+          caption: "Ten in a row! You got the sleigh keys! Santa's not even breathalyzing for eggnog limits."
         }
-      }
+      },
     };
 
     /* =========================================================================
@@ -1274,6 +1302,8 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
         this.score = 0;
         this.wins = 0;
         this.streak = 0;
+        this.streakGifQueue = [];
+        this.lastStreakGif = "";
         this.unlockedEggs = new Set();
         this.maxMisses = 6;
         this.misses = 0;
@@ -1879,35 +1909,66 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
         });
       }
 
-    checkEasterEgg(word, streak) {
-        const wordKey = `word:${word}`;
-        const streakKey = `streak:${streak}`;
+    pickNextStreakGif() {
+        const pool = Array.isArray(EASTER_EGGS.streakPool) ? EASTER_EGGS.streakPool : [];
+        if (pool.length === 0) return "";
 
-        let egg = null;
-        if (EASTER_EGGS.words[word] && !this.unlockedEggs.has(wordKey)) {
-          egg = EASTER_EGGS.words[word];
-          this.unlockedEggs.add(wordKey);
-        } else if (EASTER_EGGS.streaks[streak] && !this.unlockedEggs.has(streakKey)) {
-          egg = EASTER_EGGS.streaks[streak];
-          this.unlockedEggs.add(streakKey);
+        if (this.streakGifQueue.length === 0) {
+          const copy = [...pool];
+          for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+          }
+          if (copy.length > 1 && copy[0] === this.lastStreakGif) {
+            [copy[0], copy[1]] = [copy[1], copy[0]];
+          }
+          this.streakGifQueue = copy;
         }
 
-        if (!egg) return;
+        const chosen = this.streakGifQueue.shift();
+        this.lastStreakGif = chosen;
+        return chosen;
+      }
 
-        document.getElementById("ee-badge").textContent = egg.badge;
-        document.getElementById("ee-title").textContent = egg.title;
-        document.getElementById("ee-caption").textContent = egg.caption;
+    checkEasterEgg(word, streak) {
+        const wordKey = `word:${word}`;
+
+        let badge = "";
+        let title = "";
+        let caption = "";
+        let file = "";
+
+        if (EASTER_EGGS.words[word] && !this.unlockedEggs.has(wordKey)) {
+          const egg = EASTER_EGGS.words[word];
+          this.unlockedEggs.add(wordKey);
+          badge = egg.badge;
+          title = egg.title;
+          caption = egg.caption;
+          file = egg.file;
+        } else if (EASTER_EGGS.streakMilestones?.[streak]) {
+          file = this.pickNextStreakGif();
+          if (!file) return;
+          const milestone = EASTER_EGGS.streakMilestones[streak];
+          badge = milestone.badge;
+          title = milestone.title;
+          caption = milestone.caption;
+        }
+
+        if (!file) return;
+
+        document.getElementById("ee-badge").textContent = badge;
+        document.getElementById("ee-title").textContent = title;
+        document.getElementById("ee-caption").textContent = caption;
 
         const img = document.getElementById("ee-media");
         const folder = EASTER_EGGS.folderPath.endsWith("/")
           ? EASTER_EGGS.folderPath
           : `${EASTER_EGGS.folderPath}/`;
-        img.src = `${folder}${encodeURIComponent(egg.file)}`;
+        img.src = `${folder}${encodeURIComponent(file)}`;
 
         this.eeModal.classList.remove("hidden");
         this.eeModal.classList.add("flex");
       }
-
       closeEasterEgg() {
         this.eeModal.classList.add("hidden");
         this.eeModal.classList.remove("flex");
