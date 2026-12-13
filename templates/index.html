@@ -598,8 +598,9 @@
     /* =========================================================================
        1. WORD BANK (Preserves all original Pygame words/hints + festive extras)
        ========================================================================= */
-    const WORDS = {
+   const WORDS = {
   Easy: [
+    // --- ORIGINAL EASY WORDS (70) ---
     ["SANTA", "The jolly gift-giver in a red suit."],
     ["ELF", "A little helper at the North Pole."],
     ["STAR", "It shines at the top of a tree."],
@@ -669,9 +670,227 @@
     ["MALL", "A crowded shopping center in December with long lineups."],
     ["SALE", "Red discount signs that take over stores on December 26."],
     ["CASH", "Folded bills tucked inside a card from a relative."],
-    ["LIST", "A written record checked twice before December 25."]
+    ["LIST", "A written record checked twice before December 25."],
+
+    // --- EXPANDED EASY WORDS (OWLS, SLOTHS & HOLIDAY EXTRAS) ---
+    ["OWL", "A wide-eyed night bird staying up to spot Santa's sleigh."],
+    ["OWLS", "Feathered night-shift lookouts perched in snowy pines."],
+    ["HOOT", "The soft midnight sound an owl makes as reindeer fly overhead."],
+    ["SLOTH", "A sleepy tree-hugger taking all December to unwrap one present."],
+    ["SLOTHS", "Slow-motion holiday helpers still hanging lights in February."],
+    ["SLOW", "The exact pace of a sloth trying to wrap a candy cane."],
+    ["CLAW", "What a Christmas sloth uses to grip a sparkly tree branch."],
+    ["PERCH", "A snowy evergreen branch where a winter owl keeps watch."],
+    ["CIDER", "Warm spiced apple drink served in mugs on cold nights."],
+    ["FUDGE", "Rich chocolate squares cut from a festive baking pan."],
+    ["HEARTH", "The stone floor or ledge in front of a warm fireplace."],
+    ["GALE", "Strong winter wind blowing snow sideways across open roads."],
+    ["HOAR", "Feathery white frost crystals forming on branches in freezing fog."],
+    ["KNIT", "Yarn looped into warm sweaters, scarves, and stockings."],
+    ["CRACK", "Addictive candy treat that you will become literally addicted to."],
+    ["CHARM", "A small festive token hung on a bracelet, key, or mini tree."],
+    ["TOAST", "A warm holiday cheer raised with cider, cocoa, or sparkling juice."],
+    ["CRUMB", "Leftover cookie bits on the plate meant for Santa."],
+    ["GLOW", "Warm light from candles, bulbs, and a crackling hearth."],
+    ["DUSK", "Early winter evening when porch lights flick on around 4:30 PM."],
+    ["DAWN", "Crisp cold morning light breaking over fresh snow."],
+    ["COZY", "Snug and warm under a blanket with cocoa and holiday movies."],
+    ["PEAR", "The fruit perched in a tree on the first day of a classic carol."],
+    ["DOVE", "A white bird symbolizing peace during the holiday season."],
+    ["CHIME", "A clear bell-like tone that rings out on winter evenings."],
+    ["REEL", "A festive dance or quick video clip of holiday decorations."],
+    ["TRAY", "A serving board carrying cookies, fudge, or holiday snacks."],
+    ["SPOON", "Utensil used for stirring hot cocoa or serving cranberry sauce."],
+    ["FORK", "Tableware put to work on turkey, ham, and pie."],
+    ["BOWL", "Deep dish holding popcorn, nuts, stuffing, or fruit salad."],
+    ["CRISP", "Cold, dry winter air that makes every breath feel sharp."],
+    ["HUSH", "Quiet snow falling over a sleeping neighbourhood at night."],
+    ["SNOOZE", "Hitting the alarm three times on Boxing Day morning."],
+    ["SNACK", "A quick bite grabbed between wrapping presents and watching movies."],
+    ["PEEK", "Sneaking a quiet look at wrapped gifts under the tree."],
+    ["GLEE", "Pure holiday excitement when the first big snowfall arrives."],
+    ["MERRY", "Cheerful and bright, right before 'Christmas' in the classic greeting."],
+    ["JOLLY", "Laughing with a round belly like Santa in a winter poem."],
+    ["TWINKLE", "The gentle sparkle of fairy lights on branches and windows."],
+    ["BREEZE", "A cold gust cutting across the yard on a winter walk."],
+    ["FROZEN", "Turned to solid ice or a popular winter sing-along movie."],
+    ["SPARK", "A tiny bright ember popping from a wood fire."],
+    ["ASH", "Grey remains left in the fireplace grate after the logs burn down."],
+    ["CANE", "Curved walking stick or striped peppermint holiday sweet."],
+    ["PLUM", "Dark fruit tied to old-school Christmas puddings and treats."],
+    ["FIG", "Sweet fruit featured in classic holiday desserts and carols."],
+    ["NUT", "Crunchy snack cracked open or roasted over a winter fire."],
+    ["TART", "Small pastry filled with sweet or tangy holiday jam."],
+    ["LOAF", "Baked bread or sweet cake sliced up for winter mornings."],
+    ["SOUP", "Hot bowl of comfort served after shoveling snow."],
+    ["STEW", "Hearty slow-simmered winter meal full of meat and vegetables."],
+    ["ROAST", "Oven-cooked holiday meat that fills the whole kitchen with aroma."],
+    ["BAKE", "Turning flour, sugar, spice, and butter into holiday treats."],
+    ["ICED", "Chilled outside on a winter porch or topped with sweet glaze."],
+    ["WARM", "How a wool sweater or mug of cocoa feels after coming inside."],
+    ["DEEP", "How snowdrifts get when the wind piles them up by the fence."],
+    ["THICK", "How winter coats and rich eggnog both tend to be."],
+    ["BRIGHT", "How tinsel, snow, and holiday lights look under a clear sky."],
+    ["CHEER", "Lively holiday spirit shared with family and friends."],
+    ["HUGS", "Warm welcomes when relatives finally arrive for the holidays."],
+    ["KISS", "A festive moment under a sprig of mistletoe."],
+    ["GIFTED", "Talented—or handed a nicely wrapped box on Christmas morning."],
+    ["WRAPPED", "Tucked neatly inside festive paper with a bow on top."],
+    ["UNWRAP", "Ripping open paper and cardboard to see what's inside."],
+    ["CARDS", "Holiday greetings lined up along the mantle or bookshelf."],
+    ["BELLS", "Ringing metal cups heard on sleighs, doorsteps, and carols."],
+    ["STARS", "Bright points in the night sky or perched atop a pine."],
+    ["TREES", "Evergreens standing tall in living rooms and town squares."],
+    ["ELVES", "Santa's busy workshop crew building toys all year round."],
+    ["SNOWY", "Covered in fresh white powder from roof to lawn."],
+    ["ICY", "Slick and glassy on steps, ponds, and morning windshields."],
+    ["MISTY", "Soft winter fog hovering over cold fields and evergreens."],
+    ["SPICED", "Seasoned with cinnamon, nutmeg, or cloves for winter warmth."],
+    ["SWEET", "Describing sugar cookies, fudge, cocoa, and holiday treats."],
+    ["COCOA", "Rich chocolate powder stirred into steaming winter milk."],
+    ["MINT", "Cool green herb flavouring striped holiday candies."],
+    ["CLOVE", "Aromatic dried flower bud studded into holiday hams and oranges."],
+    ["ANISE", "Star-shaped spice simmered into warm winter mulled drinks."],
+    ["ORANGE", "Bright citrus fruit traditionally tucked into the toe of a stocking."],
+    ["DATE", "Chewy sweet fruit baked into sticky holiday puddings and bars."],
+    ["RAISIN", "Dried grape folded into butter tarts, fruitcake, and mince pies."],
+    ["PECAN", "Buttery nut baked into holiday pies, tarts, and bark."],
+    ["WALNUT", "Brain-shaped nut cracked open in a festive bowl."],
+    ["ALMOND", "Crunchy nut ground into marzipan and festive pastries."],
+    ["ICING", "Sweet sugary glaze piped onto gingerbread houses and cookies."],
+    ["DOUGH", "Rolled out and cut into stars, bells, and gingerbread men."],
+    ["CRUST", "Flaky golden pastry shell holding warm holiday pie filling."],
+    ["CREAM", "Whipped snowy white and spooned generously onto pie or cocoa."],
+    ["BUTTER", "Rich golden block essential for shortbread and mashed potatoes."],
+    ["SUGAR", "Sweet white crystals dusted onto cookies like fresh snow."],
+    ["FLOUR", "White baking powder that covers the kitchen counter like a blizzard."],
+    ["OVEN", "Hot kitchen appliance working overtime on December 24 and 25."],
+    ["STOVE", "Where gravy simmers and cider stays warm all afternoon."],
+    ["PAN", "Metal baking tray lined with parchment for holiday cookies."],
+    ["TIN", "Decorated metal box used to gift homemade shortbread and fudge."],
+    ["JAR", "Glass container layered with cocoa mix or pickled holiday treats."],
+    ["BOX", "Cardboard square wrapped in shiny paper under the evergreen."],
+    ["BAG", "Festive paper tote stuffed with tissue paper when wrapping gets tough."],
+    ["NOTE", "Handwritten message tucked inside a holiday envelope."],
+    ["STAMP", "Small adhesive square carrying holiday mail across the country."],
+    ["POST", "December mail rush delivering parcels before Christmas Eve."],
+    ["SHOP", "Browse crowded aisles or online carts for last-minute presents."],
+    ["DEAL", "A Boxing Day markdown too good to pass up."],
+    ["PRICE", "The tag you carefully peel off before wrapping a gift."],
+    ["COIN", "Chocolate wrapped in gold foil tucked inside a stocking."],
+    ["GOLD", "One of the three classic gifts brought by the wise men."],
+    ["MYRRH", "Fragrant ancient resin gifted alongside frankincense and gold."],
+    ["KING", "Royal figure featured in 'We Three Kings' and 'Good King Wenceslas'."],
+    ["SHEEP", "Flock watched by shepherds on a quiet winter night."],
+    ["LAMB", "Young wooly animal in a traditional manger scene."],
+    ["OX", "Gentle barn animal standing near the manger in Christmas carols."],
+    ["ASS", "Traditional name for the donkey in old Nativity carols."],
+    ["INN", "Crowded lodging with no spare rooms in Bethlehem."],
+    ["BARN", "Rustic wooden shelter where animals and snow owls roost."],
+    ["HAY", "Dry golden straw piled inside a rustic winter manger."],
+    ["HALO", "Glowing golden ring above an angel on top of the tree."],
+    ["WING", "Feathered limb on a tree-top angel or a silent snow owl."],
+    ["HYMN", "Solemn, joyful song sung by candlelight on Christmas Eve."],
+    ["CHOIR", "Group of singers harmonizing carols in winter coats."],
+    ["TUNE", "Catchy holiday melody stuck in your head since November."],
+    ["DRUM", "Percussion played by a little boy in a famous Christmas carol."],
+    ["HORN", "Brass instrument sounding bright fanfares in holiday music."],
+    ["HARP", "Stringed instrument played by angels in classic holiday art."],
+    ["FLUTE", "Woodwind instrument trilling high notes in The Nutcracker."],
+    ["DANCE", "Twirling across the stage in The Nutcracker ballet."],
+    ["STAGE", "Where school holiday concerts and pageants take place."],
+    ["PLAY", "Festive theatre show or what kids do all morning with new toys."],
+    ["GAME", "Board or card challenge played around the living room after dinner."],
+    ["DICE", "Small cubes rolled during family board game night."],
+    ["CHESS", "Classic strategy game gifted in wooden boxes for winter nights."],
+    ["DOLL", "Classic toy sitting neatly wrapped beneath the branches."],
+    ["TRAIN", "Miniature locomotive chugging around the base of the tree."],
+    ["TRACK", "Circular rails laid around the tree stand for a holiday train."],
+    ["BIKE", "Big-ticket surprise impossible to hide in a standard gift box."],
+    ["BOOK", "Cozy winter read enjoyed beside a crackling fire."],
+    ["SOCKS", "A gift you hated as a kid and actually appreciate as an adult."],
+    ["ROBE", "Plush housecoat worn all morning while opening presents."],
+    ["SLIPPERS", "Warm fuzzy footwear padded across cold morning floors."],
+    ["PAJAMAS", "Matching festive sleepwear worn for family Christmas photos."],
+    ["PHOTO", "Family snapshot taken in front of the glowing tree."],
+    ["SMILE", "What everyone puts on when the camera comes out by the tree."],
+    ["LAUGH", "Deep 'Ho Ho Ho' ringing out from the living room."],
+    ["JOY", "Pure seasonal happiness filling the house."],
+    ["PEACE", "Calm, quiet stillness after a fresh December snowfall."],
+    ["HOPE", "A bright wish carried from Christmas into the new year."],
+    ["LOVE", "The real reason family and friends gather for the holidays."],
+    ["GUEST", "Friend or relative welcomed in from the cold winter air."],
+    ["HOST", "The person cooking, pouring drinks, and keeping everyone fed."],
+    ["AUNT", "Relative arriving with a tin of homemade cookies."],
+    ["UNCLE", "Relative telling jokes and napping on the couch after turkey."],
+    ["COUSIN", "Built-in holiday playmate for sledding and board games."],
+    ["NAN", "Affectionate name for grandma spoiling everyone with treats."],
+    ["POPS", "Affectionate name for grandpa carving the holiday roast."],
+    ["NORTH", "Compass direction pointing straight toward Santa's workshop."],
+    ["POLE", "Icy geographic spot where elves build toys all year."],
+    ["ARTIC", "Freezing polar region home to snowy owls and reindeer."],
+    ["TUNDRA", "Treeless frozen northern plain crossed by caribou herds."],
+    ["FJORD", "Steep icy coastal inlet in snowy Scandinavian winter landscapes."],
+    ["CABIN", "Cozy log getaway tucked deep in snowy pine woods."],
+    ["LODGE", "Warm timber ski chalet with a massive stone fireplace."],
+    ["CHALET", "Alpine wooden house with snow piled thick on its steep roof."],
+    ["SLOPE", "Snow-covered hill groomed for skiing, boarding, and tubing."],
+    ["SKI", "Long narrow runner strapped to boots for gliding down snowy trails."],
+    ["LIFT", "Overhead chair carrying bundled skiers up a snowy mountain."],
+    ["GOGGLES", "Tinted eye protection blocking wind and bright snow glare."],
+    ["BEANIE", "Snug knit cap pulled down over cold ears."],
+    ["FLEECE", "Soft synthetic fabric keeping winter hikers and skaters warm."],
+    ["WOOL", "Natural sheep fibre knitted into heavy winter socks and sweaters."],
+    ["DOWN", "Fluffy insulating feathers stuffed inside warm winter parkas."],
+    ["PARK", "Snowy neighbourhood green space turned into a sledding hill."],
+    ["POND", "Frozen sheet of backyard or rural water cleared for shinny."],
+    ["CREEK", "Frozen woodland stream winding beneath snow-laden branches."],
+    ["WOODS", "Quiet snow-muffled forest where owls hoot at dusk."],
+    ["CEDAR", "Fragrant evergreen boughs woven into fresh door wreaths."],
+    ["SPRUCE", "Prickly evergreen tree holding heavy ornaments with ease."],
+    ["FIR", "Classic soft-needled Christmas tree prized for its fresh scent."],
+    ["CONE", "Woody seed pod gathered from pine trees for rustic crafts."],
+    ["BERRY", "Bright red winter fruit decorating holly and mistletoe."],
+    ["LEAF", "Glossy green foliage framing red berries on holiday garlands."],
+    ["MOSS", "Velvety green forest cushion used in rustic table centerpieces."],
+    ["TWIG", "Frosted tree branch sparkling after freezing rain."],
+    ["ACORN", "Little woodland nut gathered by squirrels before deep winter."],
+    ["DEER", "Forest relative of Santa's flying sleigh team."],
+    ["MOOSE", "Massive northern antlered giant wading through deep snow."],
+    ["FOX", "Red-furred woodland hunter leaving neat tracks in fresh powder."],
+    ["HARE", "White-coated winter rabbit blending invisibly into snowbanks."],
+    ["SEAL", "Blubber-warmed Arctic swimmer resting on polar sea ice."],
+    ["WALRUS", "Tusked Arctic giant lounging on snowy northern shores."],
+    ["PUFFIN", "Colourful-beaked northern seabird braving cold ocean winds."],
+    ["ROBIN", "Red-breasted bird featured on traditional winter greeting cards."],
+    ["CARDINAL", "Bright red winter songbird standing out sharply against white snow."],
+    ["CROW", "Glossy black bird cawing across grey December fields."],
+    ["JAY", "Bright blue winter bird raiding backyard birdfeeders."],
+    ["FINCH", "Small winter seed-eater flitting around snowy bushes."],
+    ["WREN", "Tiny energetic bird braving the winter chill."],
+    ["HAWK", "Sharp-eyed daytime raptor soaring over snowy fields."],
+    ["EAGLE", "Majestic bird perched high in frosted riverside pines."],
+    ["SWAN", "Graceful white bird swimming in carols on the seventh day."],
+    ["GOOSE", "Traditional roasted bird in classic Victorian Christmas feasts."],
+    ["DUCK", "Rich roasted poultry alternative on festive dinner tables."],
+    ["PORK", "Glazed roast or tourtiere filling for holiday dinners."],
+    ["LAMB", "Herb-crusted winter roast served at special family feasts."],
+    ["ROLLS", "Warm buttery dinner buns used to mop up leftover gravy."],
+    ["YAMS", "Sweet orange tubers baked with brown sugar and marshmallows."],
+    ["PEAS", "Bright green side dish adding colour to a plate of turkey and gravy."],
+    ["CORN", "Golden kernels buttered up for a family holiday buffet."],
+    ["BEETS", "Ruby-red pickled slices brightening up winter dinner plates."],
+    ["CHEESE", "Aged cheddar or brie served with crackers at holiday parties."],
+    ["WINE", "Mulled with spices or poured to toast the holiday host."],
+    ["BEER", "Chilled bottle shared while watching World Junior hockey."],
+    ["POP", "Fizzy drink poured for kids at the holiday dinner table."],
+    ["JUICE", "Cranberry or apple beverage served in festive punch bowls."],
+    ["TEA", "Steaming mug steeped after a big meal and a cold walk."],
+    ["COFFEE", "Fresh pot brewed early to wake up parents on Christmas morning."]
   ],
+
   Medium: [
+    // --- ORIGINAL MEDIUM WORDS (82) ---
     ["REINDEER", "These animals help pull Santa's sleigh."],
     ["GINGERBREAD", "A spiced treat often shaped like a person."],
     ["STOCKING", "It hangs by the fireplace for little surprises."],
@@ -745,7 +964,7 @@
     ["JACKFROST", "The folklore personification of winter cold, nipping noses and painting glass."],
     ["UGLYSWEATER", "A loud, itchy knit pullover covered in pom-poms, bells, or flashing LEDs."],
     ["SECRETSANTA", "An anonymous gift exchange where coworkers or friends draw one name."],
-    ["WHITEPHANT", "A gift-swap party game focused on stealing wrapped gag presents."],
+    ["WHITEELEPHANT", "A gift-swap party game focused on stealing wrapped gag presents."],
     ["TREEFARM", "A rural lot where families walk rows of conifers with a hand saw."],
     ["TREESKIRT", "A circular fabric mat wrapped around a tree stand to catch needles."],
     ["TREESTAND", "A bolted metal or plastic base holding water and an evergreen upright."],
@@ -753,9 +972,169 @@
     ["SLEIGHRIDE", "A horse-drawn winter outing bundled under wool blankets."],
     ["SNOWDRIFT", "Deep wind-blown snow accumulated across rural highways and fences."],
     ["SLIPPERY", "What untreated sidewalks become after freezing rain."],
-    ["THAW", "A brief mid-winter warm spell that turns snowbanks into puddles."]
+    ["THAW", "A brief mid-winter warm spell that turns snowbanks into puddles."],
+
+    // --- EXPANDED MEDIUM WORDS (OWLS, SLOTHS & HOLIDAY EXTRAS) ---
+    ["SNOWYOWL", "A white Arctic owl camouflaged perfectly in a winter snowstorm."],
+    ["BARNOWL", "A pale heart-faced owl perched on a snowy roof watching Santa arrive."],
+    ["SCREECHOWL", "A tiny winter owl tucked in a hollow evergreen listening to carolers."],
+    ["TAWNYOWL", "A woodland night owl hooting along to midnight Christmas bells."],
+    ["NIGHTJOWL", "An owl who stays awake past midnight waiting for cookies and milk."],
+    ["SLEEPYSLOTH", "A sloth who snoozes through Christmas Eve and wakes up for Boxing Day pie."],
+    ["THREETOEDSLOTH", "A slow rainforest sloth wearing a tiny Santa hat and still untying one bow."],
+    ["CHRISTMASSLOTH", "A fuzzy sloth hanging upside down from a pine branch like a live ornament."],
+    ["HOLLYSLOTH", "A relaxed sloth taking three business days to hang one strand of tinsel."],
+    ["SANTASLOTH", "A slow-motion helper delivering one gift per hour with maximum chill."],
+    ["ADVENTWREATH", "A ring of greenery holding four candles counted down each Sunday before Christmas."],
+    ["CINNAMON", "Warm spicy bark used in cookies, cider, and holiday baking."],
+    ["NUTMEG", "Grated warm spice sprinkled over eggnog, custard, and winter pies."],
+    ["MARSHMALLOW", "Soft pillowy sweet floated on hot cocoa or roasted over a fire."],
+    ["PEPPERCORN", "Tiny spice berry used in savory holiday gravies and winter roasts."],
+    ["FIREPLACE", "The cozy brick or stone spot where stockings hang and logs crackle."],
+    ["CHIMNEYSWEEP", "A classic winter figure linked to clean flues and holiday luck."],
+    ["MERRYMAKING", "Lively holiday celebration full of laughter, music, and good company."],
+    ["GIFTWRAP", "Festive paper, boxes, and bows used to hide surprises until morning."],
+    ["CANDYCANES", "Striped red-and-white peppermint sticks hung on trees or tucked in stockings."],
+    ["NUTCRACKERS", "Festive wooden soldiers with jaws made for cracking holiday nuts."],
+    ["SLEIGHBELLS", "Jangling bells harnessed to a team pulling through crisp winter air."],
+    ["CHRISTMASPIE", "A rich seasonal pastry baked golden for holiday dessert tables."],
+    ["WINTERCOAT", "Heavy insulated jacket zipped up before braving sub-zero wind."],
+    ["WOOLMITTENS", "Cozy knitted hand warmers that keep fingers bundled together."],
+    ["EARMUFFS", "Padded winter band worn over ears when you skip wearing a hat."],
+    ["THERMOS", "Insulated flask keeping coffee, tea, or cocoa piping hot outdoors."],
+    ["FIREWOOD", "Split logs stacked dry and ready for cold December evenings."],
+    ["KINDLING", "Small dry sticks and wood scraps used to get a winter fire roaring."],
+    ["EMBER", "Glowing hot piece of wood or coal left in the hearth."],
+    ["FROSTBITES", "Nips of biting cold on cheeks, noses, and fingers outside."],
+    ["SLEETSTORM", "Winter precipitation mixing snow, ice pellets, and freezing rain."],
+    ["SNOWFALL", "A steady shower of flakes blanketing streets and yards in white."],
+    ["PONDHOCKEY", "Outdoor skating and shooting on natural ice with friends."],
+    ["ICEPOND", "Frozen backyard or park water where winter skaters gather."],
+    ["HOTCHOCOLATE", "Rich steamed cocoa topped with whipped cream or mini marshmallows."],
+    ["CARAMELAPPLE", "Sweet sticky caramel coating a crisp winter treat on a stick."],
+    ["ROASTBEEF", "Savory holiday centerpiece carved thin alongside potatoes and gravy."],
+    ["MASHEDPOTATOES", "Creamy side dish whipped with butter and garlic for holiday feasts."],
+    ["GREENBEANS", "Crisp tender vegetables often baked in a holiday casserole."],
+    ["PUMPKINPIE", "Spiced custard dessert baked in a flaky crust for winter gatherings."],
+    ["APPLEPIE", "Classic spiced apple dessert served warm, sometimes with cheddar or ice cream."],
+    ["GINGERSNAP", "Crunchy spiced molasses cookie that snaps cleanly when bitten."],
+    ["SUGARCOOKIE", "Cut-out holiday cookie frosted and decorated with sprinkles."],
+    ["YULETIDEJOY", "Festive happiness sparked by family traditions, lights, and winter break."],
+    ["HOLIDAYGIFT", "A thoughtful present picked out to make someone smile."],
+    ["GIFTEXCHANGE", "A group game or tradition where everyone trades wrapped presents."],
+    ["STOCKINGSTUFF", "Small treats and trinkets tucked into a hanging Christmas sock."],
+    ["TREEORNAMENT", "A shiny bauble, figurine, or keepsake hanging from a pine branch."],
+    ["FAIRYSTRING", "Delicate wire lights woven through wreaths, mantels, and trees."],
+    ["CANDLELIGHT", "Soft flickering glow from tapers and pillars during winter nights."],
+    ["WINTERNIGHT", "Long dark hours in December lit up by stars, snow, and porch bulbs."],
+    ["SNOWCOVERED", "Blanketed deeply in white after a big December storm."],
+    ["FROSTGLASS", "Icy patterns etched across windowpanes when temperatures plunge."],
+    ["CHILLYAIR", "Crisp cold wind that makes you pull your scarf a little tighter."],
+    ["SLEIGHRUNNER", "The curved metal-shod glide underneath a snow sled or sleigh."],
+    ["SNOWSHOVEL", "Wide scoop used to clear walkways and steps after a storm."],
+    ["ROADCHLORIDE", "De-icing salt spread on highways to keep winter traffic moving."],
+    ["DRIVEWAY", "The path from street to garage that always needs clearing first."],
+    ["PORCHLIGHT", "Warm bulb welcoming guests out of the cold winter dark."],
+    ["CHRISTMASJOY", "Warm holiday spirit that lingers from December Eve through New Year."],
+    ["FESTIVEFEAST", "A big celebratory meal shared around a crowded holiday table."],
+    ["HOLIDAYFUN", "Games, movies, laughter, and relaxing time off during winter break."],
+    ["SANTACLAUS", "The bearded North Pole legend checking his list twice before takeoff."],
+    ["MRSCLAUS", "The real boss keeping the North Pole bakery and workshop on schedule."],
+    ["TOYSHOP", "Busy North Pole workshop filled with wood shavings, paint, and elves."],
+    ["WORKSHOP", "Where elves hammer, stitch, and test toys all year for December 25."],
+    ["SLEIGHRIDE", "Bundle-up winter outing gliding across snowy trails behind horses."],
+    ["REINDEERTEAM", "Eight classic flyers plus Rudolph pulling through winter fog."],
+    ["REDNOSE", "Rudolph's glowing built-in fog light leading Santa's sleigh."],
+    ["ANTLERS", "Branching headgear worn proudly by caribou and festive headbands."],
+    ["CHIMNEYTOP", "Brick rooftop landing pad where Santa parks the sleigh."],
+    ["ROOFTOP", "Where reindeer hooves tap softly right above sleeping kids."],
+    ["MANTELPIECE", "Wooden shelf above the fireplace lined with stockings and garlands."],
+    ["HEARTHSIDE", "Warm spot right next to the crackling fire on a freezing night."],
+    ["CRACKLING", "The cozy sound of dry hardwood burning in a winter fireplace."],
+    ["CEDARBOUGH", "Fragrant flat evergreen branch tucked into wreaths and table runners."],
+    ["PINENEEDLES", "Sharp green reminders on the carpet that you bought a real tree."],
+    ["TREETOPPER", "Angel, star, or bow perched at the highest tip of the evergreen."],
+    ["GLASSPICKLE", "Hidden green ornament hung deep in the branches for a Christmas hunt."],
+    ["BAUBLES", "Shiny round glass or shatterproof spheres dangling from pine tips."],
+    ["SNOWGLOBES", "Miniature winter worlds you shake to start an indoor blizzard."],
+    ["NATIVITYSET", "Carved wooden or ceramic figures arranged around a tiny manger."],
+    ["WISEMEN", "Three travelers following a bright star across the desert night."],
+    ["DRUMMERBOY", "Young carol character playing 'pa rum pum pum pum' by the manger."],
+    ["SILENTBELLS", "Quiet winter night just before midnight church chimes ring out."],
+    ["CHOIRROBES", "Matching gowns worn by singers performing holiday concerts."],
+    ["CAROLBOOK", "Stapled lyric sheets handed out before neighbourhood singing."],
+    ["JINGLEBELL", "Small hollow metal sphere with a rattling pellet inside."],
+    ["SLEIGHBELL", "Loud brass bell strapped to leather harnesses for winter rides."],
+    ["WASSAILING", "Old English tradition of singing and toasting good health in winter."],
+    ["MULLEDWINE", "Warm red wine simmered with cinnamon sticks, cloves, and citrus."],
+    ["SPICEDRUM", "Dark warm spirit stirred into hot buttered winter drinks."],
+    ["BRANDYSAUCE", "Rich warm topping poured over flaming holiday plum pudding."],
+    ["CUSTARD", "Creamy vanilla sauce served warm beside mincemeat tarts and cake."],
+    ["MARZIPAN", "Sweet almond paste shaped into miniature fruits or layered in cake."],
+    ["STOLLEN", "Traditional German powdered-sugar fruit bread baked for Christmas."],
+    ["PANETTONE", "Tall airy Italian sweet loaf studded with candied citrus and raisins."],
+    ["YULECAKE", "Chocolate sponge roll frosted to look like a bark-covered log."],
+    ["PEPPERMINT", "Crisp red-and-white flavour swirled into bark, cocoa, and canes."],
+    ["WINTERMINT", "Cool refreshing candy flavour popular in winter tins."],
+    ["CHOCOLATETIN", "Assorted foil-wrapped sweets passed around during holiday movies."],
+    ["TOFFEE", "Crunchy caramelized butter-and-sugar candy snapped into pieces."],
+    ["BRITTLE", "Golden caramelized sugar slab packed with roasted peanuts or pecans."],
+    ["TRUFFLES", "Rich chocolate ganache spheres rolled in cocoa powder."],
+    ["TURKEYLEG", "The biggest drumstick on the platter claimed first at dinner."],
+    ["CRANBERRYSAUCE", "Tart ruby-red relish that slides out of the can in ridges."],
+    ["BRUSSELSPROUTS", "Mini cabbages roasted crispy with bacon for holiday dinner."],
+    ["PARSNIPS", "Sweet root vegetables roasted golden alongside carrots and potatoes."],
+    ["SCALLOPED", "Thinly sliced potatoes baked creamy and bubbling in a casserole dish."],
+    ["LEFTOVERS", "The real highlight of December 26 when turkey sandwiches rule."],
+    ["TURKEYSOUP", "Simmered carcass broth loaded with noodles and veggies after Christmas."],
+    ["BOXINGSALE", "Early-morning crowds hunting December 26 discounts."],
+    ["GIFTCARD", "Plastic rectangle tucked inside an envelope when sizing is risky."],
+    ["RECEIPT", "Little slip of paper taped inside the box just in case it doesn't fit."],
+    ["WISHLIST", "Handwritten or digital ranking of hoped-for holiday surprises."],
+    ["NICELIST", "Santa's ledger for kids who shared toys and cleaned their rooms."],
+    ["NAUGHTYLIST", "Santa's ledger resulting in a lump of coal instead of video games."],
+    ["SANTAHAT", "Red plush cone trimmed with white faux fur and a fluffy pom-pom."],
+    ["ELFEARS", "Pointy prosthetic tips worn by workshop helpers and mall photographers."],
+    ["JINGLESOCKS", "Festive footwear with tiny bells sewn right onto the toes."],
+    ["PLAIDPAJAMAS", "Red-and-green tartan sleepwear worn all day on December 25."],
+    ["WOOLSOCKS", "Thick grey-and-red-stripe socks built for sub-zero boots."],
+    ["NECKWARMER", "Fleece tube pulled up over chin and nose against freezing wind."],
+    ["HANDWARMERS", "Single-use air-activated packets tucked inside mittens at the rink."],
+    ["SKIHELMET", "Padded protective shell worn on icy hills and terrain parks."],
+    ["SKIGOGGLES", "Double-lens eyewear preventing fog while carving down snowy runs."],
+    ["SNOWBOARD", "Single wide plank strapped to both boots for downhill riding."],
+    ["TUBINGHILL", "Groomed snow lanes where inflatable inner tubes spin down fast."],
+    ["ICECASTLE", "Sculpted frozen fortress lit up with colourful LEDs at winter festivals."],
+    ["ICESCULPTURE", "Chainsaw-carved frozen art displayed at winter carnivals."],
+    ["WINTERFEST", "Community celebration featuring skating, maple taffy, and fireworks."],
+    ["POLARBEAR", "White Arctic giant featured on holiday soda cans and winter mugs."],
+    ["PENGUIN", "Tuxedoed Antarctic bird wearing a scarf on classic holiday cards."],
+    ["ARCTICFOX", "Small white winter hunter curled up with its fluffy tail over its nose."],
+    ["CARIBOUHERD", "Migrating northern deer trekking across snowy tundra landscapes."],
+    ["TIMBERWOLF", "Thick-furred northern predator howling on a crisp moonlit winter night."],
+    ["CHICKADEE", "Plump black-capped winter bird fearless enough to eat from your hand."],
+    ["GROSBEAK", "Stout-billed northern finch visiting snowy feeders in winter flocks."],
+    ["WAXWING", "Sleek crested winter bird feasting on bright red mountain-ash berries."],
+    ["SNOWBUNTING", "White-and-black Arctic songbird swirling in flocks over snowy fields."],
+    ["WINTERWREN", "Tiny brown woodland bird hopping under snow-laden brush piles."],
+    ["FROSTHEAVE", "Bumpy winter road swell caused by freezing groundwater expanding."],
+    ["SALTTRUCK", "Municipal dump truck spreading brine and grit ahead of freezing rain."],
+    ["SNOWFENCE", "Slatted orange or wooden barrier catching drifting snow off highways."],
+    ["ICEDAM", "Thick ridge of ice along roof edges trapping melting snow behind it."],
+    ["SUMPPUMP", "Basement lifesaver working hard during a sudden mid-winter thaw."],
+    ["SPACEHEATER", "Portable electric unit warming up a chilly basement or sunroom."],
+    ["WOODSTOVE", "Cast-iron box radiating serious heat from split birch and maple."],
+    ["FLANNEL", "Soft brushed cotton bedding that saves you from icy sheets in January."],
+    ["COMFORTER", "Thick quilted duvet piled onto beds for deep winter nights."],
+    ["HOLIDAYBREAK", "Two glorious weeks away from classes, alarms, and daily commutes."],
+    ["WINTERSOLO", "A peaceful snowshoe walk through quiet woods after a fresh storm."],
+    ["NEWYEAR", "Midnight countdown right after the Christmas leftovers finally run out."]
+    ["CHRISTMASCRACK", "Addictive Sweet treat that you will become addicted to!."]
+    
   ],
+
   Hard: [
+    // --- ORIGINAL HARD WORDS (81) ---
     ["WONDERLAND", "A magical place in a famous winter phrase."],
     ["CANDYCANE", "A striped, peppermint holiday sweet."],
     ["NUTCRACKER", "A festive figure and a tool for cracking nuts."],
@@ -807,7 +1186,7 @@
     ["TIMHORTONS", "The Canadian coffee stop where roll-up rims and holiday cups mark winter commutes."],
     ["SANTAPARADE", "An annual city procession of floats ending with Santa's arrival before December."],
     ["REVEILLON", "A late-night French-Canadian feast held after Midnight Mass on Christmas Eve."],
-    ["BUCHEDENOEL", "The traditional French-Canadian rolled chocolate sponge cake shaped like a log."],
+    ["YULELOG", "The traditional French-Canadian rolled chocolate sponge cake shaped like a log."],
     ["NANAIIMOBAR", "A three-layer no-bake Canadian dessert square that fills holiday baking trays."],
     ["EBENEZER", "Scrooge's first name in Charles Dickens's 1843 novella A Christmas Carol."],
     ["JACOBMARLEY", "Scrooge's deceased business partner weighted down by heavy cashbox chains."],
@@ -837,6 +1216,154 @@
     ["MULLINGSPICES", "Cinnamon, cloves, and star anise simmered in hot cider or wine."],
     ["GINGERSNAPS", "Crisp molasses-and-spice cookies rolled in coarse sugar before baking."],
     ["MANGOTREE", "A tropical tree often decorated in place of a pine for Christmas in India."],
+
+    // --- EXPANDED HARD WORDS (OWLS, SLOTHS & HOLIDAY EXTRAS) ---
+    ["GREATGREYOWL", "Massive silent northern owl gliding over snowbanks while Santa passes."],
+    ["GREATHORNEDOWL", "Tufted winter owl perched atop a frosted spruce like a feathery gargoyle."],
+    ["NORTHERNHAWKLOWL", "Day-hunting boreal owl keeping watch over Santa's northern flight path."],
+    ["BOREALOWL", "Tiny forest owl tucked inside a snowy spruce hollow on Christmas Eve."],
+    ["MIDNIGHTSLOTH", "A sloth who stays up till December 25 midnight just to blink at the tree."],
+    ["TWINKLESLOTH", "Slow-motion sloth tangled gently in fairy lights like a sleepy wreath."],
+    ["BOXINGDAYSLOTH", "A sloth still slowly unwrapping a gift from Christmas Eve morning."],
+    ["NORTHPOLESLOTH", "Santa's most relaxed workshop quality-tester napping in a pile of plush toys."],
+    ["MISTLETOESLOTH", "A sleepy tree-dweller hanging upside down under mistletoe all December."],
+    ["CHRISTMASHAM", "Glazed roast pork often scored and studded with cloves for the holiday table."],
+    ["ROASTCHESTNUT", "Scoring and roasting winter chestnuts until their shells split over heat."],
+    ["PEPPERMINTBARK", "Layered dark and white chocolate snapped into shards with crushed candy canes."],
+    ["CHRISTMASCAKE", "Rich fruit-and-spice holiday cake often soaked and decorated for the season."],
+    ["HOLIDAYSPIRIT", "Shared warmth, generosity, and cheer that show up every December."],
+    ["WINTERWONDER", "A crisp snow-blanketed landscape sparkling under winter sun or moonlight."],
+    ["CHRISTMASNIGHT", "The quiet hours after the gifts are opened and the lights glow low."],
+    ["CHRISTMASMORNING", "Excited footsteps, wrapping paper on the floor, and first mugs of coffee."],
+    ["FESTIVESEASON", "The busy, bright stretch of parties, travel, lights, and winter traditions."],
+    ["SLEIGHBELLRING", "The bright metallic jingle echoing across cold snow on a sleigh ride."],
+    ["CHRISTMASGIFT", "A wrapped surprise meant to bring joy on Christmas morning."],
+    ["CHRISTMASWREATH", "A circular holiday decoration hung on doors or walls with ribbon and pine."],
+    ["CHRISTMASLIGHT", "Stringed bulbs illuminating trees, eaves, and windows through December."],
+    ["CHRISTMASSONG", "A familiar seasonal tune sung by choirs, carolers, or families."],
+    ["CHRISTMASEVEFEAST", "A special meal enjoyed on December 24th ahead of Christmas Day."],
+    ["BOXINGDAYFEAST", "Second-round holiday eating built on turkey, stuffing, pies, and leftovers."],
+    ["WINTERSOLSTICEEVE", "The longest night of the year, marking deep winter and returning daylight."],
+    ["ICICLEHANGING", "Long frozen spikes dripping slowly along eaves when afternoon sun hits."],
+    ["SNOWDRIFTPILE", "Heavy wind-packed snow heaped high against fences, cars, and doors."],
+    ["WINTERSTORM", "A cold seasonal system bringing heavy snow, gusty winds, and slick roads."],
+    ["ICECOVERED", "Sheathed in slick winter ice after freezing rain or sub-zero spray."],
+    ["FROSTCOVERED", "Crystalline white rime coating twigs, grass, and windshields at dawn."],
+    ["POLARAIRMASS", "Frigid high-latitude air dropping temperatures deep below freezing."],
+    ["ARCTICBLAST", "A sharp rush of icy air sending thermometers tumbling fast."],
+    ["WINDCHILLFACTOR", "How much colder winter gusts make the air feel on exposed skin."],
+    ["ROADDEICER", "Salt or brine used to break down ice and keep winter roads passable."],
+    ["SNOWPLOWBLADE", "Heavy steel plow pushing snowbanks aside so streets stay open."],
+    ["GARAGEHEATER", "Warmth used to thaw frozen gear or take the chill off a winter workshop."],
+    ["CARBATTERY", "The part that tests your patience first when temperatures hit minus twenty-five."],
+    ["ANTIFREEZE", "Engine coolant formulated to resist freezing in harsh winter weather."],
+    ["WOOLSWEATER", "Heavy warm knitwear essential for cold cabins, walks, and holiday photos."],
+    ["FLANNELSHIRT", "Soft brushed cotton plaid shirt worn layered over a tee in winter."],
+    ["DOWNJACKET", "Lightweight puffy coat filled with insulating feathers for cold days."],
+    ["WINTERBOOTS", "Rugged waterproof boots with tread built for snow and slush."],
+    ["MISTLETOEBOUGH", "A leafy branch hung overhead for a playful holiday tradition."],
+    ["HOLLYBERRIES", "Bright red berries contrasting against dark shiny winter leaves."],
+    ["EVERGREENBOUGH", "A cut branch of fir, pine, or cedar used in wreaths and garlands."],
+    ["TINSELSTRANDS", "Sparkling metallic strips catching light on a decorated tree."],
+    ["CHRISTMASBAUBLE", "A shiny round ornament hung among pine needles and lights."],
+    ["TREEPEAKSTAR", "The bright star or topper crowning the very top of the tree."],
+    ["CANDLEGLOW", "Warm soft light casting gentle shadows across a cozy room."],
+    ["HEARTHFIRE", "A welcoming fire burning in the fireplace on a cold winter night."],
+    ["APPLECIDER", "Warm spiced cider filling the house with a classic winter scent."],
+    ["SPICEDCIDER", "Cider simmered with cinnamon, cloves, or orange peel for cold weather."],
+    ["CHOCOLATEFUDGE", "Rich sweet candy squares passed around on holiday dessert plates."],
+    ["SHORTBREADTIN", "A metal tin packed with buttery shortbread cookies for the holidays."],
+    ["PLUMPUDDING", "A traditional steamed holiday dessert served rich and warm."],
+    ["CHRISTMASFEAST", "The big holiday meal bringing everyone together around the table."],
+    ["NEWYEARSEVE", "December 31st—wrapping up the holiday season and counting down to midnight."],
+    ["NEWYEARSDAY", "January 1st—fresh calendar pages and a quiet start to the new year."],
+    ["SUGARPLUMFAIRY", "Iconic Tchaikovsky ballet character dancing in the Land of Sweets."],
+    ["DANCEOFTHESUGAR", "Famous celesta-driven Nutcracker piece twinkling like falling snow."],
+    ["CHESTNUTSROASTING", "Opening lyric of Mel Torme's classic 'The Christmas Song'."],
+    ["SILVERBELLS", "City sidewalks dressed in holiday style in a classic duet."],
+    ["WALKINGINAWINTER", "Classic snowy stroll lyric celebrating sleigh bells and snowmen."],
+    ["DECKTHEHALLS", "Traditional Welsh-melody carol filled with 'fa la la' refrains."],
+    ["OCOMEALLYE", "Triumphant traditional Latin-origin Christmas hymn."],
+    ["HARKTHEHERALD", "Charles Wesley carol celebrating peace on earth and mercy mild."],
+    ["OHOLYNIGHT", "Soaring nineteenth-century French carol sung at midnight services."],
+    ["LITTLESAINTS", "Choir kids singing harmonies at winter church and school concerts."],
+    ["GOODKINGWENCESLAS", "Bohemian duke braving deep winter snow to bring food and fuel."],
+    ["WEWISHYOUAMERRY", "Upbeat carol demanding figgy pudding right at the doorstep."],
+    ["TWELVEDAYSOF", "Cumulative holiday song ending with twelve drummers drumming."],
+    ["CALLINGBIRDS", "Gift delivered on the fourth day of Christmas in the classic carol."],
+    ["FRENCHHENS", "Gift arriving on the third day of Christmas in the counting song."],
+    ["GOLDENRINGS", "The dramatic held-out lyric on day five of the twelve-day carol."],
+    ["GEESEALAYING", "Six feathered gifts arriving in the second half of the twelve-day song."],
+    ["SWANSASWIMMING", "Seven graceful birds gliding through the classic Christmas carol."],
+    ["MAIDSAMILKING", "Eight dairy workers showing up in the twelve-day counting song."],
+    ["LADIESDANCING", "Nine performers twirling through the classic holiday song."],
+    ["LORDSALEAPING", "Ten energetic jumpers arriving late in the twelve-day carol."],
+    ["PIPERSPIPING", "Eleven musicians marching into the twelve-day counting song."],
+    ["TINYTIMCRATCHIT", "Young Dickens character famous for 'God bless us, every one!'"],
+    ["GHOSTOFCHRISTMAS", "Spectral visitor guiding Scrooge through past, present, or yet to come."],
+    ["FEZZIWIG", "Scrooge's cheerful former boss who threw legendary Christmas Eve parties."],
+    ["MARTHACRATCHIT", "Hardworking daughter arriving home for the Cratchit family Christmas goose."],
+    ["MOUNTCRUMPIT", "High snowy peak towering three thousand feet above Whoville."],
+    ["CINDYLOUWHO", "Little Whoville resident no more than two who catches the Grinch red-handed."],
+    ["ROASTBEAST", "The centerpiece dish carved by the Grinch himself at the Whoville feast."],
+    ["THEPOLAREXPRESS", "Chris Van Allsburg picture book turned into a motion-capture holiday film."],
+    ["CONDUCTOR", "Ticket-punching train official voiced by Tom Hanks on Christmas Eve."],
+    ["HEROBOY", "Doubting young passenger who hears the silver sleigh bell ring at the end."],
+    ["HOTCHOCOLATEDANCE", "Acrobatic dining-car musical number aboard the North Pole train."],
+    ["HARRYANDMARV", "Bumbling burglar duo outsmarted by paint cans, tarantulas, and blowtorches."],
+    ["KEVINMCCALLISTER", "Youngest son accidentally left behind while the family flies to Paris."],
+    ["OLDMANMARLEY", "Misunderstood snow-shoveling neighbour who saves Kevin with a shovel."],
+    ["PIGEONLADY", "Central Park bird-lover who befriends Kevin in Home Alone 2."],
+    ["DUNCANSTOYCHEST", "Massive New York toy store targeted by the Sticky Bandits on Christmas Eve."],
+    ["COUSINEDDIE", "RV-driving relative emptying tanks in National Lampoon's Christmas Vacation."],
+    ["JELLYMOLD", "Aunt Bethany's wrapped cat-food surprise at the Griswold dinner table."],
+    ["SANTASWORKSHOP", "Bustling North Pole toy factory run by elves in green and red."],
+    ["CANDYCANELANE", "Street where every house goes all-out with synchronized holiday lights."],
+    ["GINGERBREADMAN", "Spiced cookie figure with raisin buttons and royal-icing smile."],
+    ["ROYALICING", "Hard-drying egg-white and sugar mortar holding gingerbread walls together."],
+    ["GUMDROPBUTTONS", "Chewy sugar-coated candies pressed onto gingerbread coats and roofs."],
+    ["PEPPERMINTSWIRL", "Red-and-white pinwheel candy melted into stained-glass cookie windows."],
+    ["CRANBERRYORANGE", "Tart-and-citrus flavour duo baked into holiday scones, breads, and relishes."],
+    ["BROWNBUTTER", "Toasted nutty butter elevating holiday shortbread and sugar cookies."],
+    ["MAPLEGLAZED", "Sweet Canadian syrup finish brushed onto holiday ham and roasted carrots."],
+    ["TOURTIEREMILLET", "Traditional spiced pork-and-potato pie crusted golden for Reveillon."],
+    ["CRETONS", "Spiced French-Canadian pork spread served on toast during holiday mornings."],
+    ["SUCREALACREME", "Melt-in-your-mouth Quebec brown-sugar and cream fudge squares."],
+    ["BUCHEDENOEL", "Classic French Yule log cake dusted with powdered-sugar snow and meringue mushrooms."],
+    ["MINCEMEATTARTS", "Individual spiced fruit pastries served warm with brandy butter or cream."],
+    ["BRANDYBUTTER", "Sweetened hard sauce whipped with spirits to melt over warm Christmas pudding."],
+    ["TURKEYSTUFFING", "Herb-and-onion bread dressing baked golden inside or alongside the bird."],
+    ["GIBLETGRAVY", "Rich savory pan sauce simmered with turkey drippings and herbs."],
+    ["CRANBERRYRELISH", "Fresh uncooked citrus-and-berry blend brightening heavy holiday plates."],
+    ["ROASTEDPARSNIPS", "Honey-glazed winter root vegetables caramelized at high oven heat."],
+    ["CHESTNUTSTUFFING", "Savory holiday dressing studded with sweet roasted chestnuts."],
+    ["SAUSAGEROLLS", "Flaky puff-pastry bites served warm at Boxing Day open houses."],
+    ["CHEESEBOARD", "Slate or wooden platter loaded with brie, aged cheddar, grapes, and nuts."],
+    ["SPICEDWASSAIL", "Hot mulled cider and ale punch steeped with ginger, nutmeg, and apples."],
+    ["EGGNOGLATTE", "Steamed holiday espresso drink spiced with freshly grated nutmeg."],
+    ["PEPPERMINTMOCHA", "Rich chocolate-and-espresso winter cafe favourite topped with candy cane bits."],
+    ["SNOWMOBILE", "Motorized winter sled roaring down groomed forest trails across Ontario and Quebec."],
+    ["ICEAUGER", "Spiral drill bit boring clean fishing holes through two feet of lake ice."],
+    ["TIPUP", "Spring-loaded flag rig signaling a bite beneath a frozen ice-fishing hole."],
+    ["SNOWBANKING", "Piling snow around a cabin foundation or ice hut to block freezing drafts."],
+    ["BLOCKHEATERCORD", "Orange extension cord dangling out of a car grille at minus thirty."],
+    ["WINTERWASHER", "Methanol-rich blue fluid keeping highway salt spray off frozen windshields."],
+    ["ALLWHEELDRIVE", "Four-corner traction helping cars climb unplowed snowy hills."],
+    ["STUDDEDTIRES", "Metal-tipped winter rubber biting into glare ice on northern roads."],
+    ["SNOWBLOWERCHUTE", "Adjustable directional spout aiming thrown snow away from the neighbour's yard."],
+    ["ROOFRAKE", "Long-handled aluminum blade used to pull heavy snow off eaves before ice dams form."],
+    ["FREEZINGDRIZZLE", "Fine supercooled mist coating power lines and steps in invisible black ice."],
+    ["LAKEEFFECTSNOW", "Localized heavy snow bands fed by warm open water and Arctic winds."],
+    ["ARCTICOUTFLOW", "Bitter polar air spilling south across Canada around the winter solstice."],
+    ["SUBZEROTEMPS", "Thermometer readings staying well below freezing all day and night."],
+    ["AURORABOREALIS", "Shimmering green and violet curtains dancing across clear northern winter skies."],
+    ["WINTERCONSTELLATION", "Orion and bright winter stars shining sharply through dry December air."],
+    ["DECEMBERTWENTYFOUR", "Christmas Eve—final wrapping, last-minute baking, and tracking Santa's sleigh."],
+    ["DECEMBERTWENTYFIVE", "Christmas Day—early wake-ups, torn wrapping paper, and a huge family dinner."],
+    ["DECEMBERTWENTYSIX", "Boxing Day—leftover turkey sandwiches, World Juniors hockey, and naps."],
+    ["HOLIDAYTRADITION", "Annual family ritual passed down from one December to the next."],
+    ["SEASONALGREETINGS", "Warm wishes printed on cards and shared with neighbours all month long."],
+    ["PEACEANDGOODWILL", "Timeless holiday message ringing out in carols and winter gatherings."]
   ]
 };
 
@@ -903,6 +1430,120 @@
           file: "merry-christmas-india.gif",
           caption: "Santa took one bite of the ghost-pepper vindaloo left by the fireplace and melted half the North Pole before finding the mango tree."
         },
+        // --- EASY ADDITIONS ---
+        HOOT: {
+          badge: "🦉 Midnight Watch",
+          title: "WHO'S UP AT 2 AM?",
+          file: "Owl GIF.gif",
+          caption: "An owl hoots once in the dark and every guy in the house immediately starts debating whether Santa is on schedule or running late."
+        },
+        SLOTHS: {
+          badge: "🦥 Maximum Chill",
+          title: "TAKING THEIR SWEET TIME",
+          file: "Hot Cocoa Christmas GIF by Slothspirations.gif",
+          caption: "A couple of sloths started wrapping a single gift in November and they're still negotiating which corner gets the tape."
+        },
+        FUDGE: {
+          badge: "🍫 Sugar Coma",
+          title: "ONE TINY SQUARE",
+          file: "Mud Cone GIF by Hourglass Brewing.gif",
+          caption: "Cut into bite-sized squares, eaten four at a time while standing in front of the fridge pretending you're just checking the milk."
+        },
+        SNOOZE: {
+          badge: "⏰ Boxing Day Mode",
+          title: "FIVE MORE MINUTES (×4)",
+          file: "Sleepy Dog GIF.gif",
+          caption: "The alarm goes off on December 26 and your body acts like you just worked a double shift in a coal mine."
+        },
+        ORANGE: {
+          badge: "🍊 Stocking Toe Classic",
+          title: "THE CITRUS SURPRISE",
+          file: "Banana Hooray GIF.gif",
+          caption: "Nothing humbles a kid faster on Christmas morning than digging past the candy and pulling out a whole orange or banana at the bottom of the sock."
+        },
+        ROBE: {
+          badge: "🛋️ Living Room Marshal",
+          title: "COMMANDING OFFICER OF THE COUCH",
+          file: "robe-goals.gif",
+          caption: "Put on a plush robe and suddenly you're giving state-of-the-union speeches about who left wrapping paper on the rug."
+        },
+
+        // --- MEDIUM ADDITIONS ---
+        SCREECHOWL: {
+          badge: "🦉 Porch Critic",
+          title: "UNSOLICITED VOCAL REVIEW",
+          file: "Owls GIF.gif",
+          caption: "Carolers hit one flat note on the front step and the screech owl in the pine tree lets everybody know how it really feels."
+        },
+        HOLLYSLOTH: {
+          badge: "🦥 Festive Snail-Pace",
+          title: "HANGING ONE LEAF PER WEEK",
+          file: "sloth falling GIF.gif",
+          caption: "This sloth treats decorating like a five-year research grant—lots of staring at branches, zero rush to finish."
+        },
+        MARSHMALLOW: {
+          badge: "☁️ Cocoa Float",
+          title: "MELTING ON CONTACT",
+          file: "Marshmallow GIF.gif",
+          caption: "Drop three in hot cocoa and watch them vanish like your willpower around holiday desserts."
+        },
+        LEFTOVERS: {
+          badge: "🥪 Day-After Royalty",
+          title: "THE REAL CHAMPIONSHIP",
+          file: "Angry Leftovers GIF by LaLa Milan.gif",
+          caption: "Christmas dinner is for appearances; the real masterpiece is a midnight sandwich stacked with turkey, stuffing, and cranberry sauce."
+        },
+        EARMUFFS: {
+          badge: "🎧 No-Hat Loophole",
+          title: "HAIR SAVED, EARS FROZEN",
+          file: "Cute Guy Smiling GIF.gif",
+          caption: "For when you refuse to flatten your hair with a toque, even though the wind feels like an ice cube hitting your skull."
+        },
+        NICELIST: {
+          badge: "📋 Suspiciously Clean Record",
+          title: "ZERO ALIBIS",
+          file: "Donald Trump Christmas GIF.gif",
+          caption: "Everybody claims they're on the nice list right up until somebody brings up who ate the last shortbread cookie."
+        },
+
+        // --- HARD ADDITIONS ---
+        GREATHORNEDOWL: {
+          badge: "🦉 Frosted Lookout",
+          title: "FEATHERED GARGOYLE",
+          file: "Staring I See You GIF by U.S. Fish and Wildlife Service.gif",
+          caption: "Perched on top of a snow-packed spruce with ear tufts like little horns, judging every late-night snack run from above."
+        },
+        TWINKLESLOTH: {
+          badge: "🦥 Tangled in Bulbs",
+          title: "HUMAN GARLAND",
+          file: "Christmas Tree GIF by Slothspirations.gif",
+          caption: "Wrapped slowly in warm string lights and completely unbothered—honestly the most peaceful decoration on the tree."
+        },
+        BOXINGDAYSLOTH: {
+          badge: "🦥 Post-Holiday Drift",
+          title: "STILL UNWRAPPING",
+          file: "Christmas Santa GIF by Leon Nikoo.gif",
+          caption: "Still slowly peeling one piece of tape on December 26 while everyone else is already arguing about New Year's plans."
+        },
+        CHRISTMASCRACK: {
+          badge: "🍫 Snap & Crunch",
+          title: "DANGER SNACK",
+          file: "Christmas Eating GIF by Alpha.gif",
+          caption: "Looks innocent in a tin, tastes like Christmas, and disappears before you even realize you ate half a slab."
+        },
+        SUBZEROTEMPS: {
+          badge: "🥶 Deep Freeze",
+          title: "THERMOMETER GAVE UP",
+          file: "Freezing Season 4 GIF by The Simpsons.gif",
+          caption: "When the air outside is so cold that stepping onto the porch feels like a personal insult from January."
+        },
+        COUSINEDDIE: {
+          badge: "🚐 RV Energy",
+          title: "SHITTER'S FULL",
+          file: "Woman In Snow GIF.gif",
+          caption: "Shows up unannounced with a weird story, zero boundaries, and somehow ends up the most memorable part of the holiday."
+        }
+      
       },
 
       // Any GIFs in streakPool can be drawn via Fisher-Yates on streak milestones
@@ -915,9 +1556,17 @@
         "Merry Christmas GIF by Tailgating Challenge.gif",
         "india-christmas-tree.gif",
         "miko.gif",
+        "Ken Jeong Christmas GIF by Sony Pictures Television.gif",
+        "Rick Astley GIF.gif",
+        "Birds Owls GIF.gif",
+        "Gingerbread House Christmas GIF by IFHT Films.gif",
+        "Excuse Me GIF.gif",
+        "Excited Merry Christmas GIF.gif",
+        "South Park R GIF.gif",
+        "Mr Hankey GIF by South Park.gif",
 
       ],
-      streakMilestones: {
+     streakMilestones: {
         3: {
           badge: "🔥 3-Word Streak!",
           title: "Three Words in a Row!",
@@ -928,10 +1577,46 @@
           title: "Five Words in a Row!",
           caption: "Five straight wins! Nobody at the table can touch this run."
         },
+        7: {
+          badge: "🦉 7-Word Streak!",
+          title: "Seven Words in a Row!",
+          caption: "Seven down! Even the night owl is impressed with your timing."
+        },
         10: {
           badge: "🏆 10-Word Streak!",
           title: "Ten Words in a Row — Unstoppable!",
           caption: "Ten in a row! You got the sleigh keys! Santa's not even breathalyzing for eggnog limits."
+        },
+        13: {
+          badge: "🦥 13-Word Streak!",
+          title: "Lucky Thirteen Streak!",
+          caption: "Thirteen straight! The holiday sloth is still trying to figure out how you guessed that fast."
+        },
+        16: {
+          badge: "❄️ 16-Word Streak!",
+          title: "Sixteen Words in a Row!",
+          caption: "Sixteen straight wins—pure winter blizzard momentum."
+        },
+        19: {
+          badge: "🦌 19-Word Streak!",
+          title: "Nineteen Words in a Row!",
+          caption: "Nineteen in a row! Flying faster than Rudolph with a fresh charge."
+        },
+        20: {
+          badge: "🦉 Special Owl Streak!",
+          title: "Twenty Words in a Row!",
+          file: "owl-christmas.gif",
+          caption: "Wide-eyed midnight owl watches silently from frosted pine branches as your twenty-word holiday streak soars high above snowbound rooftops tonight."
+        },
+        22: {
+          badge: "🎅 22-Word Streak!",
+          title: "Twenty-Two Words in a Row!",
+          caption: "Twenty-two straight wins! Santa wants you running quality control in the workshop."
+        },
+        25: {
+          badge: "🌟 25-Word Streak!",
+          title: "Twenty-Five Words in a Row — Untouchable!",
+          caption: "Twenty-five in a row—shining right at the top of the tree!"
         }
       },
     };
@@ -1003,7 +1688,7 @@ const HOLIDAY_MUSIC_CONFIG = {
      "the-grinch-you-re-a-mean-one-mr-grinch-lyric-video-illumination-tbhmly.flac",
      "tom-hanks-the-polar-express-official-audio-4-kywvq.flac",
      "wham-last-christmas-official-video-xcms-1-n.flac"
-    // Add or rename your audio files (.mp3, .ogg, .wav) here
+    // Add or rename your audio files (.mp3, .ogg, .wav, flac, ect...) here
   ],
   musicVolume: 0.35 // 0.0 to 1.0
 };
@@ -1259,6 +1944,90 @@ class HolidayAudioEngine {
       }
     }
 
+    const PROFANITY_LIST = [
+  // Add English, French (handy for Quebec/Canada!), and other swear words/slurs in lowercase
+  "fuck", "shit", "bitch", "asshole", "bastard", "dick", "cock", "pussy",
+  "cunt", "whore", "slut", "fag", "retard", "nigger", "nigga",
+  "merde", "putain", "tabarnak", "osti", "calisse", "câlisse", "criss", "salope", "connard"
+];
+
+const LEET_MAP = {
+  "0": "o",
+  "1": "i",
+  "3": "e",
+  "4": "a",
+  "5": "s",
+  "6": "g",
+  "7": "t",
+  "8": "b",
+  "9": "g",
+  "@": "a",
+  "$": "s",
+  "!": "i",
+  "+": "t"
+};
+
+function normalizeForProfanityCheck(text) {
+  // 1. Normalize compatibility & strip accents/diacritics
+  let s = text
+    .normalize("NFKC")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+
+  // 2. Map common leet/symbol substitutions
+  s = s.replace(/[013456789@$!+]/g, (ch) => LEET_MAP[ch] || ch);
+
+  // 3. Collapse 3+ repeated letters down to 1-2 to catch "fuuuck" / "shiiit"
+  s = s.replace(/([a-z])\1{2,}/g, "$1$1");
+
+  // 4. Strip non-letters to catch "f.u.c.k", "f_u_c_k", "f-u-c-k", spaces, etc.
+  const lettersOnly = s.replace(/[^a-z]/g, "");
+  return { spaced: s, compact: lettersOnly };
+}
+
+function containsProfanity(text) {
+  const { spaced, compact } = normalizeForProfanityCheck(text);
+  // Word-boundary check on spaced version + substring check on compact version
+  const wordTokens = spaced.split(/[^a-z]+/).filter(Boolean);
+
+  for (const bad of PROFANITY_LIST) {
+    if (compact.includes(bad) || wordTokens.includes(bad)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function sanitizeUsername(rawInput, fallback = "Holiday Guest") {
+  if (typeof rawInput !== "string") return fallback;
+
+  // Strip invisible/zero-width chars and control chars, normalize whitespace
+  let cleaned = rawInput
+    .replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200D\uFEFF]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  // Keep letters, numbers, spaces, apostrophes, hyphens, underscores, and &
+  cleaned = cleaned.replace(/[^\p{L}\p{N} '&_-]/gu, "").trim();
+
+  // Avoid names that are purely punctuation/symbols/numbers with no letters
+  if (!/\p{L}/u.test(cleaned)) {
+    return fallback;
+  }
+
+  // Enforce max length of 24 characters
+  cleaned = cleaned.slice(0, 24).trim();
+  if (!cleaned) return fallback;
+
+  // Reject or replace if any swear word or obfuscated variant is detected
+  if (containsProfanity(cleaned)) {
+    return fallback;
+  }
+
+  return cleaned;
+}
+
     /* =========================================================================
        5. MAIN APPLICATION CONTROLLER
        ========================================================================= */
@@ -1399,18 +2168,29 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
 
       bindEvents() {
         // Name input sync
-        this.nameInput.addEventListener("input", () => {
-          const cleaned = this.nameInput.value.trim();
-          this.playerName = cleaned || "Holiday Guest";
-          this.headerPlayerName.textContent = this.playerName;
-          this.hudPlayer.textContent = this.playerName;
+      this.nameInput.addEventListener("input", () => {
+       const raw = this.nameInput.value;
+       if (raw.trim() && containsProfanity(raw)) {
+       this.showToast("Let's keep it family-friendly for the holiday board!");
+       }
+       this.playerName = sanitizeUsername(raw);
+       this.headerPlayerName.textContent = this.playerName;
+       this.hudPlayer.textContent = this.playerName;
+      });
+
+        this.nameInput.addEventListener("blur", () => {
+        const clean = sanitizeUsername(this.nameInput.value, "");
+        this.nameInput.value = clean;
+        this.playerName = clean || "Holiday Guest";
+        this.headerPlayerName.textContent = this.playerName;
+           this.hudPlayer.textContent = this.playerName;
+        });
 
         
         document.getElementById("close-ee-btn").addEventListener("click", () => this.closeEasterEgg());
         document.getElementById("ee-continue-btn").addEventListener("click", () => this.closeEasterEgg());
         this.eeModal.addEventListener("click", (e) => {
           if (e.target === this.eeModal) this.closeEasterEgg();
-        });
         });
 
         document.getElementById("quick-name-btn").addEventListener("click", () => {
@@ -1444,8 +2224,9 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
           if (this.audio.musicOn && !this.audio.loopTimer) {
             this.audio.startLoop();
           }
-          this.playerName = this.nameInput.value.trim() || "Holiday Guest";
-          this.headerPlayerName.textContent = this.playerName;
+        this.playerName = sanitizeUsername(this.nameInput.value);
+        this.nameInput.value = this.playerName === "Holiday Guest" ? "" : this.playerName;
+        this.headerPlayerName.textContent = this.playerName;
           this.score = 0;
           this.wins = 0;
           this.startNewRound();
@@ -1706,6 +2487,9 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
       }
 
     async recordScoreToLeaderboard(silentAutoSave = false) {
+      this.playerName = sanitizeUsername(this.playerName);
+      this.headerPlayerName.textContent = this.playerName;
+      this.hudPlayer.textContent = `★ ${this.playerName}`;
         if (this.score <= 0 && !silentAutoSave) {
           this.showToast("Win a word first to earn points for the leaderboard!");
           return;
