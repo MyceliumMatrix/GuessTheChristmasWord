@@ -10,6 +10,112 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
 
   <style>
+    /* Festive Gift Wrapping Overlay */
+#gift-wrap-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  background: transparent;
+}
+
+#gift-wrap-overlay.unwrapped {
+  pointer-events: none;
+}
+
+/* Grid of wrapping paper tiles that tear away on click */
+#wrap-tiles-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+}
+
+.wrap-tile {
+  position: relative;
+  border: 1px dashed rgba(246, 194, 87, 0.25);
+  background-color: #9e2a2f;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(246, 194, 87, 0.22) 3px, transparent 4px),
+    radial-gradient(circle at 75% 70%, rgba(255, 244, 218, 0.18) 2px, transparent 3px),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 244, 218, 0.05) 0px,
+      rgba(255, 244, 218, 0.05) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.wrap-tile:nth-child(even) {
+  background-color: #14453a;
+}
+
+.wrap-tile.torn {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(60px) rotate(14deg) scale(0.75);
+}
+
+/* Gold Satin Ribbons & Center Bow */
+.wrap-ribbon-v,
+.wrap-ribbon-h {
+  position: absolute;
+  background: linear-gradient(90deg, #c9942a, #f6c257, #ffe299, #f6c257, #c9942a);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  transition: transform 0.5s ease, opacity 0.4s ease;
+}
+
+.wrap-ribbon-v {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 46px;
+  transform: translateX(-50%);
+}
+
+.wrap-ribbon-h {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 46px;
+  transform: translateY(-50%);
+}
+
+.ribbon-snapped {
+  opacity: 0;
+  transform: scale(1.25);
+}
+
+/* Center Gift Tag Card */
+#gift-tag-card {
+  position: relative;
+  z-index: 2;
+  max-width: 22rem;
+  width: calc(100% - 2.5rem);
+  background: #fff4da;
+  color: #081819;
+  border: 3px solid #f6c257;
+  border-radius: 1.5rem;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+  transition: transform 0.14s ease, opacity 0.4s ease;
+}
+
+#gift-tag-card.tag-pop {
+  transform: scale(0.95) rotate(-1.5deg);
+}
+
     /* Custom festive theme variables & animations */
     :root {
       --bg-pine: #081819;
@@ -204,6 +310,50 @@
   </style>
 </head>
 <body class="relative selection:bg-[#f6c257] selection:text-[#081819]">
+
+ <!-- GIFT WRAPPING PAPER OVERLAY -->
+  <div id="gift-wrap-overlay" role="button" tabindex="0" aria-label="Tap repeatedly to unwrap your Christmas gift">
+    <div id="wrap-tiles-grid" aria-hidden="true"></div>
+    <div id="wrap-ribbon-v" class="wrap-ribbon-v" aria-hidden="true"></div>
+    <div id="wrap-ribbon-h" class="wrap-ribbon-h" aria-hidden="true"></div>
+
+    <div id="gift-tag-card">
+      <div class="inline-flex items-center gap-1.5 rounded-full bg-[#be3a3e] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#fff4da] mb-2">
+        <span>🎁</span>
+        <span>Special Holiday Delivery</span>
+      </div>
+
+      <h2 class="font-festive text-2xl sm:text-3xl font-extrabold text-[#102b28]">
+        A Gift For You!
+      </h2>
+
+      <p class="mt-1 text-xs sm:text-sm font-medium text-[#173a33]">
+        Tap or click repeatedly to tear off the wrapping paper and open your game!
+      </p>
+
+      <!-- Progress Bar -->
+      <div class="mt-4 w-full h-3 rounded-full bg-[#102b28]/15 overflow-hidden border border-[#102b28]/20">
+        <div
+          id="unwrap-progress-bar"
+          class="h-full bg-[#be3a3e] transition-all duration-200"
+          style="width: 0%"
+        ></div>
+      </div>
+
+      <p id="unwrap-status-text" class="mt-2 text-xs font-bold uppercase tracking-wider text-[#be3a3e]">
+        0% Unwrapped • Keep Tapping!
+      </p>
+
+      <button
+        id="skip-unwrap-btn"
+        type="button"
+        class="mt-3 text-[11px] font-semibold text-[#173a33]/70 hover:text-[#081819] underline cursor-pointer"
+      >
+        Skip unwrapping
+      </button>
+    </div>
+  </div>
+
   <!-- Animated Snow & Confetti Canvas -->
   <canvas id="holiday-canvas" aria-hidden="true"></canvas>
 
@@ -1128,8 +1278,8 @@
     ["COMFORTER", "Thick quilted duvet piled onto beds for deep winter nights."],
     ["HOLIDAYBREAK", "Two glorious weeks away from classes, alarms, and daily commutes."],
     ["WINTERSOLO", "A peaceful snowshoe walk through quiet woods after a fresh storm."],
-    ["NEWYEAR", "Midnight countdown right after the Christmas leftovers finally run out."]
-    ["CHRISTMASCRACK", "Addictive Sweet treat that you will become addicted to!."]
+    ["NEWYEAR", "Midnight countdown right after the Christmas leftovers finally run out."],
+    ["CHRISTMASCRACK", "Addictive Sweet treat that you will become addicted to!."],
     
   ],
 
@@ -1200,7 +1350,6 @@
     ["BEDFORDFALLS", "The fictional New York town at the heart of It's a Wonderful Life."],
     ["CLARENCE", "The second-class angel trying to earn his wings by saving George Bailey."],
     ["KRIISKRINGLE", "The department-store Santa who goes on trial to prove his identity on 34th Street."],
-    ["MIRACLEON34TH", "Classic courtroom holiday film centered on Macy's Thanksgiving parade Santa."],
     ["CHARLIEBROWN", "The kid who picks a tiny, drooping sapling over shiny aluminum trees."],
     ["LINUS", "The blanket-carrying character who recites the Nativity story on stage."],
     ["HEATMISER", "The fiery Rankin/Bass brother who controls warm weather in A Year Without a Santa Claus."],
@@ -1676,7 +1825,7 @@ const HOLIDAY_MUSIC_CONFIG = {
     "the-grinch-you-re-a-mean-one-mr-grinch-lyric-video-illumination-tbhmly.flac",
     "Carol of the Bells (From Home Alone Soundtrack).flac",
      "christmas-in-hollis-run-dmc-die-hard-original-motion-picture-soundtrack-esjir-0.flac",
-     "templates/holiday-music/Elf (110) Best Movie Quote - SANTA! I know him! (2003).flac",
+     "Elf (110) Best Movie Quote - SANTA! I know him! (2003).flac",
      "Elmo & Patsy - Grandma Got Run Over By A Reindeer.flac",
      "it-s-beginning-to-look-like-christmas-k-1-zgur.flac",
      "Last Rickmas.flac",
@@ -1944,11 +2093,83 @@ class HolidayAudioEngine {
       }
     }
 
-    const PROFANITY_LIST = [
-  // Add English, French (handy for Quebec/Canada!), and other swear words/slurs in lowercase
-  "fuck", "shit", "bitch", "asshole", "bastard", "dick", "cock", "pussy",
-  "cunt", "whore", "slut", "fag", "retard", "nigger", "nigga",
-  "merde", "putain", "tabarnak", "osti", "calisse", "câlisse", "criss", "salope", "connard"
+const PROFANITY_LIST = [
+  // English profanity & vulgar terms
+  "anal", "anus", "arse", "arsehole", "ass", "assbag", "assbandit", "assbitch",
+  "assclown", "asscock", "asscracker", "asses", "assface", "assfuck", "assfucker",
+  "assgoblin", "asshat", "asshead", "asshole", "assholes", "asshopper", "assjacker",
+  "asslick", "asslicker", "assmonkey", "assmunch", "assmuncher", "asspirate",
+  "assshit", "assshole", "asssucker", "asswad", "asswipe", "bastard", "bastards",
+  "beastial", "beastiality", "bestial", "bestiality", "biatch", "bitch", "bitches",
+  "bitchass", "bitcher", "bitchess", "bitchin", "bitching", "bitchy", "blowjob",
+  "blowjobs", "bollock", "bollocks", "bollok", "boner", "boob", "boobs", "bootycall",
+  "bugger", "bullshit", "bullshits", "bullshitted", "buttplug", "clit", "clitoris",
+  "cock", "cockblock", "cockeye", "cockface", "cockhead", "cockholder", "cockish",
+  "cockless", "cockload", "cockmonger", "cockmongrel", "cockmunch", "cockmuncher",
+  "cocknob", "cocknose", "cocknugget", "cockpuss", "cockshit", "cocksmoke",
+  "cocksmoker", "cocksniffer", "cocksuck", "cocksucked", "cocksucker", "cocksucking",
+  "cocksucks", "cocksuka", "cocksukka", "cokmuncher", "coksucka", "coon", "coons",
+  "cootch", "cooter", "cum", "cumdumpster", "cummer", "cumming", "cums", "cumshot",
+  "cunilingus", "cunillingus", "cunnilingus", "cunt", "cuntbag", "cuntface",
+  "cunthole", "cuntlick", "cuntt", "cunts", "damn", "dammit", "dick", "dickbag",
+  "dickbeaters", "dickface", "dickfuck", "dickhead", "dickheads", "dickhole",
+  "dickish", "dickjuice", "dickless", "dicklicker", "dickmilk", "dickmonger",
+  "dickripper", "dicks", "dickslap", "dicksucker", "dickwad", "dickweasel", "dickweed",
+  "dickwod", "dildo", "dildos", "dipshit", "douche", "douchebag", "douchebags",
+  "douchecanoe", "douchewaffle", "dumbass", "dumbfuck", "dumbshit", "dyke", "dykes",
+  "fag", "fagbag", "faggot", "faggots", "faggotry", "fags", "fagtard", "fatass",
+  "felch", "fellate", "fellatio", "feltch", "fingerfuck", "fingerfucked",
+  "fingerfucker", "fingerfucking", "fingerfucks", "fistfuck", "fistfucked",
+  "fistfucker", "fistfucking", "fistfucks", "flange", "fuck", "fuckass", "fuckbag",
+  "fuckboy", "fuckbrain", "fuckbutt", "fucked", "fucker", "fuckers", "fuckface",
+  "fuckfest", "fuckfreak", "fuckhead", "fuckheads", "fuckhole", "fuckin", "fucking",
+  "fuckings", "fuckload", "fuckman", "fuckmonkey", "fucknugget", "fucknut", "fucknutt",
+  "fuckoff", "fuckpig", "fucks", "fuckshit", "fuckstick", "fucktard", "fucktards",
+  "fuckup", "fuckwad", "fuckwhit", "fuckwit", "fudgepacker", "goddamn", "goddammit",
+  "goddamned", "gonorrehea", "gook", "gooks", "handjob", "hardcore", "hell",
+  "heshe", "hoar", "hoare", "hoe", "hoes", "homo", "homos", "honkey", "honky",
+  "hooker", "horny", "hump", "humped", "humping", "hymen", "jackass", "jackoff",
+  "jap", "japs", "jerkoff", "jism", "jizm", "jizz", "kike", "kikes", "knob",
+  "knobead", "knobend", "knobhead", "knobjocky", "knobjokey", "kock", "kondum",
+  "kondums", "kum", "kummer", "kumming", "kums", "kunilingus", "labia", "lezzian",
+  "lesbo", "lmao", "lmfao", "lust", "lusting", "mcfagget", "muff", "muffdiver",
+  "munging", "mutherfucker", "nigga", "nigger", "niggas", "niggers", "niglet",
+  "nob", "nobhead", "nobjokey", "numbnuts", "nutsack", "orgasim", "orgasm",
+  "orgasms", "paki", "pakis", "pecker", "peckerhead", "penis", "penisfucker",
+  "penispuffer", "piss", "pissed", "pisser", "pissers", "pisses", "pissflaps",
+  "pissing", "pissOFF", "pissoff", "poop", "porn", "porno", "pornography",
+  "pornos", "prick", "pricks", "prostitute", "pube", "pubes", "pubic", "pussies",
+  "pussy", "pussyfart", "pussylicker", "pussys", "queaf", "queef", "queer",
+  "queers", "quim", "raghead", "raped", "rapist", "rectum", "retard", "retarded",
+  "rimjob", "rimming", "sadist", "schlong", "screwing", "scrotum", "semen", "sex",
+  "sexy", "shag", "shagger", "shaggin", "shagging", "shemale", "shit", "shitass",
+  "shitbag", "shitbagger", "shitbrains", "shitbreath", "shitcunt", "shitdick",
+  "shite", "shiteating", "shited", "shitey", "shitface", "shitfaced", "shitfuck",
+  "shitfull", "shithead", "shitheads", "shithole", "shithouse", "shiting", "shitings",
+  "shits", "shitspitter", "shitstain", "shitted", "shitter", "shitters", "shittiest",
+  "shitting", "shitty", "shiz", "shiznit", "skank", "skeet", "slut", "slutbag",
+  "sluts", "slutt", "slutty", "smegma", "smut", "snatch", "sonofabitch", "spac",
+  "spastic", "spic", "spick", "spics", "spik", "splooge", "spunk", "suck", "sucks",
+  "tard", "testicle", "threesome", "tit", "titfuck", "tits", "titties", "titty",
+  "turd", "twat", "twats", "twunt", "vagina", "viagra", "vulva", "wank", "wanker",
+  "wankers", "wanking", "wanks", "wetback", "whore", "whorebag", "whoreface",
+  "whores", "wog", "wogs", "xxx",
+
+  // French & Quebecois profanity / sacres / insults
+  "abrutie", "abrutis", "baise", "baiser", "baiseur", "baiseuse", "bander",
+  "batard", "bâtard", "batarde", "bâtarde", "bite", "bites", "bouffon", "bougnoule",
+  "branleur", "branleuse", "branler", "câlice", "câlisse", "câlisseur",
+  "câlisseux", "calice", "calisse", "calisseur", "calisseux", "chiasse", "chier",
+  "chieur", "chieuse", "con", "conasse", "connard", "connarde", "conne", "connerie",
+  "conneries", "couille", "couilles", "criss", "crisse", "crisser", "crisseux",
+  "cul", "culs", "débile", "enculé", "enculée", "enculer", "enculeur", "enfoiré",
+  "enfoirée", "épais", "épaise", "estie", "esti", "faché", "foutre", "fouteur",
+  "garce", "gland", "glands", "gouine", "imbécile", "merde", "merdeuse",
+  "merdeux", "merdique", "mangeux", "nègre", "négresse", "ostie", "osti",
+  "ostifie", "pédé", "pédale", "pétasse", "poufiasse", "pute", "putes", "putain",
+  "sacrament", "sacrer", "salopard", "salope", "salopes", "saloperie", "suce",
+  "sucer", "suceur", "suceuse", "tabarnak", "tabarnaque", "tabarnouche",
+  "tarla", "tarlouze", "têteux", "trouduc", "va te faire foutre", "viarge"
 ];
 
 const LEET_MAP = {
@@ -2064,6 +2285,7 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
         this.audio = new HolidayAudioEngine();
         this.fx = new HolidayCanvasFX(document.getElementById("holiday-canvas"));
         this.leaderboard = loadLeaderboard();
+        this.lastFlaggedProfanityKey = "";
 
         this.playerName = "Holiday Guest";
         this.holidayDay = "Christmas Day";
@@ -2086,6 +2308,7 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
 
         this.bindElements();
         this.renderStringLights();
+        this.initGiftWrap();
         this.placeShelfElf();
         this.buildKeyboard();
         this.bindEvents();
@@ -2143,6 +2366,135 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
         const count = window.innerWidth < 640 ? 11 : 20;
         container.innerHTML = Array.from({ length: count }, () => '<span class="bulb"></span>').join("");
       }
+      
+      initGiftWrap() {
+        const overlay = document.getElementById("gift-wrap-overlay");
+        const grid = document.getElementById("wrap-tiles-grid");
+        const ribbonV = document.getElementById("wrap-ribbon-v");
+        const ribbonH = document.getElementById("wrap-ribbon-h");
+        const tagCard = document.getElementById("gift-tag-card");
+        const progressBar = document.getElementById("unwrap-progress-bar");
+        const statusText = document.getElementById("unwrap-status-text");
+        const skipBtn = document.getElementById("skip-unwrap-btn");
+
+        if (!overlay || !grid) return;
+
+        // Build 12 wrapping paper tiles (3 cols x 4 rows)
+        const totalTiles = 16;
+        grid.innerHTML = Array.from(
+          { length: totalTiles },
+          (_, idx) => `<div class="wrap-tile" data-tile="${idx}"></div>`
+        ).join("");
+
+        // Shuffled order of tile indices to tear off 2 tiles per click (6 clicks total)
+        const remainingIndices = Array.from({ length: totalTiles }, (_, i) => i);
+        for (let i = remainingIndices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [remainingIndices[i], remainingIndices[j]] = [remainingIndices[j], remainingIndices[i]];
+        }
+
+        let isFinished = false;
+
+        const finishUnwrap = () => {
+          if (isFinished) return;
+          isFinished = true;
+
+          grid.querySelectorAll(".wrap-tile").forEach((tile) => tile.classList.add("torn"));
+          ribbonV?.classList.add("ribbon-snapped");
+          ribbonH?.classList.add("ribbon-snapped");
+          if (tagCard) {
+            tagCard.style.opacity = "0";
+            tagCard.style.transform = "scale(0.85)";
+          }
+
+          overlay.classList.add("unwrapped");
+          this.fx.burstConfetti();
+          this.audio.playSfx("win");
+
+          setTimeout(() => {
+            overlay.remove();
+          }, 600);
+        };
+
+        const tearStep = () => {
+          if (isFinished) return;
+
+          // Unlock audio & start holiday playlist on first user interaction
+          this.audio.ensureContext();
+          if (this.audio.musicOn) {
+            this.audio.startLoop();
+          }
+
+          // Pop animation + crisp paper-tear chime
+          tagCard?.classList.remove("tag-pop");
+          void tagCard?.offsetWidth;
+          tagCard?.classList.add("tag-pop");
+          this.audio.playTone(440 + Math.random() * 240, 0.11, 0.05, "triangle");
+
+          // Tear off 2 tiles per tap
+          const batch = remainingIndices.splice(0, 2);
+          for (const idx of batch) {
+            const tile = grid.querySelector(`[data-tile="${idx}"]`);
+            if (tile) tile.classList.add("torn");
+          }
+
+          const tornCount = totalTiles - remainingIndices.length;
+          const pct = Math.min(100, Math.round((tornCount / totalTiles) * 100));
+          if (progressBar) progressBar.style.width = `${pct}%`;
+          if (statusText) {
+            statusText.textContent =
+              pct >= 100 ? "100% Unwrapped • Merry Christmas!" : `${pct}% Unwrapped • Keep Tapping!`;
+          }
+
+          // Snap ribbons halfway through
+          if (pct >= 50) {
+            ribbonV?.classList.add("ribbon-snapped");
+            ribbonH?.classList.add("ribbon-snapped");
+          }
+
+          if (remainingIndices.length === 0) {
+            finishUnwrap();
+          }
+        };
+
+        overlay.addEventListener("click", (e) => {
+          if (e.target === skipBtn) return;
+          tearStep();
+        });
+
+        overlay.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            tearStep();
+          }
+        });
+
+        skipBtn?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          this.audio.ensureContext();
+          if (this.audio.musicOn) {
+            this.audio.startLoop();
+          }
+          finishUnwrap();
+        });
+      }
+
+
+      // Add this helper method on ChristmasWordApp:
+      openGifModal({ badge, title, file, caption }) {
+      document.getElementById("ee-badge").textContent = badge;
+      document.getElementById("ee-title").textContent = title;
+      document.getElementById("ee-caption").textContent = caption;
+
+      const img = document.getElementById("ee-media");
+      const folder = EASTER_EGGS.folderPath.endsWith("/")
+      ? EASTER_EGGS.folderPath
+       : `${EASTER_EGGS.folderPath}/`;
+      img.src = `${folder}${encodeURIComponent(file)}`;
+
+       this.eeModal.classList.remove("hidden");
+       this.eeModal.classList.add("flex");
+      }
 
       buildKeyboard() {
         const rows = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
@@ -2167,15 +2519,29 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
       }
 
       bindEvents() {
-        // Name input sync
+      // Name input sync
       this.nameInput.addEventListener("input", () => {
-       const raw = this.nameInput.value;
-       if (raw.trim() && containsProfanity(raw)) {
-       this.showToast("Let's keep it family-friendly for the holiday board!");
-       }
-       this.playerName = sanitizeUsername(raw);
-       this.headerPlayerName.textContent = this.playerName;
-       this.hudPlayer.textContent = this.playerName;
+        const raw = this.nameInput.value;
+        const { compact } = normalizeForProfanityCheck(raw);
+
+        if (raw.trim() && containsProfanity(raw)) {
+          this.showToast("Nice try, Scrooge! Keep it festive.");
+          if (this.lastFlaggedProfanityKey !== compact) {
+            this.lastFlaggedProfanityKey = compact;
+            this.openGifModal({
+              badge: "COAL LIST ALERT",
+              title: "OH, EXCUSE ME!",
+              file: "Excuse Me GIF.gif",
+              caption: "Santa saw that name attempt—straight to the naughty list with you!"
+            });
+          }
+        } else if (!compact) {
+          this.lastFlaggedProfanityKey = "";
+        }
+
+        this.playerName = sanitizeUsername(raw);
+        this.headerPlayerName.textContent = this.playerName;
+        this.hudPlayer.textContent = this.playerName;
       });
 
         this.nameInput.addEventListener("blur", () => {
