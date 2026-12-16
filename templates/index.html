@@ -149,6 +149,124 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
+/* Polar Express Train Easter Egg */
+#polar-express-layer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 138px;
+  pointer-events: none;
+  z-index: 45;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+#polar-express-layer.active {
+  opacity: 1;
+}
+
+/* Snow-dusted wooden ties & glowing gold rails */
+.polar-track-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 8px;
+  background:
+    linear-gradient(180deg, #f6c257 0%, #c9942a 42%, transparent 42%),
+    repeating-linear-gradient(
+      90deg,
+      #3a2314 0px,
+      #3a2314 14px,
+      rgba(255, 244, 218, 0.38) 14px,
+      rgba(255, 244, 218, 0.38) 24px
+    );
+  box-shadow: 0 0 16px rgba(246, 194, 87, 0.45);
+}
+
+#polar-express-train {
+  position: absolute;
+  bottom: 12px;
+  left: -1780px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.78));
+  will-change: transform;
+}
+
+#polar-express-layer.active #polar-express-train {
+  animation: polarExpressDrive 28s linear infinite;
+}
+
+@keyframes polarExpressDrive {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(100vw + 3560px));
+  }
+}
+
+.pe-unit {
+  position: relative;
+  flex-shrink: 0;
+  display: block;
+}
+
+.pe-unit svg {
+  display: block;
+  overflow: visible;
+}
+
+/* Golden Headlight Cone */
+.pe-headlight-beam {
+  position: absolute;
+  right: -245px;
+  top: 22px;
+  width: 245px;
+  height: 58px;
+  background: linear-gradient(90deg, rgba(255, 242, 185, 0.92), rgba(255, 242, 185, 0));
+  clip-path: polygon(0 42%, 100% 0, 100% 100%, 0 58%);
+}
+
+/* Billowing Steam Puffs */
+.pe-steam {
+  position: absolute;
+  top: -12px;
+  right: 36px;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 252, 245, 0.95), rgba(255, 252, 245, 0.08));
+  animation: peSteamPuff 1.7s ease-out infinite;
+}
+
+.pe-steam.s2 {
+  animation-delay: 0.42s;
+}
+
+.pe-steam.s3 {
+  animation-delay: 0.85s;
+}
+
+.pe-steam.s4 {
+  animation-delay: 1.28s;
+}
+
+@keyframes peSteamPuff {
+  0% {
+    transform: translate(0, 0) scale(0.45);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate(-85px, -48px) scale(2.5);
+    opacity: 0;
+  }
+}
+
     /* Fullscreen snow & confetti canvas */
     #holiday-canvas {
       position: fixed;
@@ -307,6 +425,68 @@
       50% { transform: translateY(-4px); }
     }
 
+    /* Swinging Christmas Sloth Easter Egg */
+#christmas-sloth-layer {
+  position: fixed;
+  top: 56px;
+  right: 28px;
+  width: 150px;
+  height: 215px;
+  pointer-events: none;
+  z-index: 42;
+  opacity: 0;
+  transform-origin: 75px 6px;
+  transition: opacity 0.45s ease;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.65));
+}
+
+#christmas-sloth-layer.active {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+  animation: slothVineSwing 4.4s ease-in-out infinite;
+}
+
+@keyframes slothVineSwing {
+  0%, 100% {
+    transform: rotate(-11deg);
+  }
+  50% {
+    transform: rotate(11deg);
+  }
+}
+
+.sloth-blink {
+  transform-origin: center;
+  animation: slothEyeBlink 4.8s ease-in-out infinite;
+}
+
+@keyframes slothEyeBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+.sloth-light-twinkle {
+  animation: slothBulbPulse 1.8s ease-in-out infinite alternate;
+}
+
+.sloth-light-twinkle.alt {
+  animation-delay: 0.9s;
+}
+
+@keyframes slothBulbPulse {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
   </style>
 </head>
 <body class="relative selection:bg-[#f6c257] selection:text-[#081819]">
@@ -352,6 +532,527 @@
         Skip unwrapping
       </button>
     </div>
+  </div>
+
+ <!-- POLAR EXPRESS TRAIN OVERLAY -->
+  <div id="polar-express-layer" aria-hidden="true">
+    <div class="polar-track-line"></div>
+    <div id="polar-express-train">
+
+      <!-- 1. FESTIVE RED CABOOSE -->
+      <div class="pe-unit">
+        <svg width="136" height="82" viewBox="0 0 136 82">
+          <!-- Coupler -->
+          <rect x="130" y="60" width="8" height="6" fill="#f6c257"/>
+          <!-- Cupola -->
+          <rect x="42" y="6" width="52" height="16" rx="4" fill="#9e2a2f" stroke="#f6c257" stroke-width="2"/>
+          <path d="M38 6 Q68 -2 98 6 Z" fill="#ffffff"/>
+          <rect x="50" y="10" width="14" height="8" rx="2" fill="#ffe28a"/>
+          <rect x="72" y="10" width="14" height="8" rx="2" fill="#ffe28a"/>
+          <!-- Main Caboose Body -->
+          <rect x="8" y="20" width="120" height="44" rx="6" fill="#be3a3e" stroke="#f6c257" stroke-width="2"/>
+          <path d="M4 20 Q68 12 132 20 Z" fill="#ffffff"/>
+          <rect x="10" y="54" width="116" height="5" fill="#f6c257"/>
+          <!-- Windows with Kids/Elves -->
+          <g>
+            <rect x="20" y="28" width="24" height="20" rx="4" fill="#fff3b0" stroke="#c9942a" stroke-width="1.5"/>
+            <circle cx="32" cy="41" r="5" fill="#f5c6a5"/>
+            <circle cx="30" cy="40" r="1" fill="#102a43"/>
+            <circle cx="34" cy="40" r="1" fill="#102a43"/>
+            <polygon points="27,37 32,29 37,37" fill="#2f855a"/>
+            <circle cx="32" cy="29" r="1.8" fill="#ffffff"/>
+          </g>
+          <g>
+            <rect x="56" y="28" width="24" height="20" rx="4" fill="#fff3b0" stroke="#c9942a" stroke-width="1.5"/>
+            <circle cx="68" cy="41" r="5" fill="#eab696"/>
+            <circle cx="66" cy="40" r="1" fill="#102a43"/>
+            <circle cx="70" cy="40" r="1" fill="#102a43"/>
+            <polygon points="63,37 68,29 73,37" fill="#be3a3e"/>
+            <circle cx="68" cy="29" r="1.8" fill="#ffffff"/>
+          </g>
+          <g>
+            <rect x="92" y="28" width="24" height="20" rx="4" fill="#fff3b0" stroke="#c9942a" stroke-width="1.5"/>
+            <circle cx="104" cy="41" r="5" fill="#f5c6a5"/>
+            <circle cx="102" cy="40" r="1" fill="#102a43"/>
+            <circle cx="106" cy="40" r="1" fill="#102a43"/>
+            <polygon points="99,37 104,29 109,37" fill="#2f855a"/>
+            <circle cx="104" cy="29" r="1.8" fill="#ffffff"/>
+          </g>
+          <!-- Bogie Wheels -->
+          <circle cx="28" cy="71" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="50" cy="71" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="86" cy="71" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="108" cy="71" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <!-- 2. GIFT FLATBED CAR 1 (Presents + Mini Christmas Tree) -->
+      <div class="pe-unit">
+        <svg width="164" height="82" viewBox="0 0 164 82">
+          <rect x="158" y="60" width="8" height="6" fill="#f6c257"/>
+          <!-- Gift Stack -->
+          <rect x="16" y="34" width="28" height="22" rx="2" fill="#be3a3e" stroke="#f6c257" stroke-width="1.5"/>
+          <rect x="28" y="34" width="4" height="22" fill="#f6c257"/>
+          <rect x="16" y="43" width="28" height="4" fill="#f6c257"/>
+
+          <rect x="22" y="18" width="20" height="16" rx="2" fill="#2f855a" stroke="#fff4da" stroke-width="1.5"/>
+          <rect x="30" y="18" width="4" height="16" fill="#fff4da"/>
+
+          <!-- Mini Glowing Tree -->
+          <polygon points="64,12 48,36 80,36" fill="#2f855a" stroke="#f6c257" stroke-width="1.2"/>
+          <polygon points="64,22 44,50 84,50" fill="#276749" stroke="#f6c257" stroke-width="1.2"/>
+          <rect x="60" y="50" width="8" height="6" fill="#744210"/>
+          <circle cx="64" cy="10" r="3.5" fill="#f6c257"/>
+          <circle cx="58" cy="30" r="2" fill="#be3a3e"/>
+          <circle cx="70" cy="40" r="2" fill="#ffe28a"/>
+
+          <!-- More Wrapped Presents -->
+          <rect x="88" y="30" width="30" height="26" rx="2" fill="#2b6cb0" stroke="#f6c257" stroke-width="1.5"/>
+          <rect x="101" y="30" width="4" height="26" fill="#f6c257"/>
+          <rect x="88" y="41" width="30" height="4" fill="#f6c257"/>
+
+          <rect x="122" y="38" width="26" height="18" rx="2" fill="#d69e2e" stroke="#be3a3e" stroke-width="1.5"/>
+          <rect x="133" y="38" width="4" height="18" fill="#be3a3e"/>
+          <rect x="124" y="23" width="20" height="15" rx="2" fill="#be3a3e" stroke="#ffffff" stroke-width="1.5"/>
+          <rect x="132" y="23" width="4" height="15" fill="#ffffff"/>
+
+          <!-- Flatbed Deck -->
+          <rect x="6" y="56" width="152" height="9" rx="3" fill="#1b364d" stroke="#f6c257" stroke-width="2"/>
+          <!-- Wheels -->
+          <circle cx="30" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="52" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="112" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="134" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <!-- 3. PASSENGER COACH 1 (4 Windows + Kids + Overhead Gift Racks) -->
+      <div class="pe-unit">
+        <svg width="192" height="82" viewBox="0 0 192 82">
+          <rect x="186" y="60" width="8" height="6" fill="#f6c257"/>
+          <!-- Clerestory Roof -->
+          <rect x="22" y="10" width="148" height="7" rx="3" fill="#be3a3e" stroke="#f6c257" stroke-width="1.5"/>
+          <path d="M4 18 Q96 10 188 18 Z" fill="#ffffff"/>
+          <!-- Coach Body -->
+          <rect x="6" y="18" width="180" height="46" rx="6" fill="#162d42" stroke="#f6c257" stroke-width="2"/>
+          <rect x="8" y="18" width="176" height="5" fill="#be3a3e"/>
+          <rect x="8" y="54" width="176" height="5" fill="#f6c257"/>
+          <!-- 4 Windows with Kids Looking Out & Presents on Shelf -->
+          <g transform="translate(18,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="2" y="2" width="8" height="6" fill="#be3a3e"/>
+            <circle cx="17" cy="16" r="5.5" fill="#f5c6a5"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="19" cy="15" r="1.1" fill="#102a43"/>
+            <path d="M15 18 Q17 20 19 18" stroke="#102a43" stroke-width="1.2" fill="none"/>
+            <polygon points="11,12 17,4 23,12" fill="#be3a3e"/>
+            <circle cx="17" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(58,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="20" y="2" width="8" height="6" fill="#2f855a"/>
+            <circle cx="13" cy="16" r="5.5" fill="#d99b72"/>
+            <circle cx="11" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <path d="M11 18 Q13 20 15 18" stroke="#102a43" stroke-width="1.2" fill="none"/>
+            <polygon points="7,12 13,4 19,12" fill="#2f855a"/>
+            <circle cx="13" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(104,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="2" y="2" width="8" height="6" fill="#2b6cb0"/>
+            <circle cx="17" cy="16" r="5.5" fill="#f5c6a5"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="19" cy="15" r="1.1" fill="#102a43"/>
+            <path d="M15 18 Q17 20 19 18" stroke="#102a43" stroke-width="1.2" fill="none"/>
+            <polygon points="11,12 17,4 23,12" fill="#be3a3e"/>
+            <circle cx="17" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(144,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="20" y="2" width="8" height="6" fill="#be3a3e"/>
+            <circle cx="13" cy="16" r="5.5" fill="#eab696"/>
+            <circle cx="11" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <path d="M11 18 Q13 20 15 18" stroke="#102a43" stroke-width="1.2" fill="none"/>
+            <polygon points="7,12 13,4 19,12" fill="#2f855a"/>
+            <circle cx="13" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <!-- Bogie Wheels -->
+          <circle cx="32" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="56" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="136" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="160" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <!-- 4. PASSENGER COACH 2 (4 Windows + Kids + Presents) -->
+      <div class="pe-unit">
+        <svg width="192" height="82" viewBox="0 0 192 82">
+          <rect x="186" y="60" width="8" height="6" fill="#f6c257"/>
+          <rect x="22" y="10" width="148" height="7" rx="3" fill="#be3a3e" stroke="#f6c257" stroke-width="1.5"/>
+          <path d="M4 18 Q96 10 188 18 Z" fill="#ffffff"/>
+          <rect x="6" y="18" width="180" height="46" rx="6" fill="#162d42" stroke="#f6c257" stroke-width="2"/>
+          <rect x="8" y="18" width="176" height="5" fill="#be3a3e"/>
+          <rect x="8" y="54" width="176" height="5" fill="#f6c257"/>
+          <g transform="translate(18,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="20" y="2" width="8" height="6" fill="#2f855a"/>
+            <circle cx="13" cy="16" r="5.5" fill="#f5c6a5"/>
+            <circle cx="11" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="7,12 13,4 19,12" fill="#2f855a"/>
+            <circle cx="13" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(58,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="2" y="2" width="8" height="6" fill="#be3a3e"/>
+            <circle cx="17" cy="16" r="5.5" fill="#eab696"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="19" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="11,12 17,4 23,12" fill="#be3a3e"/>
+            <circle cx="17" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(104,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="20" y="2" width="8" height="6" fill="#d69e2e"/>
+            <circle cx="13" cy="16" r="5.5" fill="#f5c6a5"/>
+            <circle cx="11" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="7,12 13,4 19,12" fill="#be3a3e"/>
+            <circle cx="13" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(144,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="2" y="2" width="8" height="6" fill="#2b6cb0"/>
+            <circle cx="17" cy="16" r="5.5" fill="#d99b72"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="19" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="11,12 17,4 23,12" fill="#2f855a"/>
+            <circle cx="17" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <circle cx="32" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="56" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="136" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="160" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <!-- 5. GIFT FLATBED CAR 2 (Mountain of Presents + Giant Candy Cane) -->
+      <div class="pe-unit">
+        <svg width="164" height="82" viewBox="0 0 164 82">
+          <rect x="158" y="60" width="8" height="6" fill="#f6c257"/>
+          <rect x="14" y="28" width="32" height="28" rx="2" fill="#2f855a" stroke="#f6c257" stroke-width="1.5"/>
+          <rect x="28" y="28" width="4" height="28" fill="#f6c257"/>
+          <rect x="14" y="40" width="32" height="4" fill="#f6c257"/>
+
+          <rect x="52" y="34" width="26" height="22" rx="2" fill="#be3a3e" stroke="#ffffff" stroke-width="1.5"/>
+          <rect x="63" y="34" width="4" height="22" fill="#ffffff"/>
+          <rect x="55" y="18" width="20" height="16" rx="2" fill="#d69e2e" stroke="#be3a3e" stroke-width="1.5"/>
+          <rect x="63" y="18" width="4" height="16" fill="#be3a3e"/>
+
+          <!-- Candy Cane -->
+          <path d="M90 56 L90 22 A8 8 0 0 1 106 22 L106 28" stroke="#ffffff" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <path d="M90 56 L90 22 A8 8 0 0 1 106 22 L106 28" stroke="#be3a3e" stroke-width="6" stroke-dasharray="5 5" stroke-linecap="round" fill="none"/>
+
+          <rect x="116" y="30" width="34" height="26" rx="2" fill="#2b6cb0" stroke="#f6c257" stroke-width="1.5"/>
+          <rect x="131" y="30" width="4" height="26" fill="#f6c257"/>
+          <rect x="116" y="41" width="34" height="4" fill="#f6c257"/>
+          <rect x="122" y="15" width="22" height="15" rx="2" fill="#be3a3e" stroke="#f6c257" stroke-width="1.5"/>
+          <rect x="131" y="15" width="4" height="15" fill="#f6c257"/>
+
+          <rect x="6" y="56" width="152" height="9" rx="3" fill="#1b364d" stroke="#f6c257" stroke-width="2"/>
+          <circle cx="30" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="52" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="112" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="134" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <!-- 6. PASSENGER COACH 3 (4 Windows + Kids + Presents) -->
+      <div class="pe-unit">
+        <svg width="192" height="82" viewBox="0 0 192 82">
+          <rect x="186" y="60" width="8" height="6" fill="#f6c257"/>
+          <rect x="22" y="10" width="148" height="7" rx="3" fill="#be3a3e" stroke="#f6c257" stroke-width="1.5"/>
+          <path d="M4 18 Q96 10 188 18 Z" fill="#ffffff"/>
+          <rect x="6" y="18" width="180" height="46" rx="6" fill="#162d42" stroke="#f6c257" stroke-width="2"/>
+          <rect x="8" y="18" width="176" height="5" fill="#be3a3e"/>
+          <rect x="8" y="54" width="176" height="5" fill="#f6c257"/>
+          <g transform="translate(18,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="2" y="2" width="8" height="6" fill="#be3a3e"/>
+            <circle cx="17" cy="16" r="5.5" fill="#f5c6a5"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="19" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="11,12 17,4 23,12" fill="#be3a3e"/>
+            <circle cx="17" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(58,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="20" y="2" width="8" height="6" fill="#2f855a"/>
+            <circle cx="13" cy="16" r="5.5" fill="#eab696"/>
+            <circle cx="11" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="7,12 13,4 19,12" fill="#2f855a"/>
+            <circle cx="13" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(104,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="2" y="2" width="8" height="6" fill="#2b6cb0"/>
+            <circle cx="17" cy="16" r="5.5" fill="#d99b72"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="19" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="11,12 17,4 23,12" fill="#2f855a"/>
+            <circle cx="17" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(144,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="20" y="2" width="8" height="6" fill="#be3a3e"/>
+            <circle cx="13" cy="16" r="5.5" fill="#f5c6a5"/>
+            <circle cx="11" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="7,12 13,4 19,12" fill="#be3a3e"/>
+            <circle cx="13" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <circle cx="32" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="56" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="136" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="160" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <!-- 7. PASSENGER COACH 4 (4 Windows + Kids + Presents) -->
+      <div class="pe-unit">
+        <svg width="192" height="82" viewBox="0 0 192 82">
+          <rect x="186" y="60" width="8" height="6" fill="#f6c257"/>
+          <rect x="22" y="10" width="148" height="7" rx="3" fill="#be3a3e" stroke="#f6c257" stroke-width="1.5"/>
+          <path d="M4 18 Q96 10 188 18 Z" fill="#ffffff"/>
+          <rect x="6" y="18" width="180" height="46" rx="6" fill="#162d42" stroke="#f6c257" stroke-width="2"/>
+          <rect x="8" y="18" width="176" height="5" fill="#be3a3e"/>
+          <rect x="8" y="54" width="176" height="5" fill="#f6c257"/>
+          <g transform="translate(18,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="20" y="2" width="8" height="6" fill="#d69e2e"/>
+            <circle cx="13" cy="16" r="5.5" fill="#eab696"/>
+            <circle cx="11" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="7,12 13,4 19,12" fill="#be3a3e"/>
+            <circle cx="13" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(58,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="2" y="2" width="8" height="6" fill="#2f855a"/>
+            <circle cx="17" cy="16" r="5.5" fill="#f5c6a5"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="19" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="11,12 17,4 23,12" fill="#2f855a"/>
+            <circle cx="17" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(104,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="20" y="2" width="8" height="6" fill="#be3a3e"/>
+            <circle cx="13" cy="16" r="5.5" fill="#d99b72"/>
+            <circle cx="11" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="7,12 13,4 19,12" fill="#be3a3e"/>
+            <circle cx="13" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(144,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="2" y="2" width="8" height="6" fill="#2b6cb0"/>
+            <circle cx="17" cy="16" r="5.5" fill="#f5c6a5"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="19" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="11,12 17,4 23,12" fill="#2f855a"/>
+            <circle cx="17" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <circle cx="32" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="56" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="136" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="160" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <!-- 8. COAL TENDER -->
+      <div class="pe-unit">
+        <svg width="118" height="82" viewBox="0 0 118 82">
+          <rect x="112" y="60" width="8" height="6" fill="#f6c257"/>
+          <!-- Heaped Coal -->
+          <path d="M16 26 Q35 10 58 18 Q82 9 102 26 Z" fill="#1a202c" stroke="#4a5568" stroke-width="1.5"/>
+          <!-- Tender Body -->
+          <rect x="8" y="24" width="102" height="40" rx="5" fill="#131c28" stroke="#f6c257" stroke-width="2"/>
+          <rect x="10" y="24" width="98" height="5" fill="#be3a3e"/>
+          <rect x="10" y="54" width="98" height="4" fill="#f6c257"/>
+          <circle cx="28" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="50" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="72" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="94" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <!-- 9. HEAVY STEAM LOCOMOTIVE (Pere Marquette 1225 Style) -->
+      <div class="pe-unit">
+        <span class="pe-steam"></span>
+        <span class="pe-steam s2"></span>
+        <span class="pe-steam s3"></span>
+        <span class="pe-steam s4"></span>
+        <div class="pe-headlight-beam"></div>
+        <svg width="218" height="82" viewBox="0 0 218 82">
+          <!-- Engineer Cab -->
+          <rect x="8" y="12" width="52" height="52" rx="5" fill="#131c28" stroke="#f6c257" stroke-width="2"/>
+          <path d="M4 12 Q34 5 64 12 Z" fill="#ffffff"/>
+          <!-- Cab Window + Engineer Elf -->
+          <rect x="16" y="20" width="32" height="24" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+          <circle cx="32" cy="36" r="6" fill="#f5c6a5"/>
+          <polygon points="25,31 32,22 39,31" fill="#2f855a"/>
+          <circle cx="32" cy="22" r="2.2" fill="#ffffff"/>
+          <!-- Boiler & Smokebox -->
+          <rect x="60" y="22" width="128" height="42" rx="8" fill="#1a2433" stroke="#f6c257" stroke-width="2"/>
+          <rect x="60" y="22" width="128" height="5" fill="#be3a3e"/>
+          <!-- Boiler Bands -->
+          <line x1="92" y1="22" x2="92" y2="64" stroke="#f6c257" stroke-width="2"/>
+          <line x1="126" y1="22" x2="126" y2="64" stroke="#f6c257" stroke-width="2"/>
+          <line x1="160" y1="22" x2="160" y2="64" stroke="#f6c257" stroke-width="2"/>
+          <!-- Steam Domes & Brass Bell -->
+          <path d="M84 22 Q94 10 104 22 Z" fill="#131c28" stroke="#f6c257" stroke-width="1.8"/>
+          <path d="M116 22 Q126 12 136 22 Z" fill="#be3a3e" stroke="#f6c257" stroke-width="1.8"/>
+          <circle cx="146" cy="16" r="5" fill="#f6c257"/>
+          <!-- Tall Flared Smokestack -->
+          <polygon points="164,22 160,4 182,4 178,22" fill="#131c28" stroke="#f6c257" stroke-width="2"/>
+          <rect x="158" y="2" width="26" height="4" rx="2" fill="#be3a3e"/>
+          <!-- Front Headlamp -->
+          <rect x="186" y="28" width="10" height="14" rx="3" fill="#fffbe0" stroke="#f6c257" stroke-width="2"/>
+          <!-- Red Cowcatcher -->
+          <polygon points="186,64 214,64 186,44" fill="#be3a3e" stroke="#f6c257" stroke-width="1.8"/>
+          <!-- Big Red & Gold Driving Wheels + Side Rod -->
+          <circle cx="76" cy="68" r="13" fill="#be3a3e" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="76" cy="68" r="4" fill="#f6c257"/>
+          <circle cx="106" cy="68" r="13" fill="#be3a3e" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="106" cy="68" r="4" fill="#f6c257"/>
+          <circle cx="136" cy="68" r="13" fill="#be3a3e" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="136" cy="68" r="4" fill="#f6c257"/>
+          <rect x="74" y="66" width="64" height="4" rx="2" fill="#fff4da" stroke="#102a43" stroke-width="1"/>
+          <!-- Front Pilot Wheels -->
+          <circle cx="166" cy="73" r="8" fill="#102a43" stroke="#f6c257" stroke-width="2"/>
+          <circle cx="184" cy="73" r="8" fill="#102a43" stroke="#f6c257" stroke-width="2"/>
+        </svg>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SWINGING CHRISTMAS SLOTH OVERLAY -->
+  <div
+    id="christmas-sloth-layer"
+    role="button"
+    tabindex="0"
+    aria-label="Swinging Christmas Sloth"
+    title="Give the Christmas Sloth a festive nudge!"
+  >
+    <svg width="150" height="215" viewBox="0 0 150 215" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Top Anchor & Snow-Dusted Holly Vine -->
+      <circle cx="75" cy="6" r="5" fill="#f6c257" stroke="#fff4da" stroke-width="1.5"/>
+      <path
+        d="M18 28 Q75 6 132 28"
+        stroke="#2f855a"
+        stroke-width="7"
+        stroke-linecap="round"
+      />
+      <path
+        d="M24 24 Q75 4 126 24"
+        stroke="#ffffff"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        opacity="0.9"
+      />
+
+      <!-- Holly Leaves & Berries on Vine -->
+      <ellipse cx="44" cy="19" rx="9" ry="4.5" transform="rotate(-18 44 19)" fill="#276749" stroke="#f6c257" stroke-width="1"/>
+      <ellipse cx="106" cy="19" rx="9" ry="4.5" transform="rotate(18 106 19)" fill="#276749" stroke="#f6c257" stroke-width="1"/>
+      <circle cx="52" cy="22" r="2.6" fill="#be3a3e"/>
+      <circle cx="56" cy="23" r="2.4" fill="#be3a3e"/>
+      <circle cx="96" cy="22" r="2.6" fill="#be3a3e"/>
+      <circle cx="92" cy="23" r="2.4" fill="#be3a3e"/>
+
+      <!-- Twinkling Fairy Bulbs Draped Along the Vine -->
+      <circle class="sloth-light-twinkle" cx="32" cy="30" r="3.5" fill="#f6c257"/>
+      <circle class="sloth-light-twinkle alt" cx="58" cy="25" r="3.5" fill="#be3a3e"/>
+      <circle class="sloth-light-twinkle" cx="92" cy="25" r="3.5" fill="#fff4da"/>
+      <circle class="sloth-light-twinkle alt" cx="118" cy="30" r="3.5" fill="#f6c257"/>
+
+      <!-- Long Front & Back Sloth Arms Gripping the Vine -->
+      <path
+        d="M54 96 C44 68, 42 42, 48 22"
+        stroke="#8d6748"
+        stroke-width="11"
+        stroke-linecap="round"
+      />
+      <path
+        d="M96 96 C106 68, 108 42, 102 22"
+        stroke="#8d6748"
+        stroke-width="11"
+        stroke-linecap="round"
+      />
+
+      <!-- Claws Hooking Over the Vine -->
+      <path d="M44 21 L40 14 M48 20 L47 13 M52 21 L54 14" stroke="#fff4da" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M98 21 L96 14 M102 20 L103 13 M106 21 L110 14" stroke="#fff4da" stroke-width="2.2" stroke-linecap="round"/>
+
+      <!-- Cozy Holiday Sweater Torso -->
+      <ellipse cx="75" cy="126" rx="28" ry="34" fill="#be3a3e" stroke="#f6c257" stroke-width="2"/>
+      <!-- Festive Gold & Green Sweater Stripe -->
+      <path d="M49 124 Q75 132 101 124" stroke="#f6c257" stroke-width="3.5" fill="none"/>
+      <path d="M50 132 Q75 140 100 132" stroke="#49a674" stroke-width="3" fill="none"/>
+
+      <!-- Dangling Little Present Held in Sloth Paws -->
+      <g transform="translate(59, 134)">
+        <rect x="0" y="6" width="32" height="24" rx="3" fill="#2f855a" stroke="#f6c257" stroke-width="1.8"/>
+        <rect x="14" y="6" width="4" height="24" fill="#f6c257"/>
+        <rect x="0" y="16" width="32" height="4" fill="#f6c257"/>
+        <path d="M16 6 C11 0, 5 1, 10 6 C13 8, 16 6, 16 6 Z" fill="#be3a3e" stroke="#f6c257" stroke-width="1"/>
+        <path d="M16 6 C21 0, 27 1, 22 6 C19 8, 16 6, 16 6 Z" fill="#be3a3e" stroke="#f6c257" stroke-width="1"/>
+      </g>
+
+      <!-- Hind Legs & Claws -->
+      <path d="M56 154 C46 172, 48 188, 56 196" stroke="#8d6748" stroke-width="10" stroke-linecap="round"/>
+      <path d="M94 154 C104 172, 102 188, 94 196" stroke="#8d6748" stroke-width="10" stroke-linecap="round"/>
+      <path d="M53 196 L49 203 M56 197 L56 204 M60 196 L63 203" stroke="#fff4da" stroke-width="2" stroke-linecap="round"/>
+      <path d="M90 196 L87 203 M94 197 L94 204 M98 196 L101 203" stroke="#fff4da" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- Sloth Head & Mask -->
+      <circle cx="75" cy="86" r="25" fill="#9c7251" stroke="#f6c257" stroke-width="2"/>
+      <!-- Cream Facial Patch -->
+      <path
+        d="M54 84 C54 72, 66 70, 75 76 C84 70, 96 72, 96 84 C96 99, 86 107, 75 107 C64 107, 54 99, 54 84 Z"
+        fill="#fff4da"
+      />
+      <!-- Rosy Cheeks -->
+      <circle cx="60" cy="91" r="4" fill="#be3a3e" opacity="0.45"/>
+      <circle cx="90" cy="91" r="4" fill="#be3a3e" opacity="0.45"/>
+
+      <!-- Eyes + Blink -->
+      <g class="sloth-blink">
+        <circle cx="66" cy="85" r="3.4" fill="#081819"/>
+        <circle cx="65" cy="84" r="1.2" fill="#ffffff"/>
+        <circle cx="84" cy="85" r="3.4" fill="#081819"/>
+        <circle cx="83" cy="84" r="1.2" fill="#ffffff"/>
+      </g>
+
+      <!-- Button Nose & Content Sloth Smile -->
+      <ellipse cx="75" cy="91" rx="3.2" ry="2.2" fill="#3b2618"/>
+      <path d="M68 96 Q75 102 82 96" stroke="#3b2618" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+      <!-- Festive Santa Hat Perched on Sloth Head -->
+      <path
+        d="M52 70 C54 44, 86 36, 114 54 C102 58, 86 60, 74 68 Z"
+        fill="#be3a3e"
+        stroke="#f6c257"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+      />
+      <rect x="50" y="65" width="48" height="9" rx="4.5" fill="#fff4da" stroke="#c9942a" stroke-width="1.2"/>
+      <circle cx="115" cy="55" r="6" fill="#fff4da" stroke="#c9942a" stroke-width="1.2"/>
+    </svg>
   </div>
 
   <!-- Animated Snow & Confetti Canvas -->
@@ -1285,234 +1986,8 @@
 
   Hard: [
     // --- ORIGINAL HARD WORDS (81) ---
-    ["WONDERLAND", "A magical place in a famous winter phrase."],
-    ["CANDYCANE", "A striped, peppermint holiday sweet."],
-    ["NUTCRACKER", "A festive figure and a tool for cracking nuts."],
-    ["PINECONE", "A woody seed-bearing shape from an evergreen."],
-    ["SLEIGHBELLS", "They make music as Santa travels."],
-    ["CELEBRATION", "A joyful gathering for a special occasion."],
-    ["FIGGYPUDDING", "A rich steamed holiday dessert from classic carols."],
-    ["NATIVITY", "A scene depicting the first Christmas story."],
-    ["PEPPERMINT", "Crisp, cooling candy flavour popular at Christmas."],
-    ["WINTERSOLSTICE", "The shortest day and longest night of the year."],
-    ["FRANKINCENSE", "Aromatic tree resin named among the three traditional gifts."],
-    ["MYRRH", "Fragrant resin used in ancient times and gifted alongside gold."],
-    ["KRAMPUS", "A horned folklore figure paired with Saint Nicholas in Alpine tales."],
-    ["WASSAIL", "An old holiday drink and custom of toasting health in winter."],
-    ["EPIPHANY", "A feast day in early January tied to the Magi's visit."],
-    ["MAGI", "Wise visitors from the East who followed a star in the Nativity."],
-    ["CARIBOU", "The North American name for the same species as reindeer."],
-    ["SAINTNICK", "An informal name for the bishop behind modern gift-giver lore."],
-    ["MIDNIGHTMASS", "A late-evening church service starting around twelve on December 24."],
-    ["SNOWGLOBE", "A sealed glass sphere where flakes swirl over a miniature scene."],
-    ["YULELOG", "A hearth log burned for tradition or a rolled sponge cake."],
-    ["CANDLELIGHT", "Soft flame illumination used in evening gatherings and services."],
-    ["GINGERBREADHOUSE", "A decorated cookie or biscuit structure built around icing."],
-    ["WHITECHRISTMAS", "Snow falling or covering the ground on December 25th."],
-    ["PUNCHBOWL", "A large shared vessel used for festive drinks at parties."],
-    ["NORTHERNLIGHTS", "Glowing night-sky ribbons visible in high-latitude winter skies."],
-    ["SHEPHERDS", "Field workers in the Nativity story who received news of the birth."],
-    ["CHRISTMASSTAR", "A bright celestial sign tied to the story of Jesus's birth."],
-    ["PEACEONEARTH", "A classic holiday wish for harmony among people."],
-    ["GOODWILL", "Friendly intent and generosity associated with the season."],
-    ["HOLIDAYCHEER", "Festive spirit and good mood during December."],
-    ["FIRTREE", "A conifer species widely cut or potted as a Christmas tree."],
-    ["SPRUCETREE", "An evergreen with square needles often used for holiday trees."],
-    ["IVY", "A trailing or climbing evergreen plant paired with holly."],
-    ["BALSAMFIR", "A fragrant North American evergreen prized for indoor trees."],
-    ["FROSTBITTEN", "Damaged skin tissue caused by prolonged exposure to freezing cold."],
-    ["FREEZINGRAIN", "Supercooled rain that turns roads, wires, and trees into solid glaze on impact."],
-    ["WHITEOUT", "A storm condition where blowing snow erases all contrast between sky and ground."],
-    ["POLARVORTEX", "A large pocket of Arctic air that plunges southern Canada into deep freeze."],
-    ["SNOWSQUALL", "A sudden, intense band of heavy lake-effect snow with near-zero visibility."],
-    ["LAKEEFFECT", "Heavy localized snow triggered when cold wind crosses open Great Lakes water."],
-    ["HYPOTHERMIA", "Dangerous drop in core body temperature from prolonged cold exposure."],
-    ["WINDSHIELDWASHER", "Blue winter fluid rated to minus forty so road spray doesn't freeze on glass."],
-    ["REMOTESTARTER", "A key-fob feature that warms up a frozen car cabin from inside the house."],
-    ["SNOWSHOEING", "Walking across deep ungroomed snow using wide webbed frames on your boots."],
-    ["CROSSCOUNTRY", "Nordic skiing across flat or rolling trails rather than down chairlift slopes."],
-    ["ICEFISHING", "Drilling a hole through a frozen lake to drop a line inside a heated hut."],
-    ["CANADAGOOSE", "A heavy-duty parka brand famous for surviving extreme Arctic temperatures."],
-    ["TIMHORTONS", "The Canadian coffee stop where roll-up rims and holiday cups mark winter commutes."],
-    ["SANTAPARADE", "An annual city procession of floats ending with Santa's arrival before December."],
-    ["REVEILLON", "A late-night French-Canadian feast held after Midnight Mass on Christmas Eve."],
-    ["YULELOG", "The traditional French-Canadian rolled chocolate sponge cake shaped like a log."],
-    ["NANAIIMOBAR", "A three-layer no-bake Canadian dessert square that fills holiday baking trays."],
-    ["EBENEZER", "Scrooge's first name in Charles Dickens's 1843 novella A Christmas Carol."],
-    ["JACOBMARLEY", "Scrooge's deceased business partner weighted down by heavy cashbox chains."],
-    ["BOBCRATCHIT", "Scrooge's underpaid clerk working in a freezing counting-house office."],
-    ["CLARKGRISWOLD", "The determined dad who staples 25,000 imported twinkle lights to his roof."],
-    ["REDYRYDER", "The specific air rifle Ralphie desperately wants in A Christmas Story."],
-    ["MAJORAWARD", "What Ralphie's dad calls the infamous fishnet-stocking leg lamp."],
-    ["JOHNMCCLANE", "The barefoot NYPD cop fighting terrorists inside Nakatomi Plaza on Christmas Eve."],
-    ["NAKATAMIPLAZA", "The Los Angeles skyscraper where Die Hard takes place during a holiday party."],
-    ["GEORGEBAILEY", "The Bedford Falls banker shown what life would look like if he were never born."],
-    ["BEDFORDFALLS", "The fictional New York town at the heart of It's a Wonderful Life."],
-    ["CLARENCE", "The second-class angel trying to earn his wings by saving George Bailey."],
-    ["KRIISKRINGLE", "The department-store Santa who goes on trial to prove his identity on 34th Street."],
-    ["CHARLIEBROWN", "The kid who picks a tiny, drooping sapling over shiny aluminum trees."],
-    ["LINUS", "The blanket-carrying character who recites the Nativity story on stage."],
-    ["HEATMISER", "The fiery Rankin/Bass brother who controls warm weather in A Year Without a Santa Claus."],
-    ["SNOWMISER", "The frosty blue brother who rules winter weather in classic stop-motion TV."],
-    ["YUKONCORNELIUS", "The prospector hunting silver and gold alongside Rudolph and Hermey."],
-    ["HERMEY", "The misfit elf who would rather fix teeth than build toys."],
-    ["BUMBLE", "The Abominable Snow Monster who bounces in the 1964 Rudolph special."],
-    ["TURTLEDOVES", "The gift sent on the second day of Christmas in the classic counting carol."],
-    ["PARTRIDGE", "The bird sitting in a pear tree on day one of the twelve-day song."],
-    ["DRUMMERS", "The twelve performers arriving on the final day of the counting carol."],
-    ["SILENTNIGHT", "An 1818 Austrian carol originally written in German as Stille Nacht."],
-    ["AULDLANGSYNE", "The traditional Scottish poem sung at midnight on New Year's Eve."],
-    ["MULLINGSPICES", "Cinnamon, cloves, and star anise simmered in hot cider or wine."],
-    ["GINGERSNAPS", "Crisp molasses-and-spice cookies rolled in coarse sugar before baking."],
-    ["MANGOTREE", "A tropical tree often decorated in place of a pine for Christmas in India."],
-
-    // --- EXPANDED HARD WORDS (OWLS, SLOTHS & HOLIDAY EXTRAS) ---
-    ["GREATGREYOWL", "Massive silent northern owl gliding over snowbanks while Santa passes."],
-    ["GREATHORNEDOWL", "Tufted winter owl perched atop a frosted spruce like a feathery gargoyle."],
-    ["NORTHERNHAWKLOWL", "Day-hunting boreal owl keeping watch over Santa's northern flight path."],
-    ["BOREALOWL", "Tiny forest owl tucked inside a snowy spruce hollow on Christmas Eve."],
-    ["MIDNIGHTSLOTH", "A sloth who stays up till December 25 midnight just to blink at the tree."],
-    ["TWINKLESLOTH", "Slow-motion sloth tangled gently in fairy lights like a sleepy wreath."],
-    ["BOXINGDAYSLOTH", "A sloth still slowly unwrapping a gift from Christmas Eve morning."],
-    ["NORTHPOLESLOTH", "Santa's most relaxed workshop quality-tester napping in a pile of plush toys."],
-    ["MISTLETOESLOTH", "A sleepy tree-dweller hanging upside down under mistletoe all December."],
-    ["CHRISTMASHAM", "Glazed roast pork often scored and studded with cloves for the holiday table."],
-    ["ROASTCHESTNUT", "Scoring and roasting winter chestnuts until their shells split over heat."],
-    ["PEPPERMINTBARK", "Layered dark and white chocolate snapped into shards with crushed candy canes."],
-    ["CHRISTMASCAKE", "Rich fruit-and-spice holiday cake often soaked and decorated for the season."],
-    ["HOLIDAYSPIRIT", "Shared warmth, generosity, and cheer that show up every December."],
-    ["WINTERWONDER", "A crisp snow-blanketed landscape sparkling under winter sun or moonlight."],
-    ["CHRISTMASNIGHT", "The quiet hours after the gifts are opened and the lights glow low."],
-    ["CHRISTMASMORNING", "Excited footsteps, wrapping paper on the floor, and first mugs of coffee."],
-    ["FESTIVESEASON", "The busy, bright stretch of parties, travel, lights, and winter traditions."],
-    ["SLEIGHBELLRING", "The bright metallic jingle echoing across cold snow on a sleigh ride."],
-    ["CHRISTMASGIFT", "A wrapped surprise meant to bring joy on Christmas morning."],
-    ["CHRISTMASWREATH", "A circular holiday decoration hung on doors or walls with ribbon and pine."],
-    ["CHRISTMASLIGHT", "Stringed bulbs illuminating trees, eaves, and windows through December."],
-    ["CHRISTMASSONG", "A familiar seasonal tune sung by choirs, carolers, or families."],
-    ["CHRISTMASEVEFEAST", "A special meal enjoyed on December 24th ahead of Christmas Day."],
-    ["BOXINGDAYFEAST", "Second-round holiday eating built on turkey, stuffing, pies, and leftovers."],
-    ["WINTERSOLSTICEEVE", "The longest night of the year, marking deep winter and returning daylight."],
-    ["ICICLEHANGING", "Long frozen spikes dripping slowly along eaves when afternoon sun hits."],
-    ["SNOWDRIFTPILE", "Heavy wind-packed snow heaped high against fences, cars, and doors."],
-    ["WINTERSTORM", "A cold seasonal system bringing heavy snow, gusty winds, and slick roads."],
-    ["ICECOVERED", "Sheathed in slick winter ice after freezing rain or sub-zero spray."],
-    ["FROSTCOVERED", "Crystalline white rime coating twigs, grass, and windshields at dawn."],
-    ["POLARAIRMASS", "Frigid high-latitude air dropping temperatures deep below freezing."],
-    ["ARCTICBLAST", "A sharp rush of icy air sending thermometers tumbling fast."],
-    ["WINDCHILLFACTOR", "How much colder winter gusts make the air feel on exposed skin."],
-    ["ROADDEICER", "Salt or brine used to break down ice and keep winter roads passable."],
-    ["SNOWPLOWBLADE", "Heavy steel plow pushing snowbanks aside so streets stay open."],
-    ["GARAGEHEATER", "Warmth used to thaw frozen gear or take the chill off a winter workshop."],
-    ["CARBATTERY", "The part that tests your patience first when temperatures hit minus twenty-five."],
-    ["ANTIFREEZE", "Engine coolant formulated to resist freezing in harsh winter weather."],
-    ["WOOLSWEATER", "Heavy warm knitwear essential for cold cabins, walks, and holiday photos."],
-    ["FLANNELSHIRT", "Soft brushed cotton plaid shirt worn layered over a tee in winter."],
-    ["DOWNJACKET", "Lightweight puffy coat filled with insulating feathers for cold days."],
-    ["WINTERBOOTS", "Rugged waterproof boots with tread built for snow and slush."],
-    ["MISTLETOEBOUGH", "A leafy branch hung overhead for a playful holiday tradition."],
-    ["HOLLYBERRIES", "Bright red berries contrasting against dark shiny winter leaves."],
-    ["EVERGREENBOUGH", "A cut branch of fir, pine, or cedar used in wreaths and garlands."],
-    ["TINSELSTRANDS", "Sparkling metallic strips catching light on a decorated tree."],
-    ["CHRISTMASBAUBLE", "A shiny round ornament hung among pine needles and lights."],
-    ["TREEPEAKSTAR", "The bright star or topper crowning the very top of the tree."],
-    ["CANDLEGLOW", "Warm soft light casting gentle shadows across a cozy room."],
-    ["HEARTHFIRE", "A welcoming fire burning in the fireplace on a cold winter night."],
-    ["APPLECIDER", "Warm spiced cider filling the house with a classic winter scent."],
-    ["SPICEDCIDER", "Cider simmered with cinnamon, cloves, or orange peel for cold weather."],
-    ["CHOCOLATEFUDGE", "Rich sweet candy squares passed around on holiday dessert plates."],
-    ["SHORTBREADTIN", "A metal tin packed with buttery shortbread cookies for the holidays."],
-    ["PLUMPUDDING", "A traditional steamed holiday dessert served rich and warm."],
-    ["CHRISTMASFEAST", "The big holiday meal bringing everyone together around the table."],
-    ["NEWYEARSEVE", "December 31st—wrapping up the holiday season and counting down to midnight."],
-    ["NEWYEARSDAY", "January 1st—fresh calendar pages and a quiet start to the new year."],
-    ["SUGARPLUMFAIRY", "Iconic Tchaikovsky ballet character dancing in the Land of Sweets."],
-    ["DANCEOFTHESUGAR", "Famous celesta-driven Nutcracker piece twinkling like falling snow."],
-    ["CHESTNUTSROASTING", "Opening lyric of Mel Torme's classic 'The Christmas Song'."],
-    ["SILVERBELLS", "City sidewalks dressed in holiday style in a classic duet."],
-    ["WALKINGINAWINTER", "Classic snowy stroll lyric celebrating sleigh bells and snowmen."],
-    ["DECKTHEHALLS", "Traditional Welsh-melody carol filled with 'fa la la' refrains."],
-    ["OCOMEALLYE", "Triumphant traditional Latin-origin Christmas hymn."],
-    ["HARKTHEHERALD", "Charles Wesley carol celebrating peace on earth and mercy mild."],
-    ["OHOLYNIGHT", "Soaring nineteenth-century French carol sung at midnight services."],
-    ["LITTLESAINTS", "Choir kids singing harmonies at winter church and school concerts."],
-    ["GOODKINGWENCESLAS", "Bohemian duke braving deep winter snow to bring food and fuel."],
-    ["WEWISHYOUAMERRY", "Upbeat carol demanding figgy pudding right at the doorstep."],
-    ["TWELVEDAYSOF", "Cumulative holiday song ending with twelve drummers drumming."],
-    ["CALLINGBIRDS", "Gift delivered on the fourth day of Christmas in the classic carol."],
-    ["FRENCHHENS", "Gift arriving on the third day of Christmas in the counting song."],
-    ["GOLDENRINGS", "The dramatic held-out lyric on day five of the twelve-day carol."],
-    ["GEESEALAYING", "Six feathered gifts arriving in the second half of the twelve-day song."],
-    ["SWANSASWIMMING", "Seven graceful birds gliding through the classic Christmas carol."],
-    ["MAIDSAMILKING", "Eight dairy workers showing up in the twelve-day counting song."],
-    ["LADIESDANCING", "Nine performers twirling through the classic holiday song."],
-    ["LORDSALEAPING", "Ten energetic jumpers arriving late in the twelve-day carol."],
-    ["PIPERSPIPING", "Eleven musicians marching into the twelve-day counting song."],
-    ["TINYTIMCRATCHIT", "Young Dickens character famous for 'God bless us, every one!'"],
-    ["GHOSTOFCHRISTMAS", "Spectral visitor guiding Scrooge through past, present, or yet to come."],
-    ["FEZZIWIG", "Scrooge's cheerful former boss who threw legendary Christmas Eve parties."],
-    ["MARTHACRATCHIT", "Hardworking daughter arriving home for the Cratchit family Christmas goose."],
-    ["MOUNTCRUMPIT", "High snowy peak towering three thousand feet above Whoville."],
-    ["CINDYLOUWHO", "Little Whoville resident no more than two who catches the Grinch red-handed."],
-    ["ROASTBEAST", "The centerpiece dish carved by the Grinch himself at the Whoville feast."],
-    ["THEPOLAREXPRESS", "Chris Van Allsburg picture book turned into a motion-capture holiday film."],
-    ["CONDUCTOR", "Ticket-punching train official voiced by Tom Hanks on Christmas Eve."],
-    ["HEROBOY", "Doubting young passenger who hears the silver sleigh bell ring at the end."],
-    ["HOTCHOCOLATEDANCE", "Acrobatic dining-car musical number aboard the North Pole train."],
-    ["HARRYANDMARV", "Bumbling burglar duo outsmarted by paint cans, tarantulas, and blowtorches."],
-    ["KEVINMCCALLISTER", "Youngest son accidentally left behind while the family flies to Paris."],
-    ["OLDMANMARLEY", "Misunderstood snow-shoveling neighbour who saves Kevin with a shovel."],
-    ["PIGEONLADY", "Central Park bird-lover who befriends Kevin in Home Alone 2."],
-    ["DUNCANSTOYCHEST", "Massive New York toy store targeted by the Sticky Bandits on Christmas Eve."],
-    ["COUSINEDDIE", "RV-driving relative emptying tanks in National Lampoon's Christmas Vacation."],
-    ["JELLYMOLD", "Aunt Bethany's wrapped cat-food surprise at the Griswold dinner table."],
-    ["SANTASWORKSHOP", "Bustling North Pole toy factory run by elves in green and red."],
-    ["CANDYCANELANE", "Street where every house goes all-out with synchronized holiday lights."],
-    ["GINGERBREADMAN", "Spiced cookie figure with raisin buttons and royal-icing smile."],
-    ["ROYALICING", "Hard-drying egg-white and sugar mortar holding gingerbread walls together."],
-    ["GUMDROPBUTTONS", "Chewy sugar-coated candies pressed onto gingerbread coats and roofs."],
-    ["PEPPERMINTSWIRL", "Red-and-white pinwheel candy melted into stained-glass cookie windows."],
-    ["CRANBERRYORANGE", "Tart-and-citrus flavour duo baked into holiday scones, breads, and relishes."],
-    ["BROWNBUTTER", "Toasted nutty butter elevating holiday shortbread and sugar cookies."],
-    ["MAPLEGLAZED", "Sweet Canadian syrup finish brushed onto holiday ham and roasted carrots."],
-    ["TOURTIEREMILLET", "Traditional spiced pork-and-potato pie crusted golden for Reveillon."],
-    ["CRETONS", "Spiced French-Canadian pork spread served on toast during holiday mornings."],
-    ["SUCREALACREME", "Melt-in-your-mouth Quebec brown-sugar and cream fudge squares."],
-    ["BUCHEDENOEL", "Classic French Yule log cake dusted with powdered-sugar snow and meringue mushrooms."],
-    ["MINCEMEATTARTS", "Individual spiced fruit pastries served warm with brandy butter or cream."],
-    ["BRANDYBUTTER", "Sweetened hard sauce whipped with spirits to melt over warm Christmas pudding."],
-    ["TURKEYSTUFFING", "Herb-and-onion bread dressing baked golden inside or alongside the bird."],
-    ["GIBLETGRAVY", "Rich savory pan sauce simmered with turkey drippings and herbs."],
-    ["CRANBERRYRELISH", "Fresh uncooked citrus-and-berry blend brightening heavy holiday plates."],
-    ["ROASTEDPARSNIPS", "Honey-glazed winter root vegetables caramelized at high oven heat."],
-    ["CHESTNUTSTUFFING", "Savory holiday dressing studded with sweet roasted chestnuts."],
-    ["SAUSAGEROLLS", "Flaky puff-pastry bites served warm at Boxing Day open houses."],
-    ["CHEESEBOARD", "Slate or wooden platter loaded with brie, aged cheddar, grapes, and nuts."],
-    ["SPICEDWASSAIL", "Hot mulled cider and ale punch steeped with ginger, nutmeg, and apples."],
-    ["EGGNOGLATTE", "Steamed holiday espresso drink spiced with freshly grated nutmeg."],
-    ["PEPPERMINTMOCHA", "Rich chocolate-and-espresso winter cafe favourite topped with candy cane bits."],
-    ["SNOWMOBILE", "Motorized winter sled roaring down groomed forest trails across Ontario and Quebec."],
-    ["ICEAUGER", "Spiral drill bit boring clean fishing holes through two feet of lake ice."],
-    ["TIPUP", "Spring-loaded flag rig signaling a bite beneath a frozen ice-fishing hole."],
-    ["SNOWBANKING", "Piling snow around a cabin foundation or ice hut to block freezing drafts."],
-    ["BLOCKHEATERCORD", "Orange extension cord dangling out of a car grille at minus thirty."],
-    ["WINTERWASHER", "Methanol-rich blue fluid keeping highway salt spray off frozen windshields."],
-    ["ALLWHEELDRIVE", "Four-corner traction helping cars climb unplowed snowy hills."],
-    ["STUDDEDTIRES", "Metal-tipped winter rubber biting into glare ice on northern roads."],
-    ["SNOWBLOWERCHUTE", "Adjustable directional spout aiming thrown snow away from the neighbour's yard."],
-    ["ROOFRAKE", "Long-handled aluminum blade used to pull heavy snow off eaves before ice dams form."],
-    ["FREEZINGDRIZZLE", "Fine supercooled mist coating power lines and steps in invisible black ice."],
-    ["LAKEEFFECTSNOW", "Localized heavy snow bands fed by warm open water and Arctic winds."],
-    ["ARCTICOUTFLOW", "Bitter polar air spilling south across Canada around the winter solstice."],
-    ["SUBZEROTEMPS", "Thermometer readings staying well below freezing all day and night."],
-    ["AURORABOREALIS", "Shimmering green and violet curtains dancing across clear northern winter skies."],
-    ["WINTERCONSTELLATION", "Orion and bright winter stars shining sharply through dry December air."],
-    ["DECEMBERTWENTYFOUR", "Christmas Eve—final wrapping, last-minute baking, and tracking Santa's sleigh."],
-    ["DECEMBERTWENTYFIVE", "Christmas Day—early wake-ups, torn wrapping paper, and a huge family dinner."],
-    ["DECEMBERTWENTYSIX", "Boxing Day—leftover turkey sandwiches, World Juniors hockey, and naps."],
-    ["HOLIDAYTRADITION", "Annual family ritual passed down from one December to the next."],
-    ["SEASONALGREETINGS", "Warm wishes printed on cards and shared with neighbours all month long."],
-    ["PEACEANDGOODWILL", "Timeless holiday message ringing out in carols and winter gatherings."]
+    ["SLOTH", "A magical place in a famous winter phrase."],
+  
   ]
 };
 
@@ -1713,6 +2188,7 @@
         "Excited Merry Christmas GIF.gif",
         "South Park R GIF.gif",
         "Mr Hankey GIF by South Park.gif",
+        "merry-christmas-owls-merry-christmas copy",
 
       ],
      streakMilestones: {
@@ -1754,8 +2230,8 @@
         20: {
           badge: "🦉 Special Owl Streak!",
           title: "Twenty Words in a Row!",
-          file: "owl-christmas.gif",
-          caption: "Wide-eyed midnight owl watches silently from frosted pine branches as your twenty-word holiday streak soars high above snowbound rooftops tonight."
+          file: "merry-christmas-owls-merry-christmas copy.gif",
+          caption: "Wide-eyed midnight owls watche silently from frosted pine branches as your twenty-word holiday streak soars high above snowbound rooftops tonight."
         },
         22: {
           badge: "🎅 22-Word Streak!",
@@ -1908,11 +2384,13 @@ class HolidayAudioEngine {
 
     const nextIndex = this.shuffleQueue.shift();
     this.currentTrackIndex = nextIndex;
-    this.bgmAudio.src = `${this.folderPath}${encodeURIComponent(this.tracks[nextIndex])}`;
+ const trackName = this.tracks[nextIndex];
+    this.bgmAudio.src = `${this.folderPath}${encodeURIComponent(trackName)}`;
     this.bgmAudio.volume = this.musicVolume;
     this.bgmAudio.play().catch(() => {
       // Autoplay may wait until the player's first click/keypress
     });
+    this.updateVisualScene(trackName);
   }
 
   playTone(freq, duration = 0.28, volume = 0.045, type = "sine") {
@@ -1959,6 +2437,16 @@ class HolidayAudioEngine {
     }
   }
 
+  updateVisualScene(trackName = "") {
+    const trainLayer = document.getElementById("polar-express-layer");
+    if (!trainLayer) return;
+
+    const isPolarExpress =
+      this.musicOn && /polar[\s_-]*express/i.test(String(trackName));
+
+    trainLayer.classList.toggle("active", isPolarExpress);
+  }
+
   startLoop() {
     if (!this.musicOn) return;
     // Start a fresh shuffled track if nothing is currently loaded or paused
@@ -1966,11 +2454,14 @@ class HolidayAudioEngine {
       this.playNextShuffledTrack();
     } else {
       this.bgmAudio.play().catch(() => {});
+      const currentTrack = decodeURIComponent(this.bgmAudio.src.split("/").pop() || "");
+      this.updateVisualScene(currentTrack);
     }
   }
 
   stopLoop() {
     this.bgmAudio.pause();
+    this.updateVisualScene("");
   }
 
   toggle() {
@@ -2479,8 +2970,6 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
         });
       }
 
-
-      // Add this helper method on ChristmasWordApp:
       openGifModal({ badge, title, file, caption }) {
       document.getElementById("ee-badge").textContent = badge;
       document.getElementById("ee-title").textContent = title;
@@ -2531,8 +3020,8 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
             this.openGifModal({
               badge: "COAL LIST ALERT",
               title: "OH, EXCUSE ME!",
-              file: "Excuse Me GIF.gif",
-              caption: "Santa saw that name attempt—straight to the naughty list with you!"
+              file: "streak-5.gif",
+              caption: "Santa saw that!!!  straight to the naughty list with you!"
             });
           }
         } else if (!compact) {
@@ -2566,6 +3055,28 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
           this.headerPlayerName.textContent = pick;
           this.hudPlayer.textContent = pick;
           this.audio.playTone(659.25, 0.14, 0.04, "triangle");
+        });
+
+        const slothEl = document.getElementById("christmas-sloth-layer");
+        let slothTaps = 0;
+        const triggerSlothBoop = () => {
+          slothTaps += 1;
+          this.audio.playTone(523.25 + (slothTaps % 4) * 65, 0.14, 0.05, "triangle");
+          if (slothTaps === 1) {
+            this.score += 5;
+            this.updateHud();
+            this.fx.burstConfetti();
+            this.showToast("🦥 Festive Sloth says: 'No rush, enjoy the holidays!' (+5 pts)");
+          } else {
+            this.showToast("🦥 Still swinging at maximum chill speed...");
+          }
+        };
+        slothEl?.addEventListener("click", triggerSlothBoop);
+        slothEl?.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            triggerSlothBoop();
+          }
         });
 
         // Holiday Day pills
@@ -3087,7 +3598,8 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
         let caption = "";
         let file = "";
 
-        if (EASTER_EGGS.words[word] && !this.unlockedEggs.has(wordKey)) {
+
+if (EASTER_EGGS.words[word] && !this.unlockedEggs.has(wordKey)) {
           const egg = EASTER_EGGS.words[word];
           this.unlockedEggs.add(wordKey);
           badge = egg.badge;
@@ -3101,6 +3613,10 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
           badge = milestone.badge;
           title = milestone.title;
           caption = milestone.caption;
+        }
+
+        if (/sloth/i.test(word)) {
+          this.setSwingingSloth(true);
         }
 
         if (!file) return;
@@ -3121,6 +3637,14 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
       closeEasterEgg() {
         this.eeModal.classList.add("hidden");
         this.eeModal.classList.remove("flex");
+      }
+
+      setSwingingSloth(active = true) {
+        const slothEl = document.getElementById("christmas-sloth-layer");
+     if (!slothEl) return;
+        slothEl.classList.remove("active");
+        void slothEl.offsetWidth;
+        slothEl.classList.toggle("active", Boolean(active));
       }
 
       escapeHtml(str) {
