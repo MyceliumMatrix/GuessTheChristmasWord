@@ -487,6 +487,59 @@
   }
 }
 
+/* 15-Word Finale Celebration Card (above footer music controls) */
+#finale-celebration-wrap {
+  position: relative;
+  z-index: 20;
+  margin-top: 0.75rem;
+}
+
+.finale-card {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 0.9rem 1.1rem;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(246, 194, 87, 0.22), transparent 55%),
+    linear-gradient(135deg, rgba(16, 43, 40, 0.98), rgba(110, 31, 36, 0.96));
+  border: 1.5px solid rgba(246, 194, 87, 0.75);
+  box-shadow:
+    0 0 24px rgba(246, 194, 87, 0.25),
+    0 14px 30px rgba(0, 0, 0, 0.55);
+  animation: finalePop 0.48s cubic-bezier(0.2, 1.3, 0.38, 1) both;
+}
+
+.finale-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0a1c1b;
+  background: linear-gradient(180deg, #ffe299, #f6c257);
+  border: 1px solid rgba(255, 244, 218, 0.65);
+  box-shadow: 0 4px 14px rgba(246, 194, 87, 0.3);
+  transition: transform 130ms ease, filter 130ms ease;
+}
+
+.finale-link-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+@keyframes finalePop {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
   </style>
 </head>
 <body class="relative selection:bg-[#f6c257] selection:text-[#081819]">
@@ -1288,12 +1341,67 @@
       </section>
     </main>
 
+    <!-- 15-WORD FINALE CELEBRATION (Just above the music footer) -->
+    <div id="finale-celebration-wrap" class="hidden" aria-live="polite">
+      <section class="finale-card text-center" role="region" aria-label="15-Word Holiday Finale">
+        <button
+          id="close-finale-btn"
+          type="button"
+          class="tactile-btn absolute top-2.5 right-2.5 rounded-lg bg-[#081819]/75 hover:bg-[#be3a3e] text-[#fff4da] px-2 py-0.5 text-xs font-bold cursor-pointer"
+          aria-label="Minimize celebration card"
+        >
+          ✕
+        </button>
+
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-[#081819]/70 border border-[#f6c257]/50 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#f6c257]">
+          <span>🎄</span>
+          <span>15 Words Unlocked • Holiday Finale</span>
+        </div>
+
+        <h3 class="font-festive text-lg sm:text-xl font-extrabold text-[#fff4da] mt-1.5">
+          Merry Christmas &amp; Thanks for Playing!
+        </h3>
+        <p class="text-xs text-[#fff4da]/85 mt-0.5">
+          You crushed 15 words — here’s your chaotic bonus vault:
+        </p>
+
+        <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+          <a
+            href="https://www.youtube.com/watch?v=IBw8Jz7IwUY"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="finale-link-btn"
+          >
+            <span>🍻</span>
+            <span>Drunk History Christmas</span>
+          </a>
+          <a
+            href="https://www.youtube.com/watch?v=CkrpvCs-kfE"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="finale-link-btn"
+          >
+            <span>🎅</span>
+            <span>Santa Baby (SNL)</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
     <!-- Footer with Music Toggle & Quick Actions -->
     <footer class="mt-4 sm:mt-6 rounded-2xl bg-[#102b28]/90 border border-[#4c7052]/50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#adc5b1]">
       <div class="flex items-center gap-2 truncate">
         <span class="text-[#f6c257]">♫</span>
         <span id="music-status-label" class="truncate">Holiday Chimes (Web Audio) • Ready</span>
       </div>
+
+      <button
+          id="reopen-finale-btn"
+          type="button"
+          class="hidden tactile-btn rounded-lg bg-[#f6c257] text-[#0a1c1b] px-2.5 py-1.5 font-bold cursor-pointer"
+        >
+          🎁 15+ Vault
+        </button>
 
       <div class="flex items-center gap-2">
         <button
@@ -1984,11 +2092,121 @@
     
   ],
 
-  Hard: [
-    // --- ORIGINAL HARD WORDS (81) ---
-    ["SLOTH", "A magical place in a famous winter phrase."],
-  
-  ]
+Hard: [
+    // --- EVERY WORD FROM EASTER_EGGS.words (REAL XMAS / WINTER ESSENTIALS) ---
+    ["KEVIN", "The kid left behind in Chicago who turned a townhouse into a trap house."],
+    ["BUDDY", "A tall North Pole export who thinks maple syrup belongs on spaghetti."],
+    ["GRINCH", "The green neighbor who tried to cancel Whoville before catching a conscience."],
+    ["WINTERTIRES", "Cold-weather rubber that stops pretending July exists once the roads glaze over."],
+    ["TIMHORTONS", "The double-double pit stop keeping fingers thawed between errands."],
+    ["ELFONASHELF", "The plastic snitch moving nightly just to start living-room debates."],
+    ["ICEFISHING", "Sitting on a frozen lake in a bucket hoping supper knocks on the hole."],
+    ["MANGOTREE", "A tropical plot twist crashing a pine-scented December."],
+    ["HOOT", "A midnight syllable from a branch that never clocks out."],
+    ["SLOTHS", "A canopy crew still debating which corner gets the tape after breakfast."],
+    ["FUDGE", "A cocoa brick that ruins every 'just one square' promise."],
+    ["SNOOZE", "The Boxing Day sport where you hit it four times and still lose."],
+    ["ORANGE", "The citrus reality check hiding at the bottom of a Christmas sock."],
+    ["ROBE", "Living-room armor that gives you instant authority over the thermostat."],
+    ["SCREECHOWL", "A tiny rooftop critic reviewing your carolers with zero mercy."],
+    ["HOLLYSLOTH", "Hanging one shiny leaf per week while treating the couch like a glacier."],
+    ["MARSHMALLOW", "Puffy sugar cubes that vanish the second cocoa gets serious."],
+    ["LEFTOVERS", "The midnight sandwich sequel that beats the actual dinner."],
+    ["EARMUFFS", "A hair-saving truce with the wind when a toque feels too tragic."],
+    ["NICELIST", "A spotless ledger kept by whoever ate the last shortbread."],
+    ["GREATHORNEDOWL", "A horned pine lookout auditing every stealth trip to the fridge."],
+    ["TWINKLESLOTH", "A tangled extension cord taking a nap inside the tree."],
+    ["BOXINGDAYSLOTH", "Still peeling one piece of tape while everyone else argues over receipts."],
+    ["CHRISTMASCRACK", "Saltine-and-toffee trouble that disappears before the tin hits the counter."],
+    ["SUBZEROTEMPS", "Air cold enough to make your car doors sound like they're snapping."],
+    ["COUSINEDDIE", "Unannounced RV chaos with a tank that's 'full' and zero indoor voice."],
+
+    // --- EXTRA SLOTH & OWL HARD WORDS ---
+    ["SNOWYOWL", "A white night-shift lookout that almost disappears in a blizzard."],
+    ["BARNOWL", "A pale, heart-faced watcher perched above the porch lights."],
+    ["SLEEPYSLOTH", "A sloth Snoozing through Christmas Eve and waking up just in time for pie!"],
+    ["SANTASLOTH", "Delivering one gift per hour with maximum chill."],
+    ["TAWNYOWL", "A woodland night-shift regular keeping time with midnight bells."],
+    ["NIGHTJOWL", "The relative still wide awake by the cookie plate at 2 AM."],
+    ["THREETOEDSLOTH", "Wearing a tiny Santa hat and still negotiating the first bow."],
+    ["CHRISTMASSLOTH", "Hanging upside down from a spruce limb like the laziest ornament."],
+
+    // --- REAL XMAS MOVIES, SONGS, FOOD & SNOW LIFE (EXPANDED) ---
+    ["SNOWSTORM", "The forecast that cancels your commute and doubles the grocery lineups."],
+    ["SHOVELING", "Back-breaking cardio right before the plow buries the driveway again."],
+    ["PRESENTS", "Cardboard mysteries under the tree that look amazing for two days."],
+    ["TURKEY", "The giant bird everyone over-roasts, over-eats, and blames for naps."],
+    ["FRUITCAKE", "The holiday loaf with a longer shelf life than most marriages."],
+    ["EGGNOG", "Thick, spiced dairy that feels like drinking a dessert."],
+    ["MISTLETOE", "The ceiling kiss excuse everyone suddenly notices in December."],
+    ["GINGERBREAD", "Spiced dough architecture that collapses before New Year's."],
+    ["STOCKINGS", "Oversized socks that somehow fit three oranges and a mountain of candy."],
+    ["CANDYCANES", "Striped peppermint hooks that taste better on day one than day twenty."],
+    ["NUTCRACKER", "Wooden soldiers with jaws built for holiday hazelnuts."],
+    ["SNOWBALLS", "Packed winter ammunition with a strict truce at the front door."],
+    ["SNOWANGEL", "Backyard art you make by flapping in fresh powder."],
+    ["BLACKICE", "Invisible pavement glaze that turns braking into a suggestion."],
+    ["WINDCHILL", "The number that makes you swear it's ten degrees colder than the app says."],
+    ["BLOCKHEATER", "The cord you pray you remembered to plug in before minus thirty hits."],
+    ["ZAMBONI", "The rink-resurfacing beast that makes ice look like glass."],
+    ["TOBOGGAN", "A long, runnerless sled built for serious hills and zero steering."],
+    ["CAROLING", "Singing on strangers' porches while your toes go numb."],
+    ["WHITECHRISTMAS", "The song everyone hums until it's time to dig out the car."],
+    ["POLAREXPRESS", "The midnight train ticket for kids who still believe."],
+    ["WETBANDITS", "Harry and Marv's terrible rebrand after the sink incident."],
+    ["SCROOGE", "The classic miser whose name became shorthand for 'bah, humbug.'"],
+    ["TINYTIM", "The Cratchit kid with the biggest heart in Victorian London."],
+    ["UGLYSWEATER", "An itchy Christmas sweater covered in bells, pompoms, or regret."],
+    ["SECRETSANTA", "Anonymous gifting where you either nail it or buy a mug."],
+    ["WHITEELEPHANT", "The party game where everyone steals the one actually good box."],
+    ["STUFFING", "Seasoned bread cubes living their best life inside or beside the bird."],
+    ["CRANBERRIES", "Tart red berries that either sauce the plate or bounce across the kitchen."],
+    ["SHORTBREAD", "Buttery, crumbly tin cookies that vanish before dinner."],
+    ["PEPPERMINT", "The minty punch behind canes, bark, and holiday cocoa."],
+    ["REINDEER", "Santa's flying crew—eight classics plus one glowing nose."],
+    ["RUDOLPH", "The fog-busting leader who turned a roast-session into a promotion."],
+    ["BETHLEHEM", "The town at the center of the Nativity story."],
+    ["NATIVITY", "The manger scene where the farm animals get front-row billing."],
+    ["CHRISTMASEVE", "The countdown night where nobody can actually sleep."],
+    ["BOXINGDAY", "December 26th: sales, leftovers, and recovering from relatives."],
+    ["FROSTBITES", "The cold nips that remind you to tuck your chin in."],
+    ["SLEETSTORM", "Mixed winter weather that turns driveways into crunchy glass."],
+    ["SNOWPLOW", "The 4 AM lane-clearer that leaves the heaviest wall at your curb."],
+    ["ICECRACKER", "What your windshield wipers do when freezing rain hits first."],
+    ["SNOWDRIFT", "Wind-sculpted walls that turn a normal walk into a thigh workout."],
+    ["THAWING", "That brief mid-winter tease that turns every yard into a swamp."],
+    ["FIREWOOD", "Stacked logs waiting to turn a cold living room into a sauna."],
+    ["KINDLING", "Dry twigs doing the heavy lifting before the big logs catch."],
+    ["MANTELPIECE", "The shelf holding too many socks, garlands, and family photos."],
+    ["TINSEL", "Shiny strands you'll still be vacuuming out of the rug in May."],
+    ["GARLAND", "Festive rope that always tangles worse than headphones in a pocket."],
+    ["SNOWGLOBE", "A tiny winter storm trapped in glass for people who love shaking things."],
+    ["ADVENT", "The daily chocolate-door countdown that tests everyone's self-control."],
+    ["YULETIDE", "The old-school blanket word for the whole December run."],
+    ["CHESTNUTS", "Famous song-roasted nuts that sound cozier in lyrics than in real life."],
+    ["ROASTBEEF", "The carved centerpiece for families who want a break from poultry."],
+    ["MASHEDPOTATOES", "Butter-and-cream clouds built strictly to catch runaway gravy."],
+    ["GRAVYBOAT", "The tableware that always gets passed around twice too fast."],
+    ["PUMPKINPIE", "Spiced custard pretending it didn't already retire in October."],
+    ["APPLEPIE", "Warm orchard comfort that starts fights over cheddar vs. ice cream."],
+    ["GINGERSNAPS", "Spicy molasses discs that fight back when you bite them."],
+    ["SUGARCOOKIES", "Blank canvases where frosting skills immediately get exposed."],
+    ["TOFFEE", "Crunchy caramel shards that test every filling in the room."],
+    ["BRITTLE", "Nutty candy slabs that snap louder than a fireplace ember."],
+    ["TRUFFLES", "Cocoa-dusted bites that disappear faster than the cheese platter."],
+    ["MULLEDWINE", "Spiced warm wine that makes the kitchen smell like a candle shop."],
+    ["BUTTERTARTS", "Sticky pastry cups that spark instant 'with raisins or without?' debates."],
+    ["TOURTIERE", "Savory spiced meat pie owning the late-night holiday table."],
+    ["MAPLETAFFY", "Hot syrup poured onto clean snow and rolled up on a stick."],
+    ["SHINNY", "No-ref pond hockey where coats serve as the goalposts."],
+    ["POLARBEAR", "The snowy heavyweight living on holiday cans and winter mugs."],
+    ["PENGUIN", "Tuxedoed winter regulars who somehow own half the Christmas cards."],
+    ["CARIBOU", "Northern cousins of the sleigh team built for deep tundra."],
+    ["DIEHARD", "The action movie everyone argues is—or definitely isn't—a Christmas classic."],
+    ["ELFING", "Acting like Buddy at full volume until someone hands you a coffee."],
+    ["HOLIDAYSPIRIT", "What shows up right after the work calendar locks."],
+    ["NEWYEARSEVE", "The midnight sequel where everyone pretends they can still stay up."]
+  ],
 };
 
     const FESTIVE_NICKNAMES = [
@@ -2081,7 +2299,7 @@
         },
         ORANGE: {
           badge: "🍊 Stocking Toe Classic",
-          title: "THE CITRUS SURPRISE",
+          title: "THE CITRUS BANNANA SURPRISE",
           file: "Banana Hooray GIF.gif",
           caption: "Nothing humbles a kid faster on Christmas morning than digging past the candy and pulling out a whole orange or banana at the bottom of the sock."
         },
@@ -2188,7 +2406,7 @@
         "Excited Merry Christmas GIF.gif",
         "South Park R GIF.gif",
         "Mr Hankey GIF by South Park.gif",
-        "merry-christmas-owls-merry-christmas copy",
+        "merry-christmas-owls-merry-christmas copy.gif",
 
       ],
      streakMilestones: {
@@ -2310,9 +2528,11 @@ const HOLIDAY_MUSIC_CONFIG = {
      "Shell Gas Station Christmas Commercial (1991) - ft Peanuts VHS Charlie Brown, Linus, Snoopy.flac",
      "Straight No Chaser - The Christmas Can-Can (Single Edit).flac",
      "The Ronettes - Sleigh Ride (Official Music Video).flac",
-     "the-grinch-you-re-a-mean-one-mr-grinch-lyric-video-illumination-tbhmly.flac",
      "tom-hanks-the-polar-express-official-audio-4-kywvq.flac",
-     "wham-last-christmas-official-video-xcms-1-n.flac"
+     "wham-last-christmas-official-video-xcms-1-n.flac",
+     "Nat King Cole - The Christmas Song The Nat King Cole Show.flac",
+     "How the Grinch Stole Christmas - Ron Howard Jim Carrey 2000.flac",
+     "Home Alone 1990 Pizza Delivery.flac",
     // Add or rename your audio files (.mp3, .ogg, .wav, flac, ect...) here
   ],
   musicVolume: 0.35 // 0.0 to 1.0
@@ -2580,7 +2800,27 @@ class HolidayAudioEngine {
           this.ctx.restore();
         }
 
+        
+
         requestAnimationFrame(() => this.tick());
+      }
+
+      flickSnowBurst() {
+        const colors = ["#fff4da", "#f6c257", "#49a674", "#be3a3e"];
+        for (let i = 0; i < 110; i++) {
+          const isSnow = i % 2 === 0;
+          this.confetti.push({
+            x: Math.random() * this.width,
+            y: this.height - 20 - Math.random() * 60,
+            vx: (Math.random() - 0.5) * 6.5,
+            vy: -(4.5 + Math.random() * 7.5),
+            size: isSnow ? 3 + Math.random() * 3.5 : 6 + Math.random() * 5,
+            color: isSnow ? "#fff4da" : colors[i % colors.length],
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.22,
+            life: 1.25
+          });
+        }
       }
     }
 
@@ -2807,6 +3047,8 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
         this.renderMenuTopScores();
         this.refreshLeaderboard(); // Load the shared JSON leaderboard when the game opens.
         this.fx.tick();
+        this.finaleUnlockedKey = "gtcw_finale_15_unlocked_v1";
+        this.bindFinaleEvents();
       }
 
       bindElements() {
@@ -3350,6 +3592,7 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
           this.recordScoreToLeaderboard(true);
           this.roundEndPanel.classList.remove("hidden");
            this.checkEasterEgg(this.word, this.streak);
+           this.checkFinaleCelebration();
         } else if (this.misses >= this.maxMisses) {
           this.roundState = "lost";
           this.streak = 0;
@@ -3646,7 +3889,42 @@ if (EASTER_EGGS.words[word] && !this.unlockedEggs.has(wordKey)) {
         void slothEl.offsetWidth;
         slothEl.classList.toggle("active", Boolean(active));
       }
+bindFinaleEvents() {
+      const wrap = document.getElementById("finale-celebration-wrap");
+      const closeBtn = document.getElementById("close-finale-btn");
+      const reopenBtn = document.getElementById("reopen-finale-btn");
 
+      closeBtn?.addEventListener("click", () => {
+        wrap?.classList.add("hidden");
+      });
+
+      reopenBtn?.addEventListener("click", () => {
+        if (!wrap) return;
+        wrap.classList.remove("hidden");
+        this.fx.burstConfetti();
+        this.fx.flickSnowBurst();
+      });
+    }
+
+    checkFinaleCelebration() {
+      if (this.wins < 15) return;
+
+      const wrap = document.getElementById("finale-celebration-wrap");
+      const reopenBtn = document.getElementById("reopen-finale-btn");
+      reopenBtn?.classList.remove("hidden");
+
+      const firstTime = localStorage.getItem(this.finaleUnlockedKey) !== "1";
+      wrap?.classList.remove("hidden");
+
+      if (firstTime) {
+        localStorage.setItem(this.finaleUnlockedKey, "1");
+        this.fx.burstConfetti();
+        this.fx.flickSnowBurst();
+        setTimeout(() => this.fx.flickSnowBurst(), 550);
+        this.audio.playSfx("win");
+        this.showToast("🎄 15 words guessed! Bonus videos unlocked above the music bar!");
+      }
+    }
       escapeHtml(str) {
         return String(str)
           .replace(/&/g, "&amp;")
