@@ -529,6 +529,20 @@
   filter: brightness(1.06);
 }
 
+@keyframes finalChancePulse {
+  0%, 100% {
+    box-shadow: inset 0 0 0 1px rgba(190, 58, 62, 0.55), 0 0 16px rgba(190, 58, 62, 0.25);
+  }
+  50% {
+    box-shadow: inset 0 0 0 2px rgba(246, 194, 87, 0.8), 0 0 28px rgba(190, 58, 62, 0.65);
+  }
+}
+
+.final-chance-glow {
+  border-color: rgba(190, 58, 62, 0.9) !important;
+  animation: finalChancePulse 1.15s ease-in-out infinite;
+}
+
 @keyframes finalePop {
   0% {
     opacity: 0;
@@ -1175,9 +1189,34 @@
           <!-- Player Name Input -->
           <div>
             <label for="player-name-input" class="block text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#f6c257] mb-1.5">
-              Your Name for the Leaderboard
+              Choose Your Name for the Leaderboard!
             </label>
-            <div class="flex flex-col sm:flex-row gap-2">
+            <div class="flex flex-col gap-3">
+              <!-- Game Mode -->
+              <div class="w-full space-y-2">
+                <span class="block text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#f6c257] mb-1.5">Choose Game Mode</span>
+                <div class="grid grid-cols-2 gap-2" id="game-mode-group">
+                  <button type="button" data-mode="solo" class="mode-btn tactile-btn rounded-xl py-3 px-3 text-sm font-bold border cursor-pointer">🎄 Solo</button>
+                  <button type="button" data-mode="remote" class="mode-btn tactile-btn rounded-xl py-3 px-3 text-sm font-bold border cursor-pointer">🌐 Multiplayer</button>
+                </div>
+                <p id="game-mode-description" class="text-xs text-[#adc5b1]">Play on your own, guess festive words and build your leaderboard score.</p>
+              </div>
+
+              <!-- Remote room controls: shown only when Multiplayer is selected -->
+              <div id="remote-room-box" class="hidden rounded-2xl bg-[#081819]/85 border border-[#f6c257]/40 p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-[#f6c257]">🌐 Remote Room — 2 Players</span>
+                  <span id="remote-room-badge" class="text-[11px] font-word text-[#adc5b1]">Not in room</span>
+                </div>
+                <p class="text-xs text-[#adc5b1]">Host a room and share the invite link, or enter a friend's six-character room code.</p>
+                <button id="create-remote-room-btn" type="button" class="w-full tactile-btn rounded-xl bg-[#49a674] hover:bg-[#57ba84] text-[#081819] font-bold px-3.5 py-2.5 text-sm cursor-pointer">🎄 Host Room &amp; Copy Invite Link</button>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input id="join-room-code-input" type="text" maxlength="6" placeholder="Enter 6-character room code" class="min-w-0 flex-1 rounded-xl bg-[#102b28] border border-[#5f8269] focus:border-[#f6c257] focus:outline-none px-3 py-2 text-xs sm:text-sm font-word uppercase text-[#fff4da]" />
+                  <button id="join-remote-room-btn" type="button" class="tactile-btn rounded-xl bg-[#be3a3e] hover:bg-[#d14348] text-[#fff4da] font-bold px-3.5 py-2 text-xs sm:text-sm cursor-pointer">Join Room</button>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-2">
               <input
                 id="player-name-input"
                 type="text"
@@ -1193,6 +1232,7 @@
               >
                 🎲 Festive Name
               </button>
+              </div>
             </div>
           </div>
 
@@ -1281,6 +1321,17 @@
             </button>
           </div>
         </div>
+
+        <!-- Multiplayer Turn Strip -->
+<div id="multi-turn-strip" class="hidden mt-3 rounded-2xl bg-[#081819]/80 border border-[#f6c257]/40 p-2.5">
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-2 px-1">
+    <span id="multi-turn-banner" class="text-xs sm:text-sm font-bold text-[#f6c257]">
+      🎯 Player 1's Turn
+    </span>
+
+  </div>
+  <div id="multi-scoreboard" class="flex flex-wrap gap-1.5"></div>
+</div>
 
         <!-- Chances & Word Panel -->
         <div id="word-card" class="mt-4 rounded-2xl bg-[#173a33]/85 border border-[#4c7052]/50 p-4 sm:p-6 text-center">
@@ -2567,6 +2618,8 @@ class HolidayAudioEngine {
         this.playNextShuffledTrack();
       }
     });
+
+    
   }
 
   ensureContext() {
@@ -2644,6 +2697,9 @@ class HolidayAudioEngine {
     if (kind === "correct") {
       this.playTone(587.33, 0.14, 0.055, "triangle");
       setTimeout(() => this.playTone(880, 0.2, 0.055, "triangle"), 75);
+    } else if (kind === "final_miss") {
+      this.playTone(174.61, 0.28, 0.065, "sawtooth");
+      setTimeout(() => this.playTone(130.81, 0.34, 0.06, "triangle"), 120);
     } else if (kind === "miss") {
       this.playTone(233.08, 0.22, 0.055, "sawtooth");
     } else if (kind === "win") {
@@ -3018,6 +3074,15 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
         this.leaderboard = loadLeaderboard();
         this.lastFlaggedProfanityKey = "";
 
+        this.gameMode = "solo"; // "solo" | "remote"
+        this.players = [];
+this.currentTurnIdx = 0;
+
+        this.remoteRoomCode = null;
+this.remoteSeat = null;
+this.remoteVersion = 0;
+this.remotePollTimer = null;
+
         this.playerName = "Holiday Guest";
         this.holidayDay = "Christmas Day";
         this.difficulty = "Easy";
@@ -3046,6 +3111,10 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
         this.syncSelectorsUI();
         this.renderMenuTopScores();
         this.refreshLeaderboard(); // Load the shared JSON leaderboard when the game opens.
+        const urlRoom = new URLSearchParams(window.location.search).get("room");
+if (urlRoom) {
+  this.joinRemoteRoom(urlRoom);
+}
         this.fx.tick();
         this.finaleUnlockedKey = "gtcw_finale_15_unlocked_v1";
         this.bindFinaleEvents();
@@ -3338,17 +3407,25 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
         });
 
         // Start & Navigation
-        document.getElementById("start-game-btn").addEventListener("click", () => {
-          this.audio.ensureContext();
-          if (this.audio.musicOn && !this.audio.loopTimer) {
-            this.audio.startLoop();
+        document.getElementById("start-game-btn").addEventListener("click", async () => {
+          if (this.gameMode === "remote") {
+            this.showToast("Choose Host Room or Join Room to start multiplayer.");
+            document.getElementById("remote-room-box")?.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
           }
-        this.playerName = sanitizeUsername(this.nameInput.value);
-        this.nameInput.value = this.playerName === "Holiday Guest" ? "" : this.playerName;
-        this.headerPlayerName.textContent = this.playerName;
+          this.audio.ensureContext();
+          if (this.audio.musicOn && !this.audio.loopTimer) this.audio.startLoop();
+          this.playerName = sanitizeUsername(this.nameInput.value);
+          this.nameInput.value = this.playerName === "Holiday Guest" ? "" : this.playerName;
+          this.headerPlayerName.textContent = this.playerName;
           this.score = 0;
           this.wins = 0;
-          this.startNewRound();
+          this.streak = 0;
+          this.remoteRoomCode = null;
+          this.remoteSeat = null;
+          clearInterval(this.remotePollTimer);
+          this.remotePollTimer = null;
+          await this.startNewRound();
           this.switchScene("game");
         });
 
@@ -3427,11 +3504,50 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
         });
 
         // Copy invite / score summary
-        document.getElementById("share-card-btn").addEventListener("click", () => {
-          const text = `🎄 Guess the Christmas Word (${this.holidayDay}) — ${this.playerName} has ${this.score} pts and ${this.wins} win(s) in ${this.difficulty}! Come beat the score!`;
+       document.getElementById("share-card-btn").addEventListener("click", () => {
+          const shareTarget = this.remoteRoomCode ? this.getInviteUrl() : window.location.href;
+          const text = `🎄 Guess the Christmas Word (${this.holidayDay}) — ${this.playerName} has ${this.score} pts and ${this.wins} win(s) in ${this.difficulty}! Join & beat the score: ${shareTarget}`;
           this.copyToClipboard(text);
-          this.showToast("Holiday score & invite copied to clipboard!");
+          this.showToast(
+            this.remoteRoomCode
+              ? `Room ${this.remoteRoomCode} invite link & score copied!`
+              : "Holiday score & invite copied to clipboard!"
+          );
         });
+
+        document.querySelectorAll(".mode-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (this.remoteRoomCode) {
+              this.showToast("Leave the current room before changing game mode.");
+              return;
+            }
+            this.gameMode = btn.dataset.mode;
+            this.syncSelectorsUI();
+          });
+        });
+
+        document.getElementById("create-remote-room-btn")?.addEventListener("click", async () => {
+  this.playerName = sanitizeUsername(this.nameInput.value);
+  this.audio.ensureContext();
+  if (this.audio.musicOn) this.audio.startLoop();
+  try {
+    await this.createRemoteRoom();
+    document.getElementById("remote-room-badge").textContent = `Room ${this.remoteRoomCode} (Seat ${this.remoteSeat + 1})`;
+    this.switchScene("game");
+  } catch (err) {
+    console.error("Room creation failed:", err);
+    this.showToast(err.message || "Could not create room. Check your connection.");
+  }
+});
+
+document.getElementById("join-remote-room-btn")?.addEventListener("click", async () => {
+  const code = document.getElementById("join-room-code-input")?.value || "";
+  this.playerName = sanitizeUsername(this.nameInput.value);
+  this.audio.ensureContext();
+  if (this.audio.musicOn) this.audio.startLoop();
+  await this.joinRemoteRoom(code);
+});
+
       }
 
       copyToClipboard(text) {
@@ -3450,6 +3566,19 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
       }
 
       syncSelectorsUI() {
+        document.querySelectorAll(".mode-btn").forEach((btn) => {
+          const active = btn.dataset.mode === this.gameMode;
+          btn.className = active
+            ? "mode-btn tactile-btn rounded-xl py-3 px-3 text-sm font-bold border border-[#f6c257] bg-[#f6c257] text-[#0a1c1b] cursor-pointer"
+            : "mode-btn tactile-btn rounded-xl py-3 px-3 text-sm font-bold border border-[#5f8269]/60 bg-[#102b28] text-[#fff4da] hover:bg-[#173a33] cursor-pointer";
+        });
+        const remoteBox = document.getElementById("remote-room-box");
+        remoteBox?.classList.toggle("hidden", this.gameMode !== "remote");
+        const modeDescription = document.getElementById("game-mode-description");
+        if (modeDescription) modeDescription.textContent = this.gameMode === "remote"
+          ? "Play with someone somewhere else. Host a room or join with a room code."
+          : "Play on your own, guess festive words and build your leaderboard score.";
+
         document.querySelectorAll(".day-pill").forEach((btn) => {
           const active = btn.dataset.day === this.holidayDay;
           btn.className = active
@@ -3470,6 +3599,16 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
 
       switchScene(scene) {
         if (scene === "menu") {
+          if (this.remoteRoomCode) {
+            clearInterval(this.remotePollTimer);
+            this.remotePollTimer = null;
+            this.remoteRoomCode = null;
+            this.remoteSeat = null;
+            this.remoteVersion = 0;
+            this.players = [];
+            this.gameMode = "solo";
+            this.renderMultiScoreboard();
+          }
           this.gameView.classList.add("hidden");
           this.menuView.classList.remove("hidden");
           this.syncSelectorsUI();
@@ -3494,28 +3633,48 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
         return [word, hint];
       }
 
-      startNewRound() {
+      async startNewRound() {
         const [word, hint] = this.pickWord();
+
+        if (this.remoteRoomCode) {
+          try {
+            const res = await fetch(`/api/rooms/${encodeURIComponent(this.remoteRoomCode)}/next`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ word, hint })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.room) throw new Error(data.error || "Could not start the next room round.");
+            this.applyRemoteRoom(data.room);
+            this.scoreSubmittedForRound = false;
+            this.scoreSavedBadge.classList.add("hidden");
+            this.submitScoreBtn.disabled = false;
+            return;
+          } catch (err) {
+            console.error("Remote next round failed:", err);
+            this.showToast(err.message || "Could not sync the next round.");
+            return;
+          }
+        }
+
         this.word = word;
         this.hint = hint;
         this.guessed = new Set();
         this.misses = 0;
+        this.maxMisses = this.difficulty === "Easy" ? 8 : this.difficulty === "Medium" ? 6 : 5;
         this.roundState = "playing";
         this.scoreSubmittedForRound = false;
-
-        this.statusMessage.textContent = "Pick a letter. You have 6 chances!";
-        this.statusMessage.className = "mt-3 text-sm sm:text-base font-medium text-[#adc5b1] min-h-[1.5rem]";
-        this.roundEndPanel.classList.add("hidden");
         this.scoreSavedBadge.classList.add("hidden");
         this.submitScoreBtn.disabled = false;
-
-        document.querySelectorAll(".key-btn").forEach((btn) => {
+        this.roundEndPanel.classList.add("hidden");
+        this.statusMessage.textContent = `Pick a letter. You have ${this.maxMisses} chances!`;
+        this.keyboardEl.querySelectorAll(".key-btn").forEach((btn) => {
           btn.disabled = false;
-          btn.classList.remove("bg-[#49a674]/30", "bg-[#be3a3e]/35", "border-[#49a674]", "border-[#be3a3e]");
+          btn.classList.remove("opacity-40", "line-through");
         });
-
         this.updateHud();
         this.renderWordAndChances();
+        this.renderMultiScoreboard();
       }
 
       updateHud() {
@@ -3529,6 +3688,9 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
       renderWordAndChances() {
         const remaining = this.maxMisses - this.misses;
         this.chancesText.textContent = `${remaining} / ${this.maxMisses}`;
+
+        const isFinalChance = remaining === 1 && this.roundState === "playing";
+        this.wordCard.classList.toggle("final-chance-glow", isFinalChance);
 
         this.chancesDots.innerHTML = Array.from({ length: this.maxMisses }, (_, i) => {
           const active = i < remaining;
@@ -3554,56 +3716,102 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
         this.hintText.textContent = this.hint;
       }
 
-      guessLetter(letter) {
-        if (this.roundState !== "playing" || this.guessed.has(letter)) return;
-        this.guessed.add(letter);
+      async guessLetter(letter) {
+        letter = String(letter || "").toUpperCase();
+        if (!/^[A-Z]$/.test(letter) || this.roundState !== "playing" || this.guessed.has(letter)) return;
 
-        const btn = this.keyboardEl.querySelector(`[data-letter="${letter}"]`);
-        if (btn) btn.disabled = true;
+        if (this.remoteRoomCode) {
+          if (this.remoteSeat !== this.currentTurnIdx) {
+            this.showToast("Wait for the other player's turn!");
+            return;
+          }
+          try {
+            const res = await fetch(`/api/rooms/${encodeURIComponent(this.remoteRoomCode)}/guess`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ seat: this.remoteSeat, letter, version: this.remoteVersion })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.status === 409) {
+              if (data.room) this.applyRemoteRoom(data.room);
+              this.showToast(data.error || "Room state updated — try again.");
+              return;
+            }
+            if (!res.ok || !data.room) throw new Error(data.error || "Could not sync guess.");
+            const oldMisses = this.misses;
+            this.applyRemoteRoom(data.room);
+            if (this.roundState === "playing") {
+              if (this.misses > oldMisses) {
+                this.wordCard.classList.remove("shake-miss");
+                void this.wordCard.offsetWidth;
+                this.wordCard.classList.add("shake-miss");
+                this.audio.playSfx((this.maxMisses - this.misses) === 1 ? "final_miss" : "miss");
+              } else {
+                this.audio.playSfx("correct");
+              }
+            }
+            if (this.roundState === "won") {
+              const me = this.players[this.remoteSeat];
+              if (me && me.score > 0) {
+                this.playerName = me.name;
+                this.score = me.score;
+                this.wins = me.wins;
+                this.recordScoreToLeaderboard(true);
+              }
+            }
+          } catch (err) {
+            console.error("Remote guess failed:", err);
+            this.showToast(err.message || "Could not sync guess.");
+          }
+          return;
+        }
+
+        this.guessed.add(letter);
+        const key = this.keyboardEl.querySelector(`[data-letter="${letter}"]`);
+        if (key) key.disabled = true;
 
         if (this.word.includes(letter)) {
-          if (btn) btn.classList.add("bg-[#49a674]/30", "border-[#49a674]");
-          this.statusMessage.textContent = "hell ya! That's in the word.";
-          this.statusMessage.className = "mt-3 text-sm sm:text-base font-semibold text-[#49a674] min-h-[1.5rem]";
+          const occurrences = [...this.word].filter((ch) => ch === letter).length;
+          const points = occurrences * 3;
+          this.score += points;
+          this.streak += 1;
           this.audio.playSfx("correct");
+          this.statusMessage.textContent = `✨ ${letter} is in the word! +${points} points.`;
+          if ([...this.word].every((ch) => this.guessed.has(ch))) {
+            const bonus = 10 + Math.max(0, this.maxMisses - this.misses) * 2;
+            this.score += bonus;
+            this.wins += 1;
+            this.roundState = "won";
+            this.statusMessage.textContent = `🎉 You solved ${this.word}! +${bonus} bonus points.`;
+            this.fx.burstConfetti();
+            this.audio.playSfx("win");
+            this.checkEasterEgg(this.word, this.streak);
+            this.checkFinaleCelebration();
+          }
         } else {
           this.misses += 1;
-          if (btn) btn.classList.add("bg-[#be3a3e]/35", "border-[#be3a3e]");
-          this.statusMessage.textContent = "Not quite! Try another letter.";
-          this.statusMessage.className = "mt-3 text-sm sm:text-base font-semibold text-[#be3a3e] min-h-[1.5rem]";
+          this.streak = 0;
+          this.statusMessage.textContent = `❄️ ${letter} isn't in the word. ${this.maxMisses - this.misses} chances left.`;
           this.wordCard.classList.remove("shake-miss");
           void this.wordCard.offsetWidth;
           this.wordCard.classList.add("shake-miss");
-          this.audio.playSfx("miss");
-        }
-
-        const allFound = this.word.split("").every((ch) => this.guessed.has(ch));
-        if (allFound) {
-          this.roundState = "won";
-          const pointsEarned = 10 + (this.maxMisses - this.misses) * 2;
-          this.score += pointsEarned;
-          this.wins += 1;
-          this.streak += 1;
-          this.statusMessage.textContent = `HO HO HO! You got "${this.word}" (+${pointsEarned} pts) 🎉`;
-          this.statusMessage.className = "mt-3 text-sm sm:text-base font-bold text-[#f6c257] min-h-[1.5rem]";
-          this.fx.burstConfetti();
-          this.audio.playSfx("win");
-          // Automatically save score once on win so friends always see progress
-          this.recordScoreToLeaderboard(true);
-          this.roundEndPanel.classList.remove("hidden");
-           this.checkEasterEgg(this.word, this.streak);
-           this.checkFinaleCelebration();
-        } else if (this.misses >= this.maxMisses) {
-          this.roundState = "lost";
-          this.streak = 0;
-          this.statusMessage.textContent = `The word was "${this.word}". Better luck on the next one!`;
-          this.statusMessage.className = "mt-3 text-sm sm:text-base font-bold text-[#be3a3e] min-h-[1.5rem]";
-          this.audio.playSfx("lose");
-          this.roundEndPanel.classList.remove("hidden");
+          this.audio.playSfx(this.maxMisses - this.misses === 1 ? "final_miss" : "miss");
+          if (this.misses >= this.maxMisses) {
+            this.roundState = "lost";
+            this.statusMessage.textContent = `The word was ${this.word}. Better luck next round!`;
+            this.audio.playSfx("lose");
+          }
         }
 
         this.updateHud();
         this.renderWordAndChances();
+        this.keyboardEl.querySelectorAll(".key-btn").forEach((btn) => {
+          if (this.guessed.has(btn.dataset.letter) || this.roundState !== "playing") btn.disabled = true;
+        });
+        if (this.roundState !== "playing") {
+          this.roundEndPanel.classList.remove("hidden");
+          if (this.roundState === "won") this.recordScoreToLeaderboard(true);
+        }
       }
 
     async recordScoreToLeaderboard(silentAutoSave = false) {
@@ -3889,6 +4097,158 @@ if (EASTER_EGGS.words[word] && !this.unlockedEggs.has(wordKey)) {
         void slothEl.offsetWidth;
         slothEl.classList.toggle("active", Boolean(active));
       }
+
+renderMultiScoreboard() {
+  const strip = document.getElementById("multi-turn-strip");
+  const banner = document.getElementById("multi-turn-banner");
+  const board = document.getElementById("multi-scoreboard");
+  if (!strip || !banner || !board) return;
+
+  if (!this.remoteRoomCode) {
+    strip.classList.add("hidden");
+    return;
+  }
+
+  strip.classList.remove("hidden");
+  const active = this.players[this.currentTurnIdx] || this.players[0];
+  banner.textContent = `🎯 ${active.name}'s Turn — Shared Word`;
+
+  board.innerHTML = this.players
+    .map((p, idx) => {
+      const isTurn = idx === this.currentTurnIdx && this.roundState === "playing";
+      return `
+        <div class="rounded-xl px-2.5 py-1.5 text-xs border ${
+          isTurn
+            ? "bg-[#f6c257] text-[#0a1c1b] border-[#fff4da] font-extrabold"
+            : "bg-[#173a33] text-[#fff4da] border-[#4c7052]/60 font-semibold"
+        }">
+          ${this.escapeHtml(p.name)}: <span class="font-word">${p.score}</span> (${p.wins}W)
+        </div>`;
+    })
+    .join("");
+}
+
+
+getInviteUrl() {
+  const url = new URL(window.location.href);
+  if (this.remoteRoomCode) {
+    url.searchParams.set("room", this.remoteRoomCode);
+  } else {
+    url.searchParams.delete("room");
+  }
+  return url.toString();
+}
+
+async createRemoteRoom() {
+  const [word, hint] = this.pickWord();
+  const res = await fetch("/api/rooms", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: this.playerName,
+      day: this.holidayDay,
+      difficulty: this.difficulty,
+      word,
+      hint,
+      maxMisses: this.difficulty === "Easy" ? 8 : this.difficulty === "Medium" ? 6 : 5
+    })
+  });
+  if (!res.ok) throw new Error("Create room failed");
+  const data = await res.json();
+  this.remoteSeat = data.seat;
+  this.applyRemoteRoom(data.room);
+  this.startRemotePolling();
+  this.copyToClipboard(this.getInviteUrl());
+  this.showToast(`Room ${this.remoteRoomCode} created — invite link copied!`);
+}
+
+async joinRemoteRoom(code) {
+  const cleanCode = String(code || "").trim().toUpperCase();
+  if (!cleanCode) {
+    this.showToast("Enter the six-character room code first.");
+    return;
+  }
+  const res = await fetch(`/api/rooms/${encodeURIComponent(cleanCode)}/join`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: this.playerName, seat: this.remoteSeat })
+  });
+  if (!res.ok) {
+    this.showToast("Room not found or expired.");
+    return;
+  }
+  const data = await res.json();
+  this.remoteSeat = data.seat;
+  this.gameMode = "remote";
+  this.syncSelectorsUI();
+  this.applyRemoteRoom(data.room);
+  this.startRemotePolling();
+  this.switchScene("game");
+}
+
+applyRemoteRoom(room) {
+  const prevState = this.roundState;
+  this.remoteRoomCode = room.code;
+  this.gameMode = "remote";
+  this.syncSelectorsUI();
+  this.remoteVersion = room.version;
+  this.holidayDay = room.day;
+  this.difficulty = room.difficulty;
+  this.word = room.word;
+  this.hint = room.hint;
+  this.maxMisses = room.maxMisses;
+  this.misses = room.misses;
+  this.guessed = new Set(room.guessed || []);
+  this.roundState = room.roundState;
+  this.currentTurnIdx = room.currentTurnIdx;
+  this.players = Array.isArray(room.players) ? room.players : [];
+
+  const me = this.players[this.remoteSeat];
+  if (me) {
+    this.score = me.score;
+    this.wins = me.wins;
+    this.streak = me.streak || 0;
+    this.playerName = me.name || this.playerName;
+    this.headerPlayerName.textContent = this.playerName;
+  }
+  this.statusMessage.textContent = room.lastAction || "Your shared Christmas round is ready!";
+
+  this.wordCard.classList.toggle("final-chance-glow", (this.maxMisses - this.misses) === 1 && this.roundState === "playing");
+  this.roundEndPanel.classList.toggle("hidden", this.roundState === "playing");
+  this.keyboardEl.querySelectorAll(".key-btn").forEach((btn) => {
+    const used = this.guessed.has(btn.dataset.letter);
+    const myTurn = this.roundState === "playing" && this.remoteSeat === this.currentTurnIdx;
+    btn.disabled = used || !myTurn;
+  });
+
+  if (prevState === "playing" && this.roundState === "won") {
+    this.fx.burstConfetti();
+    this.audio.playSfx("win");
+    this.checkEasterEgg(this.word, this.streak);
+    this.checkFinaleCelebration();
+  } else if (prevState === "playing" && this.roundState === "lost") {
+    this.audio.playSfx("lose");
+  }
+
+  this.updateHud();
+  this.renderWordAndChances();
+  this.renderMultiScoreboard();
+}
+
+startRemotePolling() {
+  clearInterval(this.remotePollTimer);
+  if (!this.remoteRoomCode) return;
+  this.remotePollTimer = setInterval(async () => {
+    if (document.hidden || !this.remoteRoomCode) return;
+    const res = await fetch(`/api/rooms/${encodeURIComponent(this.remoteRoomCode)}`, { cache: "no-store" });
+    if (!res.ok) return;
+    const { room } = await res.json();
+    if (room.version !== this.remoteVersion) {
+      this.applyRemoteRoom(room);
+    }
+  }, 1200);
+}
+
 bindFinaleEvents() {
       const wrap = document.getElementById("finale-celebration-wrap");
       const closeBtn = document.getElementById("close-finale-btn");
