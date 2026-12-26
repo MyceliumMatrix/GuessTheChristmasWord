@@ -2512,7 +2512,7 @@ Hard: [
           title: "Twenty-Five Words in a Row — Untouchable!",
           caption: "Twenty-five in a row—shining right at the top of the tree!"
         }
-      },
+      }
     };
 
     /* =========================================================================
@@ -3774,13 +3774,13 @@ document.getElementById("join-remote-room-btn")?.addEventListener("click", async
           const occurrences = [...this.word].filter((ch) => ch === letter).length;
           const points = occurrences * 3;
           this.score += points;
-          this.streak += 1;
           this.audio.playSfx("correct");
           this.statusMessage.textContent = `✨ ${letter} is in the word! +${points} points.`;
           if ([...this.word].every((ch) => this.guessed.has(ch))) {
             const bonus = 10 + Math.max(0, this.maxMisses - this.misses) * 2;
             this.score += bonus;
             this.wins += 1;
+            this.streak += 1;
             this.roundState = "won";
             this.statusMessage.textContent = `🎉 You solved ${this.word}! +${bonus} bonus points.`;
             this.fx.burstConfetti();
@@ -3790,13 +3790,13 @@ document.getElementById("join-remote-room-btn")?.addEventListener("click", async
           }
         } else {
           this.misses += 1;
-          this.streak = 0;
           this.statusMessage.textContent = `❄️ ${letter} isn't in the word. ${this.maxMisses - this.misses} chances left.`;
           this.wordCard.classList.remove("shake-miss");
           void this.wordCard.offsetWidth;
           this.wordCard.classList.add("shake-miss");
           this.audio.playSfx(this.maxMisses - this.misses === 1 ? "final_miss" : "miss");
           if (this.misses >= this.maxMisses) {
+            this.streak = 0; // reset only on a lost word
             this.roundState = "lost";
             this.statusMessage.textContent = `The word was ${this.word}. Better luck next round!`;
             this.audio.playSfx("lose");
@@ -4058,9 +4058,9 @@ if (EASTER_EGGS.words[word] && !this.unlockedEggs.has(wordKey)) {
           caption = egg.caption;
           file = egg.file;
         } else if (EASTER_EGGS.streakMilestones?.[streak]) {
-          file = this.pickNextStreakGif();
-          if (!file) return;
           const milestone = EASTER_EGGS.streakMilestones[streak];
+          file = milestone.file || this.pickNextStreakGif();
+          if (!file) return;
           badge = milestone.badge;
           title = milestone.title;
           caption = milestone.caption;

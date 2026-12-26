@@ -157,20 +157,21 @@ def room_guess(code: str):
         active = room["players"][seat]
 
         if letter in room["word"]:
-            active["score"] += 3
+            occurrences = room["word"].count(letter)
+            active["score"] += occurrences * 3
             if all(ch in room["guessed"] for ch in room["word"]):
                 bonus = 10 + max(0, (room["maxMisses"] - room["misses"])) * 2
                 active["score"] += bonus
                 active["wins"] += 1
                 active["streak"] = active.get("streak", 0) + 1
                 room["roundState"] = "won"
-                room["lastAction"] = f"{active['name']} solved \"{room['word']}\" (+{3 + bonus} pts)!"
+                room["lastAction"] = f"{active['name']} solved \"{room['word']}\" (+{occurrences * 3 + bonus} pts)!"
             else:
-                room["lastAction"] = f"{active['name']} hit \"{letter}\" (+3 pts) — keeps turn!"
+                room["lastAction"] = f"{active['name']} hit \"{letter}\" (+{occurrences * 3} pts) — keeps turn!"
         else:
             room["misses"] += 1
-            active["streak"] = 0
             if room["misses"] >= room["maxMisses"]:
+                active["streak"] = 0
                 room["roundState"] = "lost"
                 room["lastAction"] = f"Out of chances! The word was \"{room['word']}\"."
             else:
