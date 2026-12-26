@@ -10,6 +10,112 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
 
   <style>
+    /* Festive Gift Wrapping Overlay */
+#gift-wrap-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  background: transparent;
+}
+
+#gift-wrap-overlay.unwrapped {
+  pointer-events: none;
+}
+
+/* Grid of wrapping paper tiles that tear away on click */
+#wrap-tiles-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+}
+
+.wrap-tile {
+  position: relative;
+  border: 1px dashed rgba(246, 194, 87, 0.25);
+  background-color: #9e2a2f;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(246, 194, 87, 0.22) 3px, transparent 4px),
+    radial-gradient(circle at 75% 70%, rgba(255, 244, 218, 0.18) 2px, transparent 3px),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 244, 218, 0.05) 0px,
+      rgba(255, 244, 218, 0.05) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.wrap-tile:nth-child(even) {
+  background-color: #14453a;
+}
+
+.wrap-tile.torn {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(60px) rotate(14deg) scale(0.75);
+}
+
+/* Gold Satin Ribbons & Center Bow */
+.wrap-ribbon-v,
+.wrap-ribbon-h {
+  position: absolute;
+  background: linear-gradient(90deg, #c9942a, #f6c257, #ffe299, #f6c257, #c9942a);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  transition: transform 0.5s ease, opacity 0.4s ease;
+}
+
+.wrap-ribbon-v {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 46px;
+  transform: translateX(-50%);
+}
+
+.wrap-ribbon-h {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 46px;
+  transform: translateY(-50%);
+}
+
+.ribbon-snapped {
+  opacity: 0;
+  transform: scale(1.25);
+}
+
+/* Center Gift Tag Card */
+#gift-tag-card {
+  position: relative;
+  z-index: 2;
+  max-width: 22rem;
+  width: calc(100% - 2.5rem);
+  background: #fff4da;
+  color: #081819;
+  border: 3px solid #f6c257;
+  border-radius: 1.5rem;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+  transition: transform 0.14s ease, opacity 0.4s ease;
+}
+
+#gift-tag-card.tag-pop {
+  transform: scale(0.95) rotate(-1.5deg);
+}
+
     /* Custom festive theme variables & animations */
     :root {
       --bg-pine: #081819;
@@ -42,6 +148,124 @@
     .font-word {
       font-family: 'JetBrains Mono', monospace;
     }
+
+/* Polar Express Train Easter Egg */
+#polar-express-layer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 138px;
+  pointer-events: none;
+  z-index: 45;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+#polar-express-layer.active {
+  opacity: 1;
+}
+
+/* Snow-dusted wooden ties & glowing gold rails */
+.polar-track-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 8px;
+  background:
+    linear-gradient(180deg, #f6c257 0%, #c9942a 42%, transparent 42%),
+    repeating-linear-gradient(
+      90deg,
+      #3a2314 0px,
+      #3a2314 14px,
+      rgba(255, 244, 218, 0.38) 14px,
+      rgba(255, 244, 218, 0.38) 24px
+    );
+  box-shadow: 0 0 16px rgba(246, 194, 87, 0.45);
+}
+
+#polar-express-train {
+  position: absolute;
+  bottom: 12px;
+  left: -1780px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.78));
+  will-change: transform;
+}
+
+#polar-express-layer.active #polar-express-train {
+  animation: polarExpressDrive 28s linear infinite;
+}
+
+@keyframes polarExpressDrive {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(100vw + 3560px));
+  }
+}
+
+.pe-unit {
+  position: relative;
+  flex-shrink: 0;
+  display: block;
+}
+
+.pe-unit svg {
+  display: block;
+  overflow: visible;
+}
+
+/* Golden Headlight Cone */
+.pe-headlight-beam {
+  position: absolute;
+  right: -245px;
+  top: 22px;
+  width: 245px;
+  height: 58px;
+  background: linear-gradient(90deg, rgba(255, 242, 185, 0.92), rgba(255, 242, 185, 0));
+  clip-path: polygon(0 42%, 100% 0, 100% 100%, 0 58%);
+}
+
+/* Billowing Steam Puffs */
+.pe-steam {
+  position: absolute;
+  top: -12px;
+  right: 36px;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 252, 245, 0.95), rgba(255, 252, 245, 0.08));
+  animation: peSteamPuff 1.7s ease-out infinite;
+}
+
+.pe-steam.s2 {
+  animation-delay: 0.42s;
+}
+
+.pe-steam.s3 {
+  animation-delay: 0.85s;
+}
+
+.pe-steam.s4 {
+  animation-delay: 1.28s;
+}
+
+@keyframes peSteamPuff {
+  0% {
+    transform: translate(0, 0) scale(0.45);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate(-85px, -48px) scale(2.5);
+    opacity: 0;
+  }
+}
 
     /* Fullscreen snow & confetti canvas */
     #holiday-canvas {
@@ -177,9 +401,727 @@
       background: rgba(173, 197, 181, 0.3);
       border-radius: 999px;
     }
+    
+    /* Cheeky Elf on the Shelf */
+    #shelf-elf {
+      position: fixed;
+      z-index: 30;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+    }
+
+    #shelf-elf:hover {
+      transform: scale(1.15) rotate(-6deg);
+    }
+
+    .elf-bob {
+      animation: elfPeek 3.2s ease-in-out infinite;
+    }
+
+    @keyframes elfPeek {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* Swinging Christmas Sloth Easter Egg */
+#christmas-sloth-layer {
+  position: fixed;
+  top: 56px;
+  right: 28px;
+  width: 150px;
+  height: 215px;
+  pointer-events: none;
+  z-index: 42;
+  opacity: 0;
+  transform-origin: 75px 6px;
+  transition: opacity 0.45s ease;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.65));
+}
+
+#christmas-sloth-layer.active {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+  animation: slothVineSwing 4.4s ease-in-out infinite;
+}
+
+@keyframes slothVineSwing {
+  0%, 100% {
+    transform: rotate(-11deg);
+  }
+  50% {
+    transform: rotate(11deg);
+  }
+}
+
+.sloth-blink {
+  transform-origin: center;
+  animation: slothEyeBlink 4.8s ease-in-out infinite;
+}
+
+@keyframes slothEyeBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+.sloth-light-twinkle {
+  animation: slothBulbPulse 1.8s ease-in-out infinite alternate;
+}
+
+.sloth-light-twinkle.alt {
+  animation-delay: 0.9s;
+}
+
+@keyframes slothBulbPulse {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* 15-Word Finale Celebration Card (above footer music controls) */
+#finale-celebration-wrap {
+  position: relative;
+  z-index: 20;
+  margin-top: 0.75rem;
+}
+
+.finale-card {
+  position: relative;
+  border-radius: 1.25rem;
+  padding: 0.9rem 1.1rem;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(246, 194, 87, 0.22), transparent 55%),
+    linear-gradient(135deg, rgba(16, 43, 40, 0.98), rgba(110, 31, 36, 0.96));
+  border: 1.5px solid rgba(246, 194, 87, 0.75);
+  box-shadow:
+    0 0 24px rgba(246, 194, 87, 0.25),
+    0 14px 30px rgba(0, 0, 0, 0.55);
+  animation: finalePop 0.48s cubic-bezier(0.2, 1.3, 0.38, 1) both;
+}
+
+.finale-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0a1c1b;
+  background: linear-gradient(180deg, #ffe299, #f6c257);
+  border: 1px solid rgba(255, 244, 218, 0.65);
+  box-shadow: 0 4px 14px rgba(246, 194, 87, 0.3);
+  transition: transform 130ms ease, filter 130ms ease;
+}
+
+.finale-link-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+@keyframes finalChancePulse {
+  0%, 100% {
+    box-shadow: inset 0 0 0 1px rgba(190, 58, 62, 0.55), 0 0 16px rgba(190, 58, 62, 0.25);
+  }
+  50% {
+    box-shadow: inset 0 0 0 2px rgba(246, 194, 87, 0.8), 0 0 28px rgba(190, 58, 62, 0.65);
+  }
+}
+
+.final-chance-glow {
+  border-color: rgba(190, 58, 62, 0.9) !important;
+  animation: finalChancePulse 1.15s ease-in-out infinite;
+}
+
+@keyframes finalePop {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
   </style>
 </head>
 <body class="relative selection:bg-[#f6c257] selection:text-[#081819]">
+
+ <!-- GIFT WRAPPING PAPER OVERLAY -->
+  <div id="gift-wrap-overlay" role="button" tabindex="0" aria-label="Tap repeatedly to unwrap your Christmas gift">
+    <div id="wrap-tiles-grid" aria-hidden="true"></div>
+    <div id="wrap-ribbon-v" class="wrap-ribbon-v" aria-hidden="true"></div>
+    <div id="wrap-ribbon-h" class="wrap-ribbon-h" aria-hidden="true"></div>
+
+    <div id="gift-tag-card">
+      <div class="inline-flex items-center gap-1.5 rounded-full bg-[#be3a3e] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#fff4da] mb-2">
+        <span>🎁</span>
+        <span>Special Holiday Delivery</span>
+      </div>
+
+      <h2 class="font-festive text-2xl sm:text-3xl font-extrabold text-[#102b28]">
+        A Gift For You!
+      </h2>
+
+      <p class="mt-1 text-xs sm:text-sm font-medium text-[#173a33]">
+        Tap or click repeatedly to tear off the wrapping paper and open your game!
+      </p>
+
+      <!-- Progress Bar -->
+      <div class="mt-4 w-full h-3 rounded-full bg-[#102b28]/15 overflow-hidden border border-[#102b28]/20">
+        <div
+          id="unwrap-progress-bar"
+          class="h-full bg-[#be3a3e] transition-all duration-200"
+          style="width: 0%"
+        ></div>
+      </div>
+
+      <p id="unwrap-status-text" class="mt-2 text-xs font-bold uppercase tracking-wider text-[#be3a3e]">
+        0% Unwrapped • Keep Tapping!
+      </p>
+
+      <button
+        id="skip-unwrap-btn"
+        type="button"
+        class="mt-3 text-[11px] font-semibold text-[#173a33]/70 hover:text-[#081819] underline cursor-pointer"
+      >
+        Skip unwrapping
+      </button>
+    </div>
+  </div>
+
+ <!-- POLAR EXPRESS TRAIN OVERLAY -->
+  <div id="polar-express-layer" aria-hidden="true">
+    <div class="polar-track-line"></div>
+    <div id="polar-express-train">
+
+      <!-- 1. FESTIVE RED CABOOSE -->
+      <div class="pe-unit">
+        <svg width="136" height="82" viewBox="0 0 136 82">
+          <!-- Coupler -->
+          <rect x="130" y="60" width="8" height="6" fill="#f6c257"/>
+          <!-- Cupola -->
+          <rect x="42" y="6" width="52" height="16" rx="4" fill="#9e2a2f" stroke="#f6c257" stroke-width="2"/>
+          <path d="M38 6 Q68 -2 98 6 Z" fill="#ffffff"/>
+          <rect x="50" y="10" width="14" height="8" rx="2" fill="#ffe28a"/>
+          <rect x="72" y="10" width="14" height="8" rx="2" fill="#ffe28a"/>
+          <!-- Main Caboose Body -->
+          <rect x="8" y="20" width="120" height="44" rx="6" fill="#be3a3e" stroke="#f6c257" stroke-width="2"/>
+          <path d="M4 20 Q68 12 132 20 Z" fill="#ffffff"/>
+          <rect x="10" y="54" width="116" height="5" fill="#f6c257"/>
+          <!-- Windows with Kids/Elves -->
+          <g>
+            <rect x="20" y="28" width="24" height="20" rx="4" fill="#fff3b0" stroke="#c9942a" stroke-width="1.5"/>
+            <circle cx="32" cy="41" r="5" fill="#f5c6a5"/>
+            <circle cx="30" cy="40" r="1" fill="#102a43"/>
+            <circle cx="34" cy="40" r="1" fill="#102a43"/>
+            <polygon points="27,37 32,29 37,37" fill="#2f855a"/>
+            <circle cx="32" cy="29" r="1.8" fill="#ffffff"/>
+          </g>
+          <g>
+            <rect x="56" y="28" width="24" height="20" rx="4" fill="#fff3b0" stroke="#c9942a" stroke-width="1.5"/>
+            <circle cx="68" cy="41" r="5" fill="#eab696"/>
+            <circle cx="66" cy="40" r="1" fill="#102a43"/>
+            <circle cx="70" cy="40" r="1" fill="#102a43"/>
+            <polygon points="63,37 68,29 73,37" fill="#be3a3e"/>
+            <circle cx="68" cy="29" r="1.8" fill="#ffffff"/>
+          </g>
+          <g>
+            <rect x="92" y="28" width="24" height="20" rx="4" fill="#fff3b0" stroke="#c9942a" stroke-width="1.5"/>
+            <circle cx="104" cy="41" r="5" fill="#f5c6a5"/>
+            <circle cx="102" cy="40" r="1" fill="#102a43"/>
+            <circle cx="106" cy="40" r="1" fill="#102a43"/>
+            <polygon points="99,37 104,29 109,37" fill="#2f855a"/>
+            <circle cx="104" cy="29" r="1.8" fill="#ffffff"/>
+          </g>
+          <!-- Bogie Wheels -->
+          <circle cx="28" cy="71" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="50" cy="71" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="86" cy="71" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="108" cy="71" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <!-- 2. GIFT FLATBED CAR 1 (Presents + Mini Christmas Tree) -->
+      <div class="pe-unit">
+        <svg width="164" height="82" viewBox="0 0 164 82">
+          <rect x="158" y="60" width="8" height="6" fill="#f6c257"/>
+          <!-- Gift Stack -->
+          <rect x="16" y="34" width="28" height="22" rx="2" fill="#be3a3e" stroke="#f6c257" stroke-width="1.5"/>
+          <rect x="28" y="34" width="4" height="22" fill="#f6c257"/>
+          <rect x="16" y="43" width="28" height="4" fill="#f6c257"/>
+
+          <rect x="22" y="18" width="20" height="16" rx="2" fill="#2f855a" stroke="#fff4da" stroke-width="1.5"/>
+          <rect x="30" y="18" width="4" height="16" fill="#fff4da"/>
+
+          <!-- Mini Glowing Tree -->
+          <polygon points="64,12 48,36 80,36" fill="#2f855a" stroke="#f6c257" stroke-width="1.2"/>
+          <polygon points="64,22 44,50 84,50" fill="#276749" stroke="#f6c257" stroke-width="1.2"/>
+          <rect x="60" y="50" width="8" height="6" fill="#744210"/>
+          <circle cx="64" cy="10" r="3.5" fill="#f6c257"/>
+          <circle cx="58" cy="30" r="2" fill="#be3a3e"/>
+          <circle cx="70" cy="40" r="2" fill="#ffe28a"/>
+
+          <!-- More Wrapped Presents -->
+          <rect x="88" y="30" width="30" height="26" rx="2" fill="#2b6cb0" stroke="#f6c257" stroke-width="1.5"/>
+          <rect x="101" y="30" width="4" height="26" fill="#f6c257"/>
+          <rect x="88" y="41" width="30" height="4" fill="#f6c257"/>
+
+          <rect x="122" y="38" width="26" height="18" rx="2" fill="#d69e2e" stroke="#be3a3e" stroke-width="1.5"/>
+          <rect x="133" y="38" width="4" height="18" fill="#be3a3e"/>
+          <rect x="124" y="23" width="20" height="15" rx="2" fill="#be3a3e" stroke="#ffffff" stroke-width="1.5"/>
+          <rect x="132" y="23" width="4" height="15" fill="#ffffff"/>
+
+          <!-- Flatbed Deck -->
+          <rect x="6" y="56" width="152" height="9" rx="3" fill="#1b364d" stroke="#f6c257" stroke-width="2"/>
+          <!-- Wheels -->
+          <circle cx="30" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="52" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="112" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="134" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <!-- 3. PASSENGER COACH 1 (4 Windows + Kids + Overhead Gift Racks) -->
+      <div class="pe-unit">
+        <svg width="192" height="82" viewBox="0 0 192 82">
+          <rect x="186" y="60" width="8" height="6" fill="#f6c257"/>
+          <!-- Clerestory Roof -->
+          <rect x="22" y="10" width="148" height="7" rx="3" fill="#be3a3e" stroke="#f6c257" stroke-width="1.5"/>
+          <path d="M4 18 Q96 10 188 18 Z" fill="#ffffff"/>
+          <!-- Coach Body -->
+          <rect x="6" y="18" width="180" height="46" rx="6" fill="#162d42" stroke="#f6c257" stroke-width="2"/>
+          <rect x="8" y="18" width="176" height="5" fill="#be3a3e"/>
+          <rect x="8" y="54" width="176" height="5" fill="#f6c257"/>
+          <!-- 4 Windows with Kids Looking Out & Presents on Shelf -->
+          <g transform="translate(18,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="2" y="2" width="8" height="6" fill="#be3a3e"/>
+            <circle cx="17" cy="16" r="5.5" fill="#f5c6a5"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="19" cy="15" r="1.1" fill="#102a43"/>
+            <path d="M15 18 Q17 20 19 18" stroke="#102a43" stroke-width="1.2" fill="none"/>
+            <polygon points="11,12 17,4 23,12" fill="#be3a3e"/>
+            <circle cx="17" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(58,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="20" y="2" width="8" height="6" fill="#2f855a"/>
+            <circle cx="13" cy="16" r="5.5" fill="#d99b72"/>
+            <circle cx="11" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <path d="M11 18 Q13 20 15 18" stroke="#102a43" stroke-width="1.2" fill="none"/>
+            <polygon points="7,12 13,4 19,12" fill="#2f855a"/>
+            <circle cx="13" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(104,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="2" y="2" width="8" height="6" fill="#2b6cb0"/>
+            <circle cx="17" cy="16" r="5.5" fill="#f5c6a5"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="19" cy="15" r="1.1" fill="#102a43"/>
+            <path d="M15 18 Q17 20 19 18" stroke="#102a43" stroke-width="1.2" fill="none"/>
+            <polygon points="11,12 17,4 23,12" fill="#be3a3e"/>
+            <circle cx="17" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(144,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="20" y="2" width="8" height="6" fill="#be3a3e"/>
+            <circle cx="13" cy="16" r="5.5" fill="#eab696"/>
+            <circle cx="11" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <path d="M11 18 Q13 20 15 18" stroke="#102a43" stroke-width="1.2" fill="none"/>
+            <polygon points="7,12 13,4 19,12" fill="#2f855a"/>
+            <circle cx="13" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <!-- Bogie Wheels -->
+          <circle cx="32" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="56" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="136" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="160" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <!-- 4. PASSENGER COACH 2 (4 Windows + Kids + Presents) -->
+      <div class="pe-unit">
+        <svg width="192" height="82" viewBox="0 0 192 82">
+          <rect x="186" y="60" width="8" height="6" fill="#f6c257"/>
+          <rect x="22" y="10" width="148" height="7" rx="3" fill="#be3a3e" stroke="#f6c257" stroke-width="1.5"/>
+          <path d="M4 18 Q96 10 188 18 Z" fill="#ffffff"/>
+          <rect x="6" y="18" width="180" height="46" rx="6" fill="#162d42" stroke="#f6c257" stroke-width="2"/>
+          <rect x="8" y="18" width="176" height="5" fill="#be3a3e"/>
+          <rect x="8" y="54" width="176" height="5" fill="#f6c257"/>
+          <g transform="translate(18,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="20" y="2" width="8" height="6" fill="#2f855a"/>
+            <circle cx="13" cy="16" r="5.5" fill="#f5c6a5"/>
+            <circle cx="11" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="7,12 13,4 19,12" fill="#2f855a"/>
+            <circle cx="13" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(58,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="2" y="2" width="8" height="6" fill="#be3a3e"/>
+            <circle cx="17" cy="16" r="5.5" fill="#eab696"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="19" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="11,12 17,4 23,12" fill="#be3a3e"/>
+            <circle cx="17" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(104,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="20" y="2" width="8" height="6" fill="#d69e2e"/>
+            <circle cx="13" cy="16" r="5.5" fill="#f5c6a5"/>
+            <circle cx="11" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="7,12 13,4 19,12" fill="#be3a3e"/>
+            <circle cx="13" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(144,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="2" y="2" width="8" height="6" fill="#2b6cb0"/>
+            <circle cx="17" cy="16" r="5.5" fill="#d99b72"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="19" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="11,12 17,4 23,12" fill="#2f855a"/>
+            <circle cx="17" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <circle cx="32" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="56" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="136" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="160" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <!-- 5. GIFT FLATBED CAR 2 (Mountain of Presents + Giant Candy Cane) -->
+      <div class="pe-unit">
+        <svg width="164" height="82" viewBox="0 0 164 82">
+          <rect x="158" y="60" width="8" height="6" fill="#f6c257"/>
+          <rect x="14" y="28" width="32" height="28" rx="2" fill="#2f855a" stroke="#f6c257" stroke-width="1.5"/>
+          <rect x="28" y="28" width="4" height="28" fill="#f6c257"/>
+          <rect x="14" y="40" width="32" height="4" fill="#f6c257"/>
+
+          <rect x="52" y="34" width="26" height="22" rx="2" fill="#be3a3e" stroke="#ffffff" stroke-width="1.5"/>
+          <rect x="63" y="34" width="4" height="22" fill="#ffffff"/>
+          <rect x="55" y="18" width="20" height="16" rx="2" fill="#d69e2e" stroke="#be3a3e" stroke-width="1.5"/>
+          <rect x="63" y="18" width="4" height="16" fill="#be3a3e"/>
+
+          <!-- Candy Cane -->
+          <path d="M90 56 L90 22 A8 8 0 0 1 106 22 L106 28" stroke="#ffffff" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <path d="M90 56 L90 22 A8 8 0 0 1 106 22 L106 28" stroke="#be3a3e" stroke-width="6" stroke-dasharray="5 5" stroke-linecap="round" fill="none"/>
+
+          <rect x="116" y="30" width="34" height="26" rx="2" fill="#2b6cb0" stroke="#f6c257" stroke-width="1.5"/>
+          <rect x="131" y="30" width="4" height="26" fill="#f6c257"/>
+          <rect x="116" y="41" width="34" height="4" fill="#f6c257"/>
+          <rect x="122" y="15" width="22" height="15" rx="2" fill="#be3a3e" stroke="#f6c257" stroke-width="1.5"/>
+          <rect x="131" y="15" width="4" height="15" fill="#f6c257"/>
+
+          <rect x="6" y="56" width="152" height="9" rx="3" fill="#1b364d" stroke="#f6c257" stroke-width="2"/>
+          <circle cx="30" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="52" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="112" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="134" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <!-- 6. PASSENGER COACH 3 (4 Windows + Kids + Presents) -->
+      <div class="pe-unit">
+        <svg width="192" height="82" viewBox="0 0 192 82">
+          <rect x="186" y="60" width="8" height="6" fill="#f6c257"/>
+          <rect x="22" y="10" width="148" height="7" rx="3" fill="#be3a3e" stroke="#f6c257" stroke-width="1.5"/>
+          <path d="M4 18 Q96 10 188 18 Z" fill="#ffffff"/>
+          <rect x="6" y="18" width="180" height="46" rx="6" fill="#162d42" stroke="#f6c257" stroke-width="2"/>
+          <rect x="8" y="18" width="176" height="5" fill="#be3a3e"/>
+          <rect x="8" y="54" width="176" height="5" fill="#f6c257"/>
+          <g transform="translate(18,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="2" y="2" width="8" height="6" fill="#be3a3e"/>
+            <circle cx="17" cy="16" r="5.5" fill="#f5c6a5"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="19" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="11,12 17,4 23,12" fill="#be3a3e"/>
+            <circle cx="17" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(58,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="20" y="2" width="8" height="6" fill="#2f855a"/>
+            <circle cx="13" cy="16" r="5.5" fill="#eab696"/>
+            <circle cx="11" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="7,12 13,4 19,12" fill="#2f855a"/>
+            <circle cx="13" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(104,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="2" y="2" width="8" height="6" fill="#2b6cb0"/>
+            <circle cx="17" cy="16" r="5.5" fill="#d99b72"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="19" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="11,12 17,4 23,12" fill="#2f855a"/>
+            <circle cx="17" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(144,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="20" y="2" width="8" height="6" fill="#be3a3e"/>
+            <circle cx="13" cy="16" r="5.5" fill="#f5c6a5"/>
+            <circle cx="11" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="7,12 13,4 19,12" fill="#be3a3e"/>
+            <circle cx="13" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <circle cx="32" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="56" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="136" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="160" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <!-- 7. PASSENGER COACH 4 (4 Windows + Kids + Presents) -->
+      <div class="pe-unit">
+        <svg width="192" height="82" viewBox="0 0 192 82">
+          <rect x="186" y="60" width="8" height="6" fill="#f6c257"/>
+          <rect x="22" y="10" width="148" height="7" rx="3" fill="#be3a3e" stroke="#f6c257" stroke-width="1.5"/>
+          <path d="M4 18 Q96 10 188 18 Z" fill="#ffffff"/>
+          <rect x="6" y="18" width="180" height="46" rx="6" fill="#162d42" stroke="#f6c257" stroke-width="2"/>
+          <rect x="8" y="18" width="176" height="5" fill="#be3a3e"/>
+          <rect x="8" y="54" width="176" height="5" fill="#f6c257"/>
+          <g transform="translate(18,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="20" y="2" width="8" height="6" fill="#d69e2e"/>
+            <circle cx="13" cy="16" r="5.5" fill="#eab696"/>
+            <circle cx="11" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="7,12 13,4 19,12" fill="#be3a3e"/>
+            <circle cx="13" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(58,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="2" y="2" width="8" height="6" fill="#2f855a"/>
+            <circle cx="17" cy="16" r="5.5" fill="#f5c6a5"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="19" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="11,12 17,4 23,12" fill="#2f855a"/>
+            <circle cx="17" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(104,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="20" y="2" width="8" height="6" fill="#be3a3e"/>
+            <circle cx="13" cy="16" r="5.5" fill="#d99b72"/>
+            <circle cx="11" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="7,12 13,4 19,12" fill="#be3a3e"/>
+            <circle cx="13" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <g transform="translate(144,26)">
+            <rect width="30" height="23" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+            <rect x="2" y="2" width="8" height="6" fill="#2b6cb0"/>
+            <circle cx="17" cy="16" r="5.5" fill="#f5c6a5"/>
+            <circle cx="15" cy="15" r="1.1" fill="#102a43"/>
+            <circle cx="19" cy="15" r="1.1" fill="#102a43"/>
+            <polygon points="11,12 17,4 23,12" fill="#2f855a"/>
+            <circle cx="17" cy="4" r="2" fill="#ffffff"/>
+          </g>
+          <circle cx="32" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="56" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="136" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="160" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <!-- 8. COAL TENDER -->
+      <div class="pe-unit">
+        <svg width="118" height="82" viewBox="0 0 118 82">
+          <rect x="112" y="60" width="8" height="6" fill="#f6c257"/>
+          <!-- Heaped Coal -->
+          <path d="M16 26 Q35 10 58 18 Q82 9 102 26 Z" fill="#1a202c" stroke="#4a5568" stroke-width="1.5"/>
+          <!-- Tender Body -->
+          <rect x="8" y="24" width="102" height="40" rx="5" fill="#131c28" stroke="#f6c257" stroke-width="2"/>
+          <rect x="10" y="24" width="98" height="5" fill="#be3a3e"/>
+          <rect x="10" y="54" width="98" height="4" fill="#f6c257"/>
+          <circle cx="28" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="50" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="72" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="94" cy="72" r="9" fill="#102a43" stroke="#f6c257" stroke-width="2.5"/>
+        </svg>
+      </div>
+
+      <!-- 9. HEAVY STEAM LOCOMOTIVE (Pere Marquette 1225 Style) -->
+      <div class="pe-unit">
+        <span class="pe-steam"></span>
+        <span class="pe-steam s2"></span>
+        <span class="pe-steam s3"></span>
+        <span class="pe-steam s4"></span>
+        <div class="pe-headlight-beam"></div>
+        <svg width="218" height="82" viewBox="0 0 218 82">
+          <!-- Engineer Cab -->
+          <rect x="8" y="12" width="52" height="52" rx="5" fill="#131c28" stroke="#f6c257" stroke-width="2"/>
+          <path d="M4 12 Q34 5 64 12 Z" fill="#ffffff"/>
+          <!-- Cab Window + Engineer Elf -->
+          <rect x="16" y="20" width="32" height="24" rx="4" fill="#fff5ba" stroke="#c9942a" stroke-width="1.5"/>
+          <circle cx="32" cy="36" r="6" fill="#f5c6a5"/>
+          <polygon points="25,31 32,22 39,31" fill="#2f855a"/>
+          <circle cx="32" cy="22" r="2.2" fill="#ffffff"/>
+          <!-- Boiler & Smokebox -->
+          <rect x="60" y="22" width="128" height="42" rx="8" fill="#1a2433" stroke="#f6c257" stroke-width="2"/>
+          <rect x="60" y="22" width="128" height="5" fill="#be3a3e"/>
+          <!-- Boiler Bands -->
+          <line x1="92" y1="22" x2="92" y2="64" stroke="#f6c257" stroke-width="2"/>
+          <line x1="126" y1="22" x2="126" y2="64" stroke="#f6c257" stroke-width="2"/>
+          <line x1="160" y1="22" x2="160" y2="64" stroke="#f6c257" stroke-width="2"/>
+          <!-- Steam Domes & Brass Bell -->
+          <path d="M84 22 Q94 10 104 22 Z" fill="#131c28" stroke="#f6c257" stroke-width="1.8"/>
+          <path d="M116 22 Q126 12 136 22 Z" fill="#be3a3e" stroke="#f6c257" stroke-width="1.8"/>
+          <circle cx="146" cy="16" r="5" fill="#f6c257"/>
+          <!-- Tall Flared Smokestack -->
+          <polygon points="164,22 160,4 182,4 178,22" fill="#131c28" stroke="#f6c257" stroke-width="2"/>
+          <rect x="158" y="2" width="26" height="4" rx="2" fill="#be3a3e"/>
+          <!-- Front Headlamp -->
+          <rect x="186" y="28" width="10" height="14" rx="3" fill="#fffbe0" stroke="#f6c257" stroke-width="2"/>
+          <!-- Red Cowcatcher -->
+          <polygon points="186,64 214,64 186,44" fill="#be3a3e" stroke="#f6c257" stroke-width="1.8"/>
+          <!-- Big Red & Gold Driving Wheels + Side Rod -->
+          <circle cx="76" cy="68" r="13" fill="#be3a3e" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="76" cy="68" r="4" fill="#f6c257"/>
+          <circle cx="106" cy="68" r="13" fill="#be3a3e" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="106" cy="68" r="4" fill="#f6c257"/>
+          <circle cx="136" cy="68" r="13" fill="#be3a3e" stroke="#f6c257" stroke-width="2.5"/>
+          <circle cx="136" cy="68" r="4" fill="#f6c257"/>
+          <rect x="74" y="66" width="64" height="4" rx="2" fill="#fff4da" stroke="#102a43" stroke-width="1"/>
+          <!-- Front Pilot Wheels -->
+          <circle cx="166" cy="73" r="8" fill="#102a43" stroke="#f6c257" stroke-width="2"/>
+          <circle cx="184" cy="73" r="8" fill="#102a43" stroke="#f6c257" stroke-width="2"/>
+        </svg>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SWINGING CHRISTMAS SLOTH OVERLAY -->
+  <div
+    id="christmas-sloth-layer"
+    role="button"
+    tabindex="0"
+    aria-label="Swinging Christmas Sloth"
+    title="Give the Christmas Sloth a festive nudge!"
+  >
+    <svg width="150" height="215" viewBox="0 0 150 215" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Top Anchor & Snow-Dusted Holly Vine -->
+      <circle cx="75" cy="6" r="5" fill="#f6c257" stroke="#fff4da" stroke-width="1.5"/>
+      <path
+        d="M18 28 Q75 6 132 28"
+        stroke="#2f855a"
+        stroke-width="7"
+        stroke-linecap="round"
+      />
+      <path
+        d="M24 24 Q75 4 126 24"
+        stroke="#ffffff"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        opacity="0.9"
+      />
+
+      <!-- Holly Leaves & Berries on Vine -->
+      <ellipse cx="44" cy="19" rx="9" ry="4.5" transform="rotate(-18 44 19)" fill="#276749" stroke="#f6c257" stroke-width="1"/>
+      <ellipse cx="106" cy="19" rx="9" ry="4.5" transform="rotate(18 106 19)" fill="#276749" stroke="#f6c257" stroke-width="1"/>
+      <circle cx="52" cy="22" r="2.6" fill="#be3a3e"/>
+      <circle cx="56" cy="23" r="2.4" fill="#be3a3e"/>
+      <circle cx="96" cy="22" r="2.6" fill="#be3a3e"/>
+      <circle cx="92" cy="23" r="2.4" fill="#be3a3e"/>
+
+      <!-- Twinkling Fairy Bulbs Draped Along the Vine -->
+      <circle class="sloth-light-twinkle" cx="32" cy="30" r="3.5" fill="#f6c257"/>
+      <circle class="sloth-light-twinkle alt" cx="58" cy="25" r="3.5" fill="#be3a3e"/>
+      <circle class="sloth-light-twinkle" cx="92" cy="25" r="3.5" fill="#fff4da"/>
+      <circle class="sloth-light-twinkle alt" cx="118" cy="30" r="3.5" fill="#f6c257"/>
+
+      <!-- Long Front & Back Sloth Arms Gripping the Vine -->
+      <path
+        d="M54 96 C44 68, 42 42, 48 22"
+        stroke="#8d6748"
+        stroke-width="11"
+        stroke-linecap="round"
+      />
+      <path
+        d="M96 96 C106 68, 108 42, 102 22"
+        stroke="#8d6748"
+        stroke-width="11"
+        stroke-linecap="round"
+      />
+
+      <!-- Claws Hooking Over the Vine -->
+      <path d="M44 21 L40 14 M48 20 L47 13 M52 21 L54 14" stroke="#fff4da" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M98 21 L96 14 M102 20 L103 13 M106 21 L110 14" stroke="#fff4da" stroke-width="2.2" stroke-linecap="round"/>
+
+      <!-- Cozy Holiday Sweater Torso -->
+      <ellipse cx="75" cy="126" rx="28" ry="34" fill="#be3a3e" stroke="#f6c257" stroke-width="2"/>
+      <!-- Festive Gold & Green Sweater Stripe -->
+      <path d="M49 124 Q75 132 101 124" stroke="#f6c257" stroke-width="3.5" fill="none"/>
+      <path d="M50 132 Q75 140 100 132" stroke="#49a674" stroke-width="3" fill="none"/>
+
+      <!-- Dangling Little Present Held in Sloth Paws -->
+      <g transform="translate(59, 134)">
+        <rect x="0" y="6" width="32" height="24" rx="3" fill="#2f855a" stroke="#f6c257" stroke-width="1.8"/>
+        <rect x="14" y="6" width="4" height="24" fill="#f6c257"/>
+        <rect x="0" y="16" width="32" height="4" fill="#f6c257"/>
+        <path d="M16 6 C11 0, 5 1, 10 6 C13 8, 16 6, 16 6 Z" fill="#be3a3e" stroke="#f6c257" stroke-width="1"/>
+        <path d="M16 6 C21 0, 27 1, 22 6 C19 8, 16 6, 16 6 Z" fill="#be3a3e" stroke="#f6c257" stroke-width="1"/>
+      </g>
+
+      <!-- Hind Legs & Claws -->
+      <path d="M56 154 C46 172, 48 188, 56 196" stroke="#8d6748" stroke-width="10" stroke-linecap="round"/>
+      <path d="M94 154 C104 172, 102 188, 94 196" stroke="#8d6748" stroke-width="10" stroke-linecap="round"/>
+      <path d="M53 196 L49 203 M56 197 L56 204 M60 196 L63 203" stroke="#fff4da" stroke-width="2" stroke-linecap="round"/>
+      <path d="M90 196 L87 203 M94 197 L94 204 M98 196 L101 203" stroke="#fff4da" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- Sloth Head & Mask -->
+      <circle cx="75" cy="86" r="25" fill="#9c7251" stroke="#f6c257" stroke-width="2"/>
+      <!-- Cream Facial Patch -->
+      <path
+        d="M54 84 C54 72, 66 70, 75 76 C84 70, 96 72, 96 84 C96 99, 86 107, 75 107 C64 107, 54 99, 54 84 Z"
+        fill="#fff4da"
+      />
+      <!-- Rosy Cheeks -->
+      <circle cx="60" cy="91" r="4" fill="#be3a3e" opacity="0.45"/>
+      <circle cx="90" cy="91" r="4" fill="#be3a3e" opacity="0.45"/>
+
+      <!-- Eyes + Blink -->
+      <g class="sloth-blink">
+        <circle cx="66" cy="85" r="3.4" fill="#081819"/>
+        <circle cx="65" cy="84" r="1.2" fill="#ffffff"/>
+        <circle cx="84" cy="85" r="3.4" fill="#081819"/>
+        <circle cx="83" cy="84" r="1.2" fill="#ffffff"/>
+      </g>
+
+      <!-- Button Nose & Content Sloth Smile -->
+      <ellipse cx="75" cy="91" rx="3.2" ry="2.2" fill="#3b2618"/>
+      <path d="M68 96 Q75 102 82 96" stroke="#3b2618" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+      <!-- Festive Santa Hat Perched on Sloth Head -->
+      <path
+        d="M52 70 C54 44, 86 36, 114 54 C102 58, 86 60, 74 68 Z"
+        fill="#be3a3e"
+        stroke="#f6c257"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+      />
+      <rect x="50" y="65" width="48" height="9" rx="4.5" fill="#fff4da" stroke="#c9942a" stroke-width="1.2"/>
+      <circle cx="115" cy="55" r="6" fill="#fff4da" stroke="#c9942a" stroke-width="1.2"/>
+    </svg>
+  </div>
+
   <!-- Animated Snow & Confetti Canvas -->
   <canvas id="holiday-canvas" aria-hidden="true"></canvas>
 
@@ -247,9 +1189,34 @@
           <!-- Player Name Input -->
           <div>
             <label for="player-name-input" class="block text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#f6c257] mb-1.5">
-              Your Name for the Leaderboard
+              Choose Your Name for the Leaderboard!
             </label>
-            <div class="flex flex-col sm:flex-row gap-2">
+            <div class="flex flex-col gap-3">
+              <!-- Game Mode -->
+              <div class="w-full space-y-2">
+                <span class="block text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#f6c257] mb-1.5">Choose Game Mode</span>
+                <div class="grid grid-cols-2 gap-2" id="game-mode-group">
+                  <button type="button" data-mode="solo" class="mode-btn tactile-btn rounded-xl py-3 px-3 text-sm font-bold border cursor-pointer">🎄 Solo</button>
+                  <button type="button" data-mode="remote" class="mode-btn tactile-btn rounded-xl py-3 px-3 text-sm font-bold border cursor-pointer">🌐 Multiplayer</button>
+                </div>
+                <p id="game-mode-description" class="text-xs text-[#adc5b1]">Play on your own, guess festive words and build your leaderboard score.</p>
+              </div>
+
+              <!-- Remote room controls: shown only when Multiplayer is selected -->
+              <div id="remote-room-box" class="hidden rounded-2xl bg-[#081819]/85 border border-[#f6c257]/40 p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-[#f6c257]">🌐 Remote Room — 2 Players</span>
+                  <span id="remote-room-badge" class="text-[11px] font-word text-[#adc5b1]">Not in room</span>
+                </div>
+                <p class="text-xs text-[#adc5b1]">Host a room and share the invite link, or enter a friend's six-character room code.</p>
+                <button id="create-remote-room-btn" type="button" class="w-full tactile-btn rounded-xl bg-[#49a674] hover:bg-[#57ba84] text-[#081819] font-bold px-3.5 py-2.5 text-sm cursor-pointer">🎄 Host Room &amp; Copy Invite Link</button>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input id="join-room-code-input" type="text" maxlength="6" placeholder="Enter 6-character room code" class="min-w-0 flex-1 rounded-xl bg-[#102b28] border border-[#5f8269] focus:border-[#f6c257] focus:outline-none px-3 py-2 text-xs sm:text-sm font-word uppercase text-[#fff4da]" />
+                  <button id="join-remote-room-btn" type="button" class="tactile-btn rounded-xl bg-[#be3a3e] hover:bg-[#d14348] text-[#fff4da] font-bold px-3.5 py-2 text-xs sm:text-sm cursor-pointer">Join Room</button>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-2">
               <input
                 id="player-name-input"
                 type="text"
@@ -265,6 +1232,7 @@
               >
                 🎲 Festive Name
               </button>
+              </div>
             </div>
           </div>
 
@@ -354,6 +1322,17 @@
           </div>
         </div>
 
+        <!-- Multiplayer Turn Strip -->
+<div id="multi-turn-strip" class="hidden mt-3 rounded-2xl bg-[#081819]/80 border border-[#f6c257]/40 p-2.5">
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-2 px-1">
+    <span id="multi-turn-banner" class="text-xs sm:text-sm font-bold text-[#f6c257]">
+      🎯 Player 1's Turn
+    </span>
+
+  </div>
+  <div id="multi-scoreboard" class="flex flex-wrap gap-1.5"></div>
+</div>
+
         <!-- Chances & Word Panel -->
         <div id="word-card" class="mt-4 rounded-2xl bg-[#173a33]/85 border border-[#4c7052]/50 p-4 sm:p-6 text-center">
           <div class="flex flex-col items-center justify-center gap-1.5">
@@ -413,12 +1392,67 @@
       </section>
     </main>
 
+    <!-- 15-WORD FINALE CELEBRATION (Just above the music footer) -->
+    <div id="finale-celebration-wrap" class="hidden" aria-live="polite">
+      <section class="finale-card text-center" role="region" aria-label="15-Word Holiday Finale">
+        <button
+          id="close-finale-btn"
+          type="button"
+          class="tactile-btn absolute top-2.5 right-2.5 rounded-lg bg-[#081819]/75 hover:bg-[#be3a3e] text-[#fff4da] px-2 py-0.5 text-xs font-bold cursor-pointer"
+          aria-label="Minimize celebration card"
+        >
+          ✕
+        </button>
+
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-[#081819]/70 border border-[#f6c257]/50 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#f6c257]">
+          <span>🎄</span>
+          <span>15 Words Unlocked • Holiday Finale</span>
+        </div>
+
+        <h3 class="font-festive text-lg sm:text-xl font-extrabold text-[#fff4da] mt-1.5">
+          Merry Christmas &amp; Thanks for Playing!
+        </h3>
+        <p class="text-xs text-[#fff4da]/85 mt-0.5">
+          You crushed 15 words — here’s your chaotic bonus vault:
+        </p>
+
+        <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+          <a
+            href="https://www.youtube.com/watch?v=IBw8Jz7IwUY"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="finale-link-btn"
+          >
+            <span>🍻</span>
+            <span>Drunk History Christmas</span>
+          </a>
+          <a
+            href="https://www.youtube.com/watch?v=CkrpvCs-kfE"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="finale-link-btn"
+          >
+            <span>🎅</span>
+            <span>Santa Baby (SNL)</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
     <!-- Footer with Music Toggle & Quick Actions -->
     <footer class="mt-4 sm:mt-6 rounded-2xl bg-[#102b28]/90 border border-[#4c7052]/50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#adc5b1]">
       <div class="flex items-center gap-2 truncate">
         <span class="text-[#f6c257]">♫</span>
         <span id="music-status-label" class="truncate">Holiday Chimes (Web Audio) • Ready</span>
       </div>
+
+      <button
+          id="reopen-finale-btn"
+          type="button"
+          class="hidden tactile-btn rounded-lg bg-[#f6c257] text-[#0a1c1b] px-2.5 py-1.5 font-bold cursor-pointer"
+        >
+          🎁 15+ Vault
+        </button>
 
       <div class="flex items-center gap-2">
         <button
@@ -489,57 +1523,997 @@
     </div>
   </div>
 
+  <!-- Sneaky Elf on the Shelf -->
+  <button
+    id="shelf-elf"
+    type="button"
+    aria-label="Elf on the Shelf"
+    title="You found the Elf!"
+    class="hidden focus:outline-none"
+  >
+    <div class="elf-bob flex flex-col items-center leading-none">
+      <!-- Cute custom SVG Elf peeking over a ledge -->
+      <svg width="46" height="52" viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Pointy Santa/Elf Hat -->
+        <path d="M14 30 L32 4 L50 30 Z" fill="#be3a3e" stroke="#fff4da" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="32" cy="5" r="4.5" fill="#fff4da"/>
+        <!-- White Hat Trim -->
+        <rect x="12" y="26" width="40" height="8" rx="4" fill="#fff4da"/>
+        <!-- Pointy Ears -->
+        <path d="M14 36 L6 33 L13 43 Z" fill="#f3c69f"/>
+        <path d="M50 36 L58 33 L51 43 Z" fill="#f3c69f"/>
+        <!-- Face -->
+        <circle cx="32" cy="40" r="16" fill="#f7d1b0"/>
+        <!-- Rosy Cheeks -->
+        <circle cx="23" cy="43" r="3" fill="#be3a3e" fill-opacity="0.45"/>
+        <circle cx="41" cy="43" r="3" fill="#be3a3e" fill-opacity="0.45"/>
+        <!-- Eyes -->
+        <circle cx="26" cy="38" r="2.2" fill="#081819"/>
+        <circle cx="38" cy="38" r="2.2" fill="#081819"/>
+        <!-- Cheeky Smile -->
+        <path d="M27 45 Q32 50 37 45" stroke="#081819" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <!-- Green Collar & Little Hands gripping the ledge -->
+        <path d="M18 54 L32 61 L46 54 L42 66 L22 66 Z" fill="#49a674"/>
+        <circle cx="20" cy="64" r="4.5" fill="#f7d1b0" stroke="#081819" stroke-width="1.5"/>
+        <circle cx="44" cy="64" r="4.5" fill="#f7d1b0" stroke="#081819" stroke-width="1.5"/>
+      </svg>
+    </div>
+  </button>
+
+  <!-- EASTER EGG MEME / GIF MODAL -->
+  <div id="easter-egg-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-4">
+    <div class="card-enter w-full max-w-md rounded-3xl bg-[#102b28] border-2 border-[#f6c257] shadow-2xl overflow-hidden text-center p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <span id="ee-badge" class="inline-flex items-center gap-1.5 rounded-full bg-[#be3a3e] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#fff4da]">
+          🎁 Easter Egg Unlocked!
+        </span>
+        <button
+          id="close-ee-btn"
+          type="button"
+          class="tactile-btn rounded-xl bg-[#173a33] hover:bg-[#be3a3e] text-[#fff4da] px-3 py-1 text-sm font-bold cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <h3 id="ee-title" class="font-festive text-2xl font-extrabold text-[#f6c257]">
+        Holiday Legend!
+      </h3>
+
+      <!-- Local GIF / Meme Image -->
+      <div class="rounded-2xl overflow-hidden bg-[#081819] border border-[#4c7052]/60 flex items-center justify-center min-h-[180px]">
+        <img
+          id="ee-media"
+          src=""
+          alt="Holiday Easter Egg Meme"
+          class="w-full max-h-64 object-contain"
+        />
+      </div>
+
+      <p id="ee-caption" class="text-sm text-[#fff4da] font-medium">
+        You unlocked a secret holiday meme!
+      </p>
+
+      <button
+        id="ee-continue-btn"
+        type="button"
+        class="tactile-btn w-full rounded-xl bg-[#49a674] hover:bg-[#57ba84] text-[#081819] font-bold py-2.5 text-sm shadow cursor-pointer"
+      >
+        Keep Playing ▶
+      </button>
+    </div>
+  </div>
+
   <script>
     /* =========================================================================
        1. WORD BANK (Preserves all original Pygame words/hints + festive extras)
        ========================================================================= */
-    const WORDS = {
-      Easy: [
-        ["SANTA", "The jolly gift-giver in a red suit."],
-        ["ELF", "A little helper at the North Pole."],
-        ["STAR", "It shines at the top of a tree."],
-        ["BELL", "It jingles with a cheerful sound."],
-        ["GIFT", "A present wrapped with care."],
-        ["SNOW", "White flakes that fall from the sky."],
-        ["TREE", "Evergreen centrepiece decorated for Christmas."],
-        ["BOW", "A ribbon decoration on a present."],
-        ["CAROL", "A festive song sung during the holidays."],
-        ["HOLLY", "Glossy green leaves with bright red berries."],
-        ["SLEIGH", "A snowy runner-drawn ride for winter fun."],
-        ["YULE", "An old winter name tied to the Christmas season."]
-      ],
-      Medium: [
-        ["REINDEER", "These animals help pull Santa's sleigh."],
-        ["GINGERBREAD", "A spiced treat often shaped like a person."],
-        ["STOCKING", "It hangs by the fireplace for little surprises."],
-        ["SNOWFLAKE", "Every one has a unique icy pattern."],
-        ["MISTLETOE", "A plant associated with a Christmas kiss."],
-        ["ORNAMENT", "A decoration hung on a Christmas tree."],
-        ["NORTHPOLE", "The legendary home of Santa Claus."],
-        ["CHRISTMASEVE", "December 24th—the night before Christmas morning."],
-        ["BOXINGDAY", "December 26th holiday tradition of sharing and leftovers."],
-        ["TINSEL", "Shimmery metallic strands draped on festive boughs."],
-        ["FROSTY", "A classic jolly snowman name."]
-      ],
-      Hard: [
-        ["WONDERLAND", "A magical place in a famous winter phrase."],
-        ["CANDYCANE", "A striped, peppermint holiday sweet."],
-        ["NUTCRACKER", "A festive figure and a tool for cracking nuts."],
-        ["PINECONE", "A woody seed-bearing shape from an evergreen."],
-        ["SLEIGHBELLS", "They make music as Santa travels."],
-        ["CELEBRATION", "A joyful gathering for a special occasion."],
-        ["FIGGYPUDDING", "A rich steamed holiday dessert from classic carols."],
-        ["NATIVITY", "A scene depicting the first Christmas story."],
-        ["PEPPERMINT", "Crisp, cooling candy flavour popular at Christmas."],
-        ["WINTERSOLSTICE", "The shortest day and longest night of the year."]
-      ]
-    };
+   const WORDS = {
+  Easy: [
+    // --- ORIGINAL EASY WORDS (70) ---
+    ["SANTA", "The jolly gift-giver in a red suit."],
+    ["ELF", "A little helper at the North Pole."],
+    ["STAR", "It shines at the top of a tree."],
+    ["BELL", "It jingles with a cheerful sound."],
+    ["GIFT", "A present wrapped with care."],
+    ["SNOW", "White flakes that fall from the sky."],
+    ["TREE", "Evergreen centrepiece decorated for Christmas."],
+    ["BOW", "A ribbon decoration on a present."],
+    ["CAROL", "A festive song sung during the holidays."],
+    ["HOLLY", "Glossy green leaves with bright red berries."],
+    ["SLEIGH", "A snowy runner-drawn ride for winter fun."],
+    ["YULE", "An old winter name tied to the Christmas season."],
+    ["COAL", "What shows up in a stocking if someone skipped the nice list."],
+    ["SLED", "A simple winter slider built for hills rather than air travel."],
+    ["SOCK", "A smaller cousin of the oversized mantle hang-up."],
+    ["ICE", "Frozen water that makes driveways and sidewalks hazardous."],
+    ["FROST", "Thin white crystals that coat glass and grass overnight."],
+    ["CARD", "Folded paper with a printed greeting and a stamp."],
+    ["TOY", "A plaything that looks new for about forty-eight hours."],
+    ["CHIMNEY", "A brick or stone flue built for smoke but used in holiday lore."],
+    ["WREATH", "A circular ring of greenery or ribbon hung on a door."],
+    ["ANGEL", "A winged figure perched near the top of a tree or scene."],
+    ["CANDLE", "A wax cylinder with a wick that gives warm evening light."],
+    ["WINTER", "The cold season that brings shorter days and heavier coats."],
+    ["COOKIE", "A baked sweet left out with milk on Christmas Eve."],
+    ["RIBBON", "A narrow strip of fabric used to tie up a package."],
+    ["LIGHTS", "Strands of small bulbs that turn bushes and rooms bright."],
+    ["GLOVES", "Hand coverings with individual fingers for cold mornings."],
+    ["MITTENS", "Warm hand coverings where fingers share space instead of separating."],
+    ["SCARF", "Fabric wrapped around the neck to block wind."],
+    ["NOEL", "Another word for Christmas often seen on signs and carols."],
+    ["JINGLE", "Light ringing or clinking sounds tied to bells and music."],
+    ["TOQUE", "A knitted winter hat Canadians pull down over their ears."],
+    ["SHOVEL", "A wide-bladed tool kept by the porch for clearing driveways."],
+    ["SALT", "Coarse crystals thrown on steps and roads to melt ice."],
+    ["BOOTS", "Insulated footwear built for slush, salt, and deep drifts."],
+    ["COAT", "A heavy outer layer zipped up before stepping outside."],
+    ["SKATES", "Boots fitted with steel blades for gliding across ice."],
+    ["PUCK", "A hard vulcanized rubber disc slapped across frozen rinks."],
+    ["RINK", "A flooded sheet of ice boarded in for skating or hockey."],
+    ["SLUSH", "Half-melted grey snow that soaks through cheap shoes."],
+    ["PLOW", "A heavy truck with an angled blade clearing streets at 4 AM."],
+    ["GRAVY", "Savory pan-dripping sauce poured over turkey and potatoes."],
+    ["TURKEY", "The giant roasted bird anchoring most holiday dinners."],
+    ["HAM", "A glazed pork centerpiece often baked alongside or instead of poultry."],
+    ["PIE", "A flaky-crusted dessert served warm after dinner."],
+    ["MILK", "A cold glass left beside cookies on Christmas Eve."],
+    ["WRAP", "Decorative paper torn off boxes in seconds on Christmas morning."],
+    ["TAPE", "Clear sticky strips that disappear right when you wrap gifts."],
+    ["TAG", "A small label showing who a gift is to and from."],
+    ["WISH", "Something written on a list or hoped for under the tree."],
+    ["PINE", "A sharp-needled evergreen tree common in northern woods."],
+    ["LOG", "Split hardwood stacked beside a fireplace or woodstove."],
+    ["FIRE", "Crackling flames in a hearth that warm cold hands."],
+    ["MUG", "A thick ceramic cup holding coffee, tea, or hot chocolate."],
+    ["CHILL", "A sharp drop in temperature that makes breath visible."],
+    ["DRIFT", "A wind-sculpted pile of snow blocking a driveway or door."],
+    ["FLAKE", "A single piece of falling snow landing on a sleeve."],
+    ["MELT", "What snowbanks finally do when temperatures climb above zero."],
+    ["KEVIN", "The eight-year-old boy accidentally left behind in Chicago."],
+    ["GRINCH", "A green cave-dweller who tried to steal Whoville's holiday."],
+    ["MAX", "The loyal dog forced to wear a single antler in Whoville."],
+    ["BUDDY", "A human raised at the North Pole who puts syrup on spaghetti."],
+    ["ELFIE", "A quick holiday photo taken beside the tree or lights."],
+    ["FEAST", "A massive family meal where everyone eats too much."],
+    ["NAP", "An unplanned afternoon sleep right after turkey dinner."],
+    ["MALL", "A crowded shopping center in December with long lineups."],
+    ["SALE", "Red discount signs that take over stores on December 26."],
+    ["CASH", "Folded bills tucked inside a card from a relative."],
+    ["LIST", "A written record checked twice before December 25."],
+
+    // --- EXPANDED EASY WORDS (OWLS, SLOTHS & HOLIDAY EXTRAS) ---
+    ["OWL", "A wide-eyed night bird staying up to spot Santa's sleigh."],
+    ["OWLS", "Feathered night-shift lookouts perched in snowy pines."],
+    ["HOOT", "The soft midnight sound an owl makes as reindeer fly overhead."],
+    ["SLOTH", "A sleepy tree-hugger taking all December to unwrap one present."],
+    ["SLOTHS", "Slow-motion holiday helpers still hanging lights in February."],
+    ["SLOW", "The exact pace of a sloth trying to wrap a candy cane."],
+    ["CLAW", "What a Christmas sloth uses to grip a sparkly tree branch."],
+    ["PERCH", "A snowy evergreen branch where a winter owl keeps watch."],
+    ["CIDER", "Warm spiced apple drink served in mugs on cold nights."],
+    ["FUDGE", "Rich chocolate squares cut from a festive baking pan."],
+    ["HEARTH", "The stone floor or ledge in front of a warm fireplace."],
+    ["GALE", "Strong winter wind blowing snow sideways across open roads."],
+    ["HOAR", "Feathery white frost crystals forming on branches in freezing fog."],
+    ["KNIT", "Yarn looped into warm sweaters, scarves, and stockings."],
+    ["CRACK", "Addictive candy treat that you will become literally addicted to."],
+    ["CHARM", "A small festive token hung on a bracelet, key, or mini tree."],
+    ["TOAST", "A warm holiday cheer raised with cider, cocoa, or sparkling juice."],
+    ["CRUMB", "Leftover cookie bits on the plate meant for Santa."],
+    ["GLOW", "Warm light from candles, bulbs, and a crackling hearth."],
+    ["DUSK", "Early winter evening when porch lights flick on around 4:30 PM."],
+    ["DAWN", "Crisp cold morning light breaking over fresh snow."],
+    ["COZY", "Snug and warm under a blanket with cocoa and holiday movies."],
+    ["PEAR", "The fruit perched in a tree on the first day of a classic carol."],
+    ["DOVE", "A white bird symbolizing peace during the holiday season."],
+    ["CHIME", "A clear bell-like tone that rings out on winter evenings."],
+    ["REEL", "A festive dance or quick video clip of holiday decorations."],
+    ["TRAY", "A serving board carrying cookies, fudge, or holiday snacks."],
+    ["SPOON", "Utensil used for stirring hot cocoa or serving cranberry sauce."],
+    ["FORK", "Tableware put to work on turkey, ham, and pie."],
+    ["BOWL", "Deep dish holding popcorn, nuts, stuffing, or fruit salad."],
+    ["CRISP", "Cold, dry winter air that makes every breath feel sharp."],
+    ["HUSH", "Quiet snow falling over a sleeping neighbourhood at night."],
+    ["SNOOZE", "Hitting the alarm three times on Boxing Day morning."],
+    ["SNACK", "A quick bite grabbed between wrapping presents and watching movies."],
+    ["PEEK", "Sneaking a quiet look at wrapped gifts under the tree."],
+    ["GLEE", "Pure holiday excitement when the first big snowfall arrives."],
+    ["MERRY", "Cheerful and bright, right before 'Christmas' in the classic greeting."],
+    ["JOLLY", "Laughing with a round belly like Santa in a winter poem."],
+    ["TWINKLE", "The gentle sparkle of fairy lights on branches and windows."],
+    ["BREEZE", "A cold gust cutting across the yard on a winter walk."],
+    ["FROZEN", "Turned to solid ice or a popular winter sing-along movie."],
+    ["SPARK", "A tiny bright ember popping from a wood fire."],
+    ["ASH", "Grey remains left in the fireplace grate after the logs burn down."],
+    ["CANE", "Curved walking stick or striped peppermint holiday sweet."],
+    ["PLUM", "Dark fruit tied to old-school Christmas puddings and treats."],
+    ["FIG", "Sweet fruit featured in classic holiday desserts and carols."],
+    ["NUT", "Crunchy snack cracked open or roasted over a winter fire."],
+    ["TART", "Small pastry filled with sweet or tangy holiday jam."],
+    ["LOAF", "Baked bread or sweet cake sliced up for winter mornings."],
+    ["SOUP", "Hot bowl of comfort served after shoveling snow."],
+    ["STEW", "Hearty slow-simmered winter meal full of meat and vegetables."],
+    ["ROAST", "Oven-cooked holiday meat that fills the whole kitchen with aroma."],
+    ["BAKE", "Turning flour, sugar, spice, and butter into holiday treats."],
+    ["ICED", "Chilled outside on a winter porch or topped with sweet glaze."],
+    ["WARM", "How a wool sweater or mug of cocoa feels after coming inside."],
+    ["DEEP", "How snowdrifts get when the wind piles them up by the fence."],
+    ["THICK", "How winter coats and rich eggnog both tend to be."],
+    ["BRIGHT", "How tinsel, snow, and holiday lights look under a clear sky."],
+    ["CHEER", "Lively holiday spirit shared with family and friends."],
+    ["HUGS", "Warm welcomes when relatives finally arrive for the holidays."],
+    ["KISS", "A festive moment under a sprig of mistletoe."],
+    ["GIFTED", "Talented—or handed a nicely wrapped box on Christmas morning."],
+    ["WRAPPED", "Tucked neatly inside festive paper with a bow on top."],
+    ["UNWRAP", "Ripping open paper and cardboard to see what's inside."],
+    ["CARDS", "Holiday greetings lined up along the mantle or bookshelf."],
+    ["BELLS", "Ringing metal cups heard on sleighs, doorsteps, and carols."],
+    ["STARS", "Bright points in the night sky or perched atop a pine."],
+    ["TREES", "Evergreens standing tall in living rooms and town squares."],
+    ["ELVES", "Santa's busy workshop crew building toys all year round."],
+    ["SNOWY", "Covered in fresh white powder from roof to lawn."],
+    ["ICY", "Slick and glassy on steps, ponds, and morning windshields."],
+    ["MISTY", "Soft winter fog hovering over cold fields and evergreens."],
+    ["SPICED", "Seasoned with cinnamon, nutmeg, or cloves for winter warmth."],
+    ["SWEET", "Describing sugar cookies, fudge, cocoa, and holiday treats."],
+    ["COCOA", "Rich chocolate powder stirred into steaming winter milk."],
+    ["MINT", "Cool green herb flavouring striped holiday candies."],
+    ["CLOVE", "Aromatic dried flower bud studded into holiday hams and oranges."],
+    ["ANISE", "Star-shaped spice simmered into warm winter mulled drinks."],
+    ["ORANGE", "Bright citrus fruit traditionally tucked into the toe of a stocking."],
+    ["DATE", "Chewy sweet fruit baked into sticky holiday puddings and bars."],
+    ["RAISIN", "Dried grape folded into butter tarts, fruitcake, and mince pies."],
+    ["PECAN", "Buttery nut baked into holiday pies, tarts, and bark."],
+    ["WALNUT", "Brain-shaped nut cracked open in a festive bowl."],
+    ["ALMOND", "Crunchy nut ground into marzipan and festive pastries."],
+    ["ICING", "Sweet sugary glaze piped onto gingerbread houses and cookies."],
+    ["DOUGH", "Rolled out and cut into stars, bells, and gingerbread men."],
+    ["CRUST", "Flaky golden pastry shell holding warm holiday pie filling."],
+    ["CREAM", "Whipped snowy white and spooned generously onto pie or cocoa."],
+    ["BUTTER", "Rich golden block essential for shortbread and mashed potatoes."],
+    ["SUGAR", "Sweet white crystals dusted onto cookies like fresh snow."],
+    ["FLOUR", "White baking powder that covers the kitchen counter like a blizzard."],
+    ["OVEN", "Hot kitchen appliance working overtime on December 24 and 25."],
+    ["STOVE", "Where gravy simmers and cider stays warm all afternoon."],
+    ["PAN", "Metal baking tray lined with parchment for holiday cookies."],
+    ["TIN", "Decorated metal box used to gift homemade shortbread and fudge."],
+    ["JAR", "Glass container layered with cocoa mix or pickled holiday treats."],
+    ["BOX", "Cardboard square wrapped in shiny paper under the evergreen."],
+    ["BAG", "Festive paper tote stuffed with tissue paper when wrapping gets tough."],
+    ["NOTE", "Handwritten message tucked inside a holiday envelope."],
+    ["STAMP", "Small adhesive square carrying holiday mail across the country."],
+    ["POST", "December mail rush delivering parcels before Christmas Eve."],
+    ["SHOP", "Browse crowded aisles or online carts for last-minute presents."],
+    ["DEAL", "A Boxing Day markdown too good to pass up."],
+    ["PRICE", "The tag you carefully peel off before wrapping a gift."],
+    ["COIN", "Chocolate wrapped in gold foil tucked inside a stocking."],
+    ["GOLD", "One of the three classic gifts brought by the wise men."],
+    ["MYRRH", "Fragrant ancient resin gifted alongside frankincense and gold."],
+    ["KING", "Royal figure featured in 'We Three Kings' and 'Good King Wenceslas'."],
+    ["SHEEP", "Flock watched by shepherds on a quiet winter night."],
+    ["LAMB", "Young wooly animal in a traditional manger scene."],
+    ["OX", "Gentle barn animal standing near the manger in Christmas carols."],
+    ["ASS", "Traditional name for the donkey in old Nativity carols."],
+    ["INN", "Crowded lodging with no spare rooms in Bethlehem."],
+    ["BARN", "Rustic wooden shelter where animals and snow owls roost."],
+    ["HAY", "Dry golden straw piled inside a rustic winter manger."],
+    ["HALO", "Glowing golden ring above an angel on top of the tree."],
+    ["WING", "Feathered limb on a tree-top angel or a silent snow owl."],
+    ["HYMN", "Solemn, joyful song sung by candlelight on Christmas Eve."],
+    ["CHOIR", "Group of singers harmonizing carols in winter coats."],
+    ["TUNE", "Catchy holiday melody stuck in your head since November."],
+    ["DRUM", "Percussion played by a little boy in a famous Christmas carol."],
+    ["HORN", "Brass instrument sounding bright fanfares in holiday music."],
+    ["HARP", "Stringed instrument played by angels in classic holiday art."],
+    ["FLUTE", "Woodwind instrument trilling high notes in The Nutcracker."],
+    ["DANCE", "Twirling across the stage in The Nutcracker ballet."],
+    ["STAGE", "Where school holiday concerts and pageants take place."],
+    ["PLAY", "Festive theatre show or what kids do all morning with new toys."],
+    ["GAME", "Board or card challenge played around the living room after dinner."],
+    ["DICE", "Small cubes rolled during family board game night."],
+    ["CHESS", "Classic strategy game gifted in wooden boxes for winter nights."],
+    ["DOLL", "Classic toy sitting neatly wrapped beneath the branches."],
+    ["TRAIN", "Miniature locomotive chugging around the base of the tree."],
+    ["TRACK", "Circular rails laid around the tree stand for a holiday train."],
+    ["BIKE", "Big-ticket surprise impossible to hide in a standard gift box."],
+    ["BOOK", "Cozy winter read enjoyed beside a crackling fire."],
+    ["SOCKS", "A gift you hated as a kid and actually appreciate as an adult."],
+    ["ROBE", "Plush housecoat worn all morning while opening presents."],
+    ["SLIPPERS", "Warm fuzzy footwear padded across cold morning floors."],
+    ["PAJAMAS", "Matching festive sleepwear worn for family Christmas photos."],
+    ["PHOTO", "Family snapshot taken in front of the glowing tree."],
+    ["SMILE", "What everyone puts on when the camera comes out by the tree."],
+    ["LAUGH", "Deep 'Ho Ho Ho' ringing out from the living room."],
+    ["JOY", "Pure seasonal happiness filling the house."],
+    ["PEACE", "Calm, quiet stillness after a fresh December snowfall."],
+    ["HOPE", "A bright wish carried from Christmas into the new year."],
+    ["LOVE", "The real reason family and friends gather for the holidays."],
+    ["GUEST", "Friend or relative welcomed in from the cold winter air."],
+    ["HOST", "The person cooking, pouring drinks, and keeping everyone fed."],
+    ["AUNT", "Relative arriving with a tin of homemade cookies."],
+    ["UNCLE", "Relative telling jokes and napping on the couch after turkey."],
+    ["COUSIN", "Built-in holiday playmate for sledding and board games."],
+    ["NAN", "Affectionate name for grandma spoiling everyone with treats."],
+    ["POPS", "Affectionate name for grandpa carving the holiday roast."],
+    ["NORTH", "Compass direction pointing straight toward Santa's workshop."],
+    ["POLE", "Icy geographic spot where elves build toys all year."],
+    ["ARTIC", "Freezing polar region home to snowy owls and reindeer."],
+    ["TUNDRA", "Treeless frozen northern plain crossed by caribou herds."],
+    ["FJORD", "Steep icy coastal inlet in snowy Scandinavian winter landscapes."],
+    ["CABIN", "Cozy log getaway tucked deep in snowy pine woods."],
+    ["LODGE", "Warm timber ski chalet with a massive stone fireplace."],
+    ["CHALET", "Alpine wooden house with snow piled thick on its steep roof."],
+    ["SLOPE", "Snow-covered hill groomed for skiing, boarding, and tubing."],
+    ["SKI", "Long narrow runner strapped to boots for gliding down snowy trails."],
+    ["LIFT", "Overhead chair carrying bundled skiers up a snowy mountain."],
+    ["GOGGLES", "Tinted eye protection blocking wind and bright snow glare."],
+    ["BEANIE", "Snug knit cap pulled down over cold ears."],
+    ["FLEECE", "Soft synthetic fabric keeping winter hikers and skaters warm."],
+    ["WOOL", "Natural sheep fibre knitted into heavy winter socks and sweaters."],
+    ["DOWN", "Fluffy insulating feathers stuffed inside warm winter parkas."],
+    ["PARK", "Snowy neighbourhood green space turned into a sledding hill."],
+    ["POND", "Frozen sheet of backyard or rural water cleared for shinny."],
+    ["CREEK", "Frozen woodland stream winding beneath snow-laden branches."],
+    ["WOODS", "Quiet snow-muffled forest where owls hoot at dusk."],
+    ["CEDAR", "Fragrant evergreen boughs woven into fresh door wreaths."],
+    ["SPRUCE", "Prickly evergreen tree holding heavy ornaments with ease."],
+    ["FIR", "Classic soft-needled Christmas tree prized for its fresh scent."],
+    ["CONE", "Woody seed pod gathered from pine trees for rustic crafts."],
+    ["BERRY", "Bright red winter fruit decorating holly and mistletoe."],
+    ["LEAF", "Glossy green foliage framing red berries on holiday garlands."],
+    ["MOSS", "Velvety green forest cushion used in rustic table centerpieces."],
+    ["TWIG", "Frosted tree branch sparkling after freezing rain."],
+    ["ACORN", "Little woodland nut gathered by squirrels before deep winter."],
+    ["DEER", "Forest relative of Santa's flying sleigh team."],
+    ["MOOSE", "Massive northern antlered giant wading through deep snow."],
+    ["FOX", "Red-furred woodland hunter leaving neat tracks in fresh powder."],
+    ["HARE", "White-coated winter rabbit blending invisibly into snowbanks."],
+    ["SEAL", "Blubber-warmed Arctic swimmer resting on polar sea ice."],
+    ["WALRUS", "Tusked Arctic giant lounging on snowy northern shores."],
+    ["PUFFIN", "Colourful-beaked northern seabird braving cold ocean winds."],
+    ["ROBIN", "Red-breasted bird featured on traditional winter greeting cards."],
+    ["CARDINAL", "Bright red winter songbird standing out sharply against white snow."],
+    ["CROW", "Glossy black bird cawing across grey December fields."],
+    ["JAY", "Bright blue winter bird raiding backyard birdfeeders."],
+    ["FINCH", "Small winter seed-eater flitting around snowy bushes."],
+    ["WREN", "Tiny energetic bird braving the winter chill."],
+    ["HAWK", "Sharp-eyed daytime raptor soaring over snowy fields."],
+    ["EAGLE", "Majestic bird perched high in frosted riverside pines."],
+    ["SWAN", "Graceful white bird swimming in carols on the seventh day."],
+    ["GOOSE", "Traditional roasted bird in classic Victorian Christmas feasts."],
+    ["DUCK", "Rich roasted poultry alternative on festive dinner tables."],
+    ["PORK", "Glazed roast or tourtiere filling for holiday dinners."],
+    ["LAMB", "Herb-crusted winter roast served at special family feasts."],
+    ["ROLLS", "Warm buttery dinner buns used to mop up leftover gravy."],
+    ["YAMS", "Sweet orange tubers baked with brown sugar and marshmallows."],
+    ["PEAS", "Bright green side dish adding colour to a plate of turkey and gravy."],
+    ["CORN", "Golden kernels buttered up for a family holiday buffet."],
+    ["BEETS", "Ruby-red pickled slices brightening up winter dinner plates."],
+    ["CHEESE", "Aged cheddar or brie served with crackers at holiday parties."],
+    ["WINE", "Mulled with spices or poured to toast the holiday host."],
+    ["BEER", "Chilled bottle shared while watching World Junior hockey."],
+    ["POP", "Fizzy drink poured for kids at the holiday dinner table."],
+    ["JUICE", "Cranberry or apple beverage served in festive punch bowls."],
+    ["TEA", "Steaming mug steeped after a big meal and a cold walk."],
+    ["COFFEE", "Fresh pot brewed early to wake up parents on Christmas morning."]
+  ],
+
+  Medium: [
+    // --- ORIGINAL MEDIUM WORDS (82) ---
+    ["REINDEER", "These animals help pull Santa's sleigh."],
+    ["GINGERBREAD", "A spiced treat often shaped like a person."],
+    ["STOCKING", "It hangs by the fireplace for little surprises."],
+    ["SNOWFLAKE", "Every one has a unique icy pattern."],
+    ["MISTLETOE", "A plant associated with a Christmas kiss."],
+    ["ORNAMENT", "A decoration hung on a Christmas tree."],
+    ["NORTHPOLE", "The legendary home of Santa Claus."],
+    ["CHRISTMASEVE", "December 24th—the night before Christmas morning."],
+    ["BOXINGDAY", "December 26th holiday tradition of sharing and leftovers."],
+    ["TINSEL", "Shimmery metallic strands draped on festive boughs."],
+    ["FROSTY", "A classic jolly snowman name."],
+    ["ELFONASHELF", "up to different ruckus everynight, OR  you may find me in adifferent location daily."],
+    ["GARLAND", "A continuous strand of greenery, beads, or lights wound along trim."],
+    ["EGGNOG", "A thick, spiced milk-and-egg drink poured cold or warm."],
+    ["POINSETTIA", "A red-and-green houseplant common in December decor."],
+    ["RUDOLPH", "The famous red-nosed leader guiding through low visibility."],
+    ["BLITZEN", "One of Santa's eight classic reindeer with a lightning-linked name."],
+    ["DASHER", "A fast-sounding reindeer name from the traditional list."],
+    ["DANCER", "A nimble-sounding reindeer name on Santa's team."],
+    ["PRANCER", "A bouncy-sounding reindeer name from the classic roster."],
+    ["VIXEN", "A sharp-sounding reindeer name on Santa's sled team."],
+    ["COMET", "A celestial-sounding reindeer name in the holiday lineup."],
+    ["CUPID", "A love-themed reindeer name that also belongs to another myth."],
+    ["DONNER", "The thunder-themed reindeer name in Santa's eight."],
+    ["SNOWMAN", "A stacked snow figure that loses height when temperatures rise."],
+    ["SNOWBALL", "A packed sphere of snow thrown or rolled into a base."],
+    ["HOTCOCOA", "Warm chocolate drink topped with marshmallows or whipped cream."],
+    ["FRUITCAKE", "A dense holiday loaf famous for long shelf life and jokes."],
+    ["BETHLEHEM", "A town central to the traditional Nativity story."],
+    ["MANGER", "A feeding trough that served as a makeshift cradle in lore."],
+    ["CAROLING", "Singing seasonal songs outdoors in cold weather."],
+    ["TOBOGGAN", "A long, runnerless sled built for winter hills."],
+    ["CHESTNUTS", "Nuts roasted over fire in a well-known seasonal song."],
+    ["ADVENT", "A countdown season of days or weeks leading up to Christmas."],
+    ["BLIZZARD", "A severe winter storm with strong wind and blowing snow."],
+    ["ICICLE", "A hanging spike of ice formed by dripping meltwater."],
+    ["EVERGREEN", "A tree or shrub that keeps its foliage through winter."],
+    ["CRANBERRY", "A tart red berry used in sauces and holiday baking."],
+    ["WINTERTIRES", "Soft-compound rubber swapped onto rims before the first snowfall."],
+    ["SHOVELING", "Back-straining driveway work done before commuting or after a plow passes."],
+    ["SLEDDING", "Riding downhill over packed snow on plastic, wood, or foam."],
+    ["ICESKATING", "Gliding on steel blades across a frozen pond or arena."],
+    ["SNOWBLOWER", "A gas or electric machine that throws driveway snow into a high arc."],
+    ["ICESCRAPER", "A plastic blade with a brush kept on the car floor all winter."],
+    ["BLACKICE", "Transparent road glaze that looks like wet asphalt until tires slip."],
+    ["WINDCHILL", "How cold the air actually feels once wind hits exposed skin."],
+    ["SNOWBANK", "A wall of plowed snow piled along curbs and end-of-driveway aprons."],
+    ["SNOWPANTS", "Insulated nylon trousers worn over jeans for sledding or recess."],
+    ["LONGJOHNS", "Thermal base-layer pants worn underneath regular clothes in January."],
+    ["SNOWANGEL", "An imprint left in fresh powder by waving arms and legs on your back."],
+    ["SNOWFORT", "A backyard wall or igloo packed together from wet snow."],
+    ["SNOWSUIT", "A one-piece or two-piece insulated outfit for kids in deep winter."],
+    ["BLOCKHEATER", "An engine cord plugged into an outdoor outlet so a car starts at minus thirty."],
+    ["FROSTLINE", "The depth underground where soil freezes solid through winter."],
+    ["ZAMBONI", "An ice-resurfacing machine that shaves and floods rinks between periods."],
+    ["SHINNY", "Casual pickup ice hockey played on outdoor ponds with no refs."],
+    ["MAPLETAFFY", "Hot boiled sap poured onto clean snow and rolled onto a wooden stick."],
+    ["SHORTBREAD", "Crumbly, buttery Scottish-style cookies baked in tins every December."],
+    ["BUTTERTARTS", "Flaky Canadian pastry shells filled with gooey brown sugar and raisins or pecans."],
+    ["TOURTIERE", "A spiced French-Canadian meat pie served on Christmas Eve or New Year's."],
+    ["STUFFING", "Seasoned bread cubes baked inside a turkey or in a casserole dish."],
+    ["MINCEMEAT", "Spiced dried-fruit and suet filling baked inside small holiday tarts."],
+    ["CANDYAPPLES", "Crisp apples dipped in hard red sugar coating on a wooden stick."],
+    ["SUGARPLUM", "A small round sweet made of seeds, nuts, or fruit coated in sugar."],
+    ["SCROOGE", "Charles Dickens's tight-fisted miser visited by three Christmas spirits."],
+    ["TINYTIM", "Bob Cratchit's frail son who walks with a crutch in A Christmas Carol."],
+    ["HOMEALONE", "A 1990 comedy where an eight-year-old defends his house from two burglars."],
+    ["WETBANDITS", "Harry and Marv's criminal nickname in the first Home Alone movie."],
+    ["POLAREXPRESS", "A magical midnight train that takes doubting kids straight to the North Pole."],
+    ["WHOVILLE", "The snow-covered town below Mount Crumpit in Dr. Seuss's holiday story."],
+    ["JACKFROST", "The folklore personification of winter cold, nipping noses and painting glass."],
+    ["UGLYSWEATER", "A loud, itchy knit pullover covered in pom-poms, bells, or flashing LEDs."],
+    ["SECRETSANTA", "An anonymous gift exchange where coworkers or friends draw one name."],
+    ["WHITEELEPHANT", "A gift-swap party game focused on stealing wrapped gag presents."],
+    ["TREEFARM", "A rural lot where families walk rows of conifers with a hand saw."],
+    ["TREESKIRT", "A circular fabric mat wrapped around a tree stand to catch needles."],
+    ["TREESTAND", "A bolted metal or plastic base holding water and an evergreen upright."],
+    ["YULETIDE", "An older seasonal term covering the whole Christmas festival period."],
+    ["SLEIGHRIDE", "A horse-drawn winter outing bundled under wool blankets."],
+    ["SNOWDRIFT", "Deep wind-blown snow accumulated across rural highways and fences."],
+    ["SLIPPERY", "What untreated sidewalks become after freezing rain."],
+    ["THAW", "A brief mid-winter warm spell that turns snowbanks into puddles."],
+
+    // --- EXPANDED MEDIUM WORDS (OWLS, SLOTHS & HOLIDAY EXTRAS) ---
+    ["SNOWYOWL", "A white Arctic owl camouflaged perfectly in a winter snowstorm."],
+    ["BARNOWL", "A pale heart-faced owl perched on a snowy roof watching Santa arrive."],
+    ["SCREECHOWL", "A tiny winter owl tucked in a hollow evergreen listening to carolers."],
+    ["TAWNYOWL", "A woodland night owl hooting along to midnight Christmas bells."],
+    ["NIGHTJOWL", "An owl who stays awake past midnight waiting for cookies and milk."],
+    ["SLEEPYSLOTH", "A sloth who snoozes through Christmas Eve and wakes up for Boxing Day pie."],
+    ["THREETOEDSLOTH", "A slow rainforest sloth wearing a tiny Santa hat and still untying one bow."],
+    ["CHRISTMASSLOTH", "A fuzzy sloth hanging upside down from a pine branch like a live ornament."],
+    ["HOLLYSLOTH", "A relaxed sloth taking three business days to hang one strand of tinsel."],
+    ["SANTASLOTH", "A slow-motion helper delivering one gift per hour with maximum chill."],
+    ["ADVENTWREATH", "A ring of greenery holding four candles counted down each Sunday before Christmas."],
+    ["CINNAMON", "Warm spicy bark used in cookies, cider, and holiday baking."],
+    ["NUTMEG", "Grated warm spice sprinkled over eggnog, custard, and winter pies."],
+    ["MARSHMALLOW", "Soft pillowy sweet floated on hot cocoa or roasted over a fire."],
+    ["PEPPERCORN", "Tiny spice berry used in savory holiday gravies and winter roasts."],
+    ["FIREPLACE", "The cozy brick or stone spot where stockings hang and logs crackle."],
+    ["CHIMNEYSWEEP", "A classic winter figure linked to clean flues and holiday luck."],
+    ["MERRYMAKING", "Lively holiday celebration full of laughter, music, and good company."],
+    ["GIFTWRAP", "Festive paper, boxes, and bows used to hide surprises until morning."],
+    ["CANDYCANES", "Striped red-and-white peppermint sticks hung on trees or tucked in stockings."],
+    ["NUTCRACKERS", "Festive wooden soldiers with jaws made for cracking holiday nuts."],
+    ["SLEIGHBELLS", "Jangling bells harnessed to a team pulling through crisp winter air."],
+    ["CHRISTMASPIE", "A rich seasonal pastry baked golden for holiday dessert tables."],
+    ["WINTERCOAT", "Heavy insulated jacket zipped up before braving sub-zero wind."],
+    ["WOOLMITTENS", "Cozy knitted hand warmers that keep fingers bundled together."],
+    ["EARMUFFS", "Padded winter band worn over ears when you skip wearing a hat."],
+    ["THERMOS", "Insulated flask keeping coffee, tea, or cocoa piping hot outdoors."],
+    ["FIREWOOD", "Split logs stacked dry and ready for cold December evenings."],
+    ["KINDLING", "Small dry sticks and wood scraps used to get a winter fire roaring."],
+    ["EMBER", "Glowing hot piece of wood or coal left in the hearth."],
+    ["FROSTBITES", "Nips of biting cold on cheeks, noses, and fingers outside."],
+    ["SLEETSTORM", "Winter precipitation mixing snow, ice pellets, and freezing rain."],
+    ["SNOWFALL", "A steady shower of flakes blanketing streets and yards in white."],
+    ["PONDHOCKEY", "Outdoor skating and shooting on natural ice with friends."],
+    ["ICEPOND", "Frozen backyard or park water where winter skaters gather."],
+    ["HOTCHOCOLATE", "Rich steamed cocoa topped with whipped cream or mini marshmallows."],
+    ["CARAMELAPPLE", "Sweet sticky caramel coating a crisp winter treat on a stick."],
+    ["ROASTBEEF", "Savory holiday centerpiece carved thin alongside potatoes and gravy."],
+    ["MASHEDPOTATOES", "Creamy side dish whipped with butter and garlic for holiday feasts."],
+    ["GREENBEANS", "Crisp tender vegetables often baked in a holiday casserole."],
+    ["PUMPKINPIE", "Spiced custard dessert baked in a flaky crust for winter gatherings."],
+    ["APPLEPIE", "Classic spiced apple dessert served warm, sometimes with cheddar or ice cream."],
+    ["GINGERSNAP", "Crunchy spiced molasses cookie that snaps cleanly when bitten."],
+    ["SUGARCOOKIE", "Cut-out holiday cookie frosted and decorated with sprinkles."],
+    ["YULETIDEJOY", "Festive happiness sparked by family traditions, lights, and winter break."],
+    ["HOLIDAYGIFT", "A thoughtful present picked out to make someone smile."],
+    ["GIFTEXCHANGE", "A group game or tradition where everyone trades wrapped presents."],
+    ["STOCKINGSTUFF", "Small treats and trinkets tucked into a hanging Christmas sock."],
+    ["TREEORNAMENT", "A shiny bauble, figurine, or keepsake hanging from a pine branch."],
+    ["FAIRYSTRING", "Delicate wire lights woven through wreaths, mantels, and trees."],
+    ["CANDLELIGHT", "Soft flickering glow from tapers and pillars during winter nights."],
+    ["WINTERNIGHT", "Long dark hours in December lit up by stars, snow, and porch bulbs."],
+    ["SNOWCOVERED", "Blanketed deeply in white after a big December storm."],
+    ["FROSTGLASS", "Icy patterns etched across windowpanes when temperatures plunge."],
+    ["CHILLYAIR", "Crisp cold wind that makes you pull your scarf a little tighter."],
+    ["SLEIGHRUNNER", "The curved metal-shod glide underneath a snow sled or sleigh."],
+    ["SNOWSHOVEL", "Wide scoop used to clear walkways and steps after a storm."],
+    ["ROADCHLORIDE", "De-icing salt spread on highways to keep winter traffic moving."],
+    ["DRIVEWAY", "The path from street to garage that always needs clearing first."],
+    ["PORCHLIGHT", "Warm bulb welcoming guests out of the cold winter dark."],
+    ["CHRISTMASJOY", "Warm holiday spirit that lingers from December Eve through New Year."],
+    ["FESTIVEFEAST", "A big celebratory meal shared around a crowded holiday table."],
+    ["HOLIDAYFUN", "Games, movies, laughter, and relaxing time off during winter break."],
+    ["SANTACLAUS", "The bearded North Pole legend checking his list twice before takeoff."],
+    ["MRSCLAUS", "The real boss keeping the North Pole bakery and workshop on schedule."],
+    ["TOYSHOP", "Busy North Pole workshop filled with wood shavings, paint, and elves."],
+    ["WORKSHOP", "Where elves hammer, stitch, and test toys all year for December 25."],
+    ["SLEIGHRIDE", "Bundle-up winter outing gliding across snowy trails behind horses."],
+    ["REINDEERTEAM", "Eight classic flyers plus Rudolph pulling through winter fog."],
+    ["REDNOSE", "Rudolph's glowing built-in fog light leading Santa's sleigh."],
+    ["ANTLERS", "Branching headgear worn proudly by caribou and festive headbands."],
+    ["CHIMNEYTOP", "Brick rooftop landing pad where Santa parks the sleigh."],
+    ["ROOFTOP", "Where reindeer hooves tap softly right above sleeping kids."],
+    ["MANTELPIECE", "Wooden shelf above the fireplace lined with stockings and garlands."],
+    ["HEARTHSIDE", "Warm spot right next to the crackling fire on a freezing night."],
+    ["CRACKLING", "The cozy sound of dry hardwood burning in a winter fireplace."],
+    ["CEDARBOUGH", "Fragrant flat evergreen branch tucked into wreaths and table runners."],
+    ["PINENEEDLES", "Sharp green reminders on the carpet that you bought a real tree."],
+    ["TREETOPPER", "Angel, star, or bow perched at the highest tip of the evergreen."],
+    ["GLASSPICKLE", "Hidden green ornament hung deep in the branches for a Christmas hunt."],
+    ["BAUBLES", "Shiny round glass or shatterproof spheres dangling from pine tips."],
+    ["SNOWGLOBES", "Miniature winter worlds you shake to start an indoor blizzard."],
+    ["NATIVITYSET", "Carved wooden or ceramic figures arranged around a tiny manger."],
+    ["WISEMEN", "Three travelers following a bright star across the desert night."],
+    ["DRUMMERBOY", "Young carol character playing 'pa rum pum pum pum' by the manger."],
+    ["SILENTBELLS", "Quiet winter night just before midnight church chimes ring out."],
+    ["CHOIRROBES", "Matching gowns worn by singers performing holiday concerts."],
+    ["CAROLBOOK", "Stapled lyric sheets handed out before neighbourhood singing."],
+    ["JINGLEBELL", "Small hollow metal sphere with a rattling pellet inside."],
+    ["SLEIGHBELL", "Loud brass bell strapped to leather harnesses for winter rides."],
+    ["WASSAILING", "Old English tradition of singing and toasting good health in winter."],
+    ["MULLEDWINE", "Warm red wine simmered with cinnamon sticks, cloves, and citrus."],
+    ["SPICEDRUM", "Dark warm spirit stirred into hot buttered winter drinks."],
+    ["BRANDYSAUCE", "Rich warm topping poured over flaming holiday plum pudding."],
+    ["CUSTARD", "Creamy vanilla sauce served warm beside mincemeat tarts and cake."],
+    ["MARZIPAN", "Sweet almond paste shaped into miniature fruits or layered in cake."],
+    ["STOLLEN", "Traditional German powdered-sugar fruit bread baked for Christmas."],
+    ["PANETTONE", "Tall airy Italian sweet loaf studded with candied citrus and raisins."],
+    ["YULECAKE", "Chocolate sponge roll frosted to look like a bark-covered log."],
+    ["PEPPERMINT", "Crisp red-and-white flavour swirled into bark, cocoa, and canes."],
+    ["WINTERMINT", "Cool refreshing candy flavour popular in winter tins."],
+    ["CHOCOLATETIN", "Assorted foil-wrapped sweets passed around during holiday movies."],
+    ["TOFFEE", "Crunchy caramelized butter-and-sugar candy snapped into pieces."],
+    ["BRITTLE", "Golden caramelized sugar slab packed with roasted peanuts or pecans."],
+    ["TRUFFLES", "Rich chocolate ganache spheres rolled in cocoa powder."],
+    ["TURKEYLEG", "The biggest drumstick on the platter claimed first at dinner."],
+    ["CRANBERRYSAUCE", "Tart ruby-red relish that slides out of the can in ridges."],
+    ["BRUSSELSPROUTS", "Mini cabbages roasted crispy with bacon for holiday dinner."],
+    ["PARSNIPS", "Sweet root vegetables roasted golden alongside carrots and potatoes."],
+    ["SCALLOPED", "Thinly sliced potatoes baked creamy and bubbling in a casserole dish."],
+    ["LEFTOVERS", "The real highlight of December 26 when turkey sandwiches rule."],
+    ["TURKEYSOUP", "Simmered carcass broth loaded with noodles and veggies after Christmas."],
+    ["BOXINGSALE", "Early-morning crowds hunting December 26 discounts."],
+    ["GIFTCARD", "Plastic rectangle tucked inside an envelope when sizing is risky."],
+    ["RECEIPT", "Little slip of paper taped inside the box just in case it doesn't fit."],
+    ["WISHLIST", "Handwritten or digital ranking of hoped-for holiday surprises."],
+    ["NICELIST", "Santa's ledger for kids who shared toys and cleaned their rooms."],
+    ["NAUGHTYLIST", "Santa's ledger resulting in a lump of coal instead of video games."],
+    ["SANTAHAT", "Red plush cone trimmed with white faux fur and a fluffy pom-pom."],
+    ["ELFEARS", "Pointy prosthetic tips worn by workshop helpers and mall photographers."],
+    ["JINGLESOCKS", "Festive footwear with tiny bells sewn right onto the toes."],
+    ["PLAIDPAJAMAS", "Red-and-green tartan sleepwear worn all day on December 25."],
+    ["WOOLSOCKS", "Thick grey-and-red-stripe socks built for sub-zero boots."],
+    ["NECKWARMER", "Fleece tube pulled up over chin and nose against freezing wind."],
+    ["HANDWARMERS", "Single-use air-activated packets tucked inside mittens at the rink."],
+    ["SKIHELMET", "Padded protective shell worn on icy hills and terrain parks."],
+    ["SKIGOGGLES", "Double-lens eyewear preventing fog while carving down snowy runs."],
+    ["SNOWBOARD", "Single wide plank strapped to both boots for downhill riding."],
+    ["TUBINGHILL", "Groomed snow lanes where inflatable inner tubes spin down fast."],
+    ["ICECASTLE", "Sculpted frozen fortress lit up with colourful LEDs at winter festivals."],
+    ["ICESCULPTURE", "Chainsaw-carved frozen art displayed at winter carnivals."],
+    ["WINTERFEST", "Community celebration featuring skating, maple taffy, and fireworks."],
+    ["POLARBEAR", "White Arctic giant featured on holiday soda cans and winter mugs."],
+    ["PENGUIN", "Tuxedoed Antarctic bird wearing a scarf on classic holiday cards."],
+    ["ARCTICFOX", "Small white winter hunter curled up with its fluffy tail over its nose."],
+    ["CARIBOUHERD", "Migrating northern deer trekking across snowy tundra landscapes."],
+    ["TIMBERWOLF", "Thick-furred northern predator howling on a crisp moonlit winter night."],
+    ["CHICKADEE", "Plump black-capped winter bird fearless enough to eat from your hand."],
+    ["GROSBEAK", "Stout-billed northern finch visiting snowy feeders in winter flocks."],
+    ["WAXWING", "Sleek crested winter bird feasting on bright red mountain-ash berries."],
+    ["SNOWBUNTING", "White-and-black Arctic songbird swirling in flocks over snowy fields."],
+    ["WINTERWREN", "Tiny brown woodland bird hopping under snow-laden brush piles."],
+    ["FROSTHEAVE", "Bumpy winter road swell caused by freezing groundwater expanding."],
+    ["SALTTRUCK", "Municipal dump truck spreading brine and grit ahead of freezing rain."],
+    ["SNOWFENCE", "Slatted orange or wooden barrier catching drifting snow off highways."],
+    ["ICEDAM", "Thick ridge of ice along roof edges trapping melting snow behind it."],
+    ["SUMPPUMP", "Basement lifesaver working hard during a sudden mid-winter thaw."],
+    ["SPACEHEATER", "Portable electric unit warming up a chilly basement or sunroom."],
+    ["WOODSTOVE", "Cast-iron box radiating serious heat from split birch and maple."],
+    ["FLANNEL", "Soft brushed cotton bedding that saves you from icy sheets in January."],
+    ["COMFORTER", "Thick quilted duvet piled onto beds for deep winter nights."],
+    ["HOLIDAYBREAK", "Two glorious weeks away from classes, alarms, and daily commutes."],
+    ["WINTERSOLO", "A peaceful snowshoe walk through quiet woods after a fresh storm."],
+    ["NEWYEAR", "Midnight countdown right after the Christmas leftovers finally run out."],
+    ["CHRISTMASCRACK", "Addictive Sweet treat that you will become addicted to!."],
+    
+  ],
+
+Hard: [
+    // --- EVERY WORD FROM EASTER_EGGS.words (REAL XMAS / WINTER ESSENTIALS) ---
+    ["KEVIN", "The kid left behind in Chicago who turned a townhouse into a trap house."],
+    ["BUDDY", "A tall North Pole export who thinks maple syrup belongs on spaghetti."],
+    ["GRINCH", "The green neighbor who tried to cancel Whoville before catching a conscience."],
+    ["WINTERTIRES", "Cold-weather rubber that stops pretending July exists once the roads glaze over."],
+    ["TIMHORTONS", "The double-double pit stop keeping fingers thawed between errands."],
+    ["ELFONASHELF", "The plastic snitch moving nightly just to start living-room debates."],
+    ["ICEFISHING", "Sitting on a frozen lake in a bucket hoping supper knocks on the hole."],
+    ["MANGOTREE", "A tropical plot twist crashing a pine-scented December."],
+    ["HOOT", "A midnight syllable from a branch that never clocks out."],
+    ["SLOTHS", "A canopy crew still debating which corner gets the tape after breakfast."],
+    ["FUDGE", "A cocoa brick that ruins every 'just one square' promise."],
+    ["SNOOZE", "The Boxing Day sport where you hit it four times and still lose."],
+    ["ORANGE", "The citrus reality check hiding at the bottom of a Christmas sock."],
+    ["ROBE", "Living-room armor that gives you instant authority over the thermostat."],
+    ["SCREECHOWL", "A tiny rooftop critic reviewing your carolers with zero mercy."],
+    ["HOLLYSLOTH", "Hanging one shiny leaf per week while treating the couch like a glacier."],
+    ["MARSHMALLOW", "Puffy sugar cubes that vanish the second cocoa gets serious."],
+    ["LEFTOVERS", "The midnight sandwich sequel that beats the actual dinner."],
+    ["EARMUFFS", "A hair-saving truce with the wind when a toque feels too tragic."],
+    ["NICELIST", "A spotless ledger kept by whoever ate the last shortbread."],
+    ["GREATHORNEDOWL", "A horned pine lookout auditing every stealth trip to the fridge."],
+    ["TWINKLESLOTH", "A tangled extension cord taking a nap inside the tree."],
+    ["BOXINGDAYSLOTH", "Still peeling one piece of tape while everyone else argues over receipts."],
+    ["CHRISTMASCRACK", "Saltine-and-toffee trouble that disappears before the tin hits the counter."],
+    ["SUBZEROTEMPS", "Air cold enough to make your car doors sound like they're snapping."],
+    ["COUSINEDDIE", "Unannounced RV chaos with a tank that's 'full' and zero indoor voice."],
+
+    // --- EXTRA SLOTH & OWL HARD WORDS ---
+    ["SNOWYOWL", "A white night-shift lookout that almost disappears in a blizzard."],
+    ["BARNOWL", "A pale, heart-faced watcher perched above the porch lights."],
+    ["SLEEPYSLOTH", "A sloth Snoozing through Christmas Eve and waking up just in time for pie!"],
+    ["SANTASLOTH", "Delivering one gift per hour with maximum chill."],
+    ["TAWNYOWL", "A woodland night-shift regular keeping time with midnight bells."],
+    ["NIGHTJOWL", "The relative still wide awake by the cookie plate at 2 AM."],
+    ["THREETOEDSLOTH", "Wearing a tiny Santa hat and still negotiating the first bow."],
+    ["CHRISTMASSLOTH", "Hanging upside down from a spruce limb like the laziest ornament."],
+
+    // --- REAL XMAS MOVIES, SONGS, FOOD & SNOW LIFE (EXPANDED) ---
+    ["SNOWSTORM", "The forecast that cancels your commute and doubles the grocery lineups."],
+    ["SHOVELING", "Back-breaking cardio right before the plow buries the driveway again."],
+    ["PRESENTS", "Cardboard mysteries under the tree that look amazing for two days."],
+    ["TURKEY", "The giant bird everyone over-roasts, over-eats, and blames for naps."],
+    ["FRUITCAKE", "The holiday loaf with a longer shelf life than most marriages."],
+    ["EGGNOG", "Thick, spiced dairy that feels like drinking a dessert."],
+    ["MISTLETOE", "The ceiling kiss excuse everyone suddenly notices in December."],
+    ["GINGERBREAD", "Spiced dough architecture that collapses before New Year's."],
+    ["STOCKINGS", "Oversized socks that somehow fit three oranges and a mountain of candy."],
+    ["CANDYCANES", "Striped peppermint hooks that taste better on day one than day twenty."],
+    ["NUTCRACKER", "Wooden soldiers with jaws built for holiday hazelnuts."],
+    ["SNOWBALLS", "Packed winter ammunition with a strict truce at the front door."],
+    ["SNOWANGEL", "Backyard art you make by flapping in fresh powder."],
+    ["BLACKICE", "Invisible pavement glaze that turns braking into a suggestion."],
+    ["WINDCHILL", "The number that makes you swear it's ten degrees colder than the app says."],
+    ["BLOCKHEATER", "The cord you pray you remembered to plug in before minus thirty hits."],
+    ["ZAMBONI", "The rink-resurfacing beast that makes ice look like glass."],
+    ["TOBOGGAN", "A long, runnerless sled built for serious hills and zero steering."],
+    ["CAROLING", "Singing on strangers' porches while your toes go numb."],
+    ["WHITECHRISTMAS", "The song everyone hums until it's time to dig out the car."],
+    ["POLAREXPRESS", "The midnight train ticket for kids who still believe."],
+    ["WETBANDITS", "Harry and Marv's terrible rebrand after the sink incident."],
+    ["SCROOGE", "The classic miser whose name became shorthand for 'bah, humbug.'"],
+    ["TINYTIM", "The Cratchit kid with the biggest heart in Victorian London."],
+    ["UGLYSWEATER", "An itchy Christmas sweater covered in bells, pompoms, or regret."],
+    ["SECRETSANTA", "Anonymous gifting where you either nail it or buy a mug."],
+    ["WHITEELEPHANT", "The party game where everyone steals the one actually good box."],
+    ["STUFFING", "Seasoned bread cubes living their best life inside or beside the bird."],
+    ["CRANBERRIES", "Tart red berries that either sauce the plate or bounce across the kitchen."],
+    ["SHORTBREAD", "Buttery, crumbly tin cookies that vanish before dinner."],
+    ["PEPPERMINT", "The minty punch behind canes, bark, and holiday cocoa."],
+    ["REINDEER", "Santa's flying crew—eight classics plus one glowing nose."],
+    ["RUDOLPH", "The fog-busting leader who turned a roast-session into a promotion."],
+    ["BETHLEHEM", "The town at the center of the Nativity story."],
+    ["NATIVITY", "The manger scene where the farm animals get front-row billing."],
+    ["CHRISTMASEVE", "The countdown night where nobody can actually sleep."],
+    ["BOXINGDAY", "December 26th: sales, leftovers, and recovering from relatives."],
+    ["FROSTBITES", "The cold nips that remind you to tuck your chin in."],
+    ["SLEETSTORM", "Mixed winter weather that turns driveways into crunchy glass."],
+    ["SNOWPLOW", "The 4 AM lane-clearer that leaves the heaviest wall at your curb."],
+    ["ICECRACKER", "What your windshield wipers do when freezing rain hits first."],
+    ["SNOWDRIFT", "Wind-sculpted walls that turn a normal walk into a thigh workout."],
+    ["THAWING", "That brief mid-winter tease that turns every yard into a swamp."],
+    ["FIREWOOD", "Stacked logs waiting to turn a cold living room into a sauna."],
+    ["KINDLING", "Dry twigs doing the heavy lifting before the big logs catch."],
+    ["MANTELPIECE", "The shelf holding too many socks, garlands, and family photos."],
+    ["TINSEL", "Shiny strands you'll still be vacuuming out of the rug in May."],
+    ["GARLAND", "Festive rope that always tangles worse than headphones in a pocket."],
+    ["SNOWGLOBE", "A tiny winter storm trapped in glass for people who love shaking things."],
+    ["ADVENT", "The daily chocolate-door countdown that tests everyone's self-control."],
+    ["YULETIDE", "The old-school blanket word for the whole December run."],
+    ["CHESTNUTS", "Famous song-roasted nuts that sound cozier in lyrics than in real life."],
+    ["ROASTBEEF", "The carved centerpiece for families who want a break from poultry."],
+    ["MASHEDPOTATOES", "Butter-and-cream clouds built strictly to catch runaway gravy."],
+    ["GRAVYBOAT", "The tableware that always gets passed around twice too fast."],
+    ["PUMPKINPIE", "Spiced custard pretending it didn't already retire in October."],
+    ["APPLEPIE", "Warm orchard comfort that starts fights over cheddar vs. ice cream."],
+    ["GINGERSNAPS", "Spicy molasses discs that fight back when you bite them."],
+    ["SUGARCOOKIES", "Blank canvases where frosting skills immediately get exposed."],
+    ["TOFFEE", "Crunchy caramel shards that test every filling in the room."],
+    ["BRITTLE", "Nutty candy slabs that snap louder than a fireplace ember."],
+    ["TRUFFLES", "Cocoa-dusted bites that disappear faster than the cheese platter."],
+    ["MULLEDWINE", "Spiced warm wine that makes the kitchen smell like a candle shop."],
+    ["BUTTERTARTS", "Sticky pastry cups that spark instant 'with raisins or without?' debates."],
+    ["TOURTIERE", "Savory spiced meat pie owning the late-night holiday table."],
+    ["MAPLETAFFY", "Hot syrup poured onto clean snow and rolled up on a stick."],
+    ["SHINNY", "No-ref pond hockey where coats serve as the goalposts."],
+    ["POLARBEAR", "The snowy heavyweight living on holiday cans and winter mugs."],
+    ["PENGUIN", "Tuxedoed winter regulars who somehow own half the Christmas cards."],
+    ["CARIBOU", "Northern cousins of the sleigh team built for deep tundra."],
+    ["DIEHARD", "The action movie everyone argues is—or definitely isn't—a Christmas classic."],
+    ["ELFING", "Acting like Buddy at full volume until someone hands you a coffee."],
+    ["HOLIDAYSPIRIT", "What shows up right after the work calendar locks."],
+    ["NEWYEARSEVE", "The midnight sequel where everyone pretends they can still stay up."]
+  ],
+};
 
     const FESTIVE_NICKNAMES = [
       "Jolly Elf", "Candy Cane", "Snowflake", "Tinsel",
       "Rudolph", "Ginger Snap", "North Star", "Holly Berry",
       "Frosty Pal", "Sugar Plum"
     ];
+
+         // gifs  
+
+      /* =========================================================================
+       EASTER EGGS CONFIG (Word triggers + Win Streak triggers)
+       ========================================================================= */
+    const EASTER_EGGS = {
+      folderPath: "./memes/",
+      // Triggered when a player guesses one of these exact words:
+      words: {
+        KEVIN: {
+          badge: "😱 Home Alone Classic",
+          title: "KEVIN!!",
+          file: "homealone.gif",
+          caption: "When you realize you forgot to put the turkey in the oven."
+        },
+        BUDDY: {
+          badge: "🍝 North Pole Diet",
+          title: "SANTA! I KNOW HIM!",
+          file: "buddy-elf.gif",
+          caption: "Remember the four main food groups: candy, candy canes, candy corns, and syrup."
+        },
+        GRINCH: {
+          badge: "💚 Whoville Alert",
+          title: "You're a Mean One!",
+          file: "grinch-smile.gif",
+          caption: "Your heart just grew three sizes."
+        },
+        WINTERTIRES: {
+          badge: "🇨🇦 Canadian Survival",
+          title: "Grip Unlocked!",
+          file: "winter-tires.gif",
+          caption: "Ready for black ice, slush, and a 4 AM snowplow windrow."
+        },
+        TIMHORTONS: {
+          badge: "☕ Double-Double",
+          title: "True Canadian Mode",
+          file: "timmies.gif",
+          caption: "Warming up the car with a remote starter and a holiday cup."
+        },
+        ELFONASHELF: {
+          badge: "🧝 Sneaky Scout",
+          title: "He's Watching...",
+          file: "elf-shelf.gif",
+          caption: "Don't forget to click the little guy hiding on your screen for bonus points!"
+        },
+         ICEFISHING: {
+          badge: "is it a nibble or a byte?",
+          title: "SOMETHING'S FISHY... (AND IT'S YOUR STREAK)",
+          file: "Fishing On Ice GIF by Karl's Bait & Tackle.gif",
+          caption: "No idea how fish got into the North Pole, but they're vibing harder than the elves!"
+        },
+        MANGOTREE: {
+          badge: "📦 Temu PineTree Special",
+          title: "ORDERED A XMAS TREE ON TEMU, GOT A FRUIT SALAD",
+          file: "merry-christmas-india.gif",
+          caption: "Santa took one bite of the ghost-pepper vindaloo left by the fireplace and melted half the North Pole before finding the mango tree."
+        },
+        // --- EASY ADDITIONS ---
+        HOOT: {
+          badge: "🦉 Midnight Watch",
+          title: "WHO'S UP AT 2 AM?",
+          file: "Owl GIF.gif",
+          caption: "An owl hoots once in the dark and every guy in the house immediately starts debating whether Santa is on schedule or running late."
+        },
+        SLOTHS: {
+          badge: "🦥 Maximum Chill",
+          title: "TAKING THEIR SWEET TIME",
+          file: "Hot Cocoa Christmas GIF by Slothspirations.gif",
+          caption: "A couple of sloths started wrapping a single gift in November and they're still negotiating which corner gets the tape."
+        },
+        FUDGE: {
+          badge: "🍫 Sugar Coma",
+          title: "ONE TINY SQUARE",
+          file: "Mud Cone GIF by Hourglass Brewing.gif",
+          caption: "Cut into bite-sized squares, eaten four at a time while standing in front of the fridge pretending you're just checking the milk."
+        },
+        SNOOZE: {
+          badge: "⏰ Boxing Day Mode",
+          title: "FIVE MORE MINUTES (×4)",
+          file: "Sleepy Dog GIF.gif",
+          caption: "The alarm goes off on December 26 and your body acts like you just worked a double shift in a coal mine."
+        },
+        ORANGE: {
+          badge: "🍊 Stocking Toe Classic",
+          title: "THE CITRUS BANNANA SURPRISE",
+          file: "Banana Hooray GIF.gif",
+          caption: "Nothing humbles a kid faster on Christmas morning than digging past the candy and pulling out a whole orange or banana at the bottom of the sock."
+        },
+        ROBE: {
+          badge: "🛋️ Living Room Marshal",
+          title: "COMMANDING OFFICER OF THE COUCH",
+          file: "robe-goals.gif",
+          caption: "Put on a plush robe and suddenly you're giving state-of-the-union speeches about who left wrapping paper on the rug."
+        },
+
+        // --- MEDIUM ADDITIONS ---
+        SCREECHOWL: {
+          badge: "🦉 Porch Critic",
+          title: "UNSOLICITED VOCAL REVIEW",
+          file: "Owls GIF.gif",
+          caption: "Carolers hit one flat note on the front step and the screech owl in the pine tree lets everybody know how it really feels."
+        },
+        HOLLYSLOTH: {
+          badge: "🦥 Festive Snail-Pace",
+          title: "HANGING ONE LEAF PER WEEK",
+          file: "sloth falling GIF.gif",
+          caption: "This sloth treats decorating like a five-year research grant—lots of staring at branches, zero rush to finish."
+        },
+        MARSHMALLOW: {
+          badge: "☁️ Cocoa Float",
+          title: "MELTING ON CONTACT",
+          file: "Marshmallow GIF.gif",
+          caption: "Drop three in hot cocoa and watch them vanish like your willpower around holiday desserts."
+        },
+        LEFTOVERS: {
+          badge: "🥪 Day-After Royalty",
+          title: "THE REAL CHAMPIONSHIP",
+          file: "Angry Leftovers GIF by LaLa Milan.gif",
+          caption: "Christmas dinner is for appearances; the real masterpiece is a midnight sandwich stacked with turkey, stuffing, and cranberry sauce."
+        },
+        EARMUFFS: {
+          badge: "🎧 No-Hat Loophole",
+          title: "HAIR SAVED, EARS FROZEN",
+          file: "Cute Guy Smiling GIF.gif",
+          caption: "For when you refuse to flatten your hair with a toque, even though the wind feels like an ice cube hitting your skull."
+        },
+        NICELIST: {
+          badge: "📋 Suspiciously Clean Record",
+          title: "ZERO ALIBIS",
+          file: "Donald Trump Christmas GIF.gif",
+          caption: "Everybody claims they're on the nice list right up until somebody brings up who ate the last shortbread cookie."
+        },
+
+        // --- HARD ADDITIONS ---
+        GREATHORNEDOWL: {
+          badge: "🦉 Frosted Lookout",
+          title: "FEATHERED GARGOYLE",
+          file: "Staring I See You GIF by U.S. Fish and Wildlife Service.gif",
+          caption: "Perched on top of a snow-packed spruce with ear tufts like little horns, judging every late-night snack run from above."
+        },
+        TWINKLESLOTH: {
+          badge: "🦥 Tangled in Bulbs",
+          title: "HUMAN GARLAND",
+          file: "Christmas Tree GIF by Slothspirations.gif",
+          caption: "Wrapped slowly in warm string lights and completely unbothered—honestly the most peaceful decoration on the tree."
+        },
+        BOXINGDAYSLOTH: {
+          badge: "🦥 Post-Holiday Drift",
+          title: "STILL UNWRAPPING",
+          file: "Christmas Santa GIF by Leon Nikoo.gif",
+          caption: "Still slowly peeling one piece of tape on December 26 while everyone else is already arguing about New Year's plans."
+        },
+        CHRISTMASCRACK: {
+          badge: "🍫 Snap & Crunch",
+          title: "DANGER SNACK",
+          file: "Christmas Eating GIF by Alpha.gif",
+          caption: "Looks innocent in a tin, tastes like Christmas, and disappears before you even realize you ate half a slab."
+        },
+        SUBZEROTEMPS: {
+          badge: "🥶 Deep Freeze",
+          title: "THERMOMETER GAVE UP",
+          file: "Freezing Season 4 GIF by The Simpsons.gif",
+          caption: "When the air outside is so cold that stepping onto the porch feels like a personal insult from January."
+        },
+        COUSINEDDIE: {
+          badge: "🚐 RV Energy",
+          title: "SHITTER'S FULL",
+          file: "Woman In Snow GIF.gif",
+          caption: "Shows up unannounced with a weird story, zero boundaries, and somehow ends up the most memorable part of the holiday."
+        }
+      
+      },
+
+      // Any GIFs in streakPool can be drawn via Fisher-Yates on streak milestones
+      streakPool: [
+        "MerryChristmasTittys.gif",
+        "streak-3.gif",
+        "streak-5.gif",
+        "Santa Claus Christmas GIF.gif",
+        "Merry Christmas Dog GIF by Sou Eu Na Vida.gif",
+        "Merry Christmas GIF by Tailgating Challenge.gif",
+        "india-christmas-tree.gif",
+        "miko.gif",
+        "Ken Jeong Christmas GIF by Sony Pictures Television.gif",
+        "Rick Astley GIF.gif",
+        "Birds Owls GIF.gif",
+        "Gingerbread House Christmas GIF by IFHT Films.gif",
+        "Excuse Me GIF.gif",
+        "Excited Merry Christmas GIF.gif",
+        "South Park R GIF.gif",
+        "Mr Hankey GIF by South Park.gif",
+        "merry-christmas-owls-merry-christmas copy.gif",
+
+      ],
+     streakMilestones: {
+        3: {
+          badge: "🔥 3-Word Streak!",
+          title: "Three Words in a Row!",
+          caption: "Three full words solved back-to-back—holiday momentum is rolling!"
+        },
+        5: {
+          badge: "👑 5-Word Streak!",
+          title: "Five Words in a Row!",
+          caption: "Five straight wins! Nobody at the table can touch this run."
+        },
+        7: {
+          badge: "🦉 7-Word Streak!",
+          title: "Seven Words in a Row!",
+          caption: "Seven down! Even the night owl is impressed with your timing."
+        },
+        10: {
+          badge: "🏆 10-Word Streak!",
+          title: "Ten Words in a Row — Unstoppable!",
+          caption: "Ten in a row! You got the sleigh keys! Santa's not even breathalyzing for eggnog limits."
+        },
+        13: {
+          badge: "🦥 13-Word Streak!",
+          title: "Lucky Thirteen Streak!",
+          caption: "Thirteen straight! The holiday sloth is still trying to figure out how you guessed that fast."
+        },
+        16: {
+          badge: "❄️ 16-Word Streak!",
+          title: "Sixteen Words in a Row!",
+          caption: "Sixteen straight wins—pure winter blizzard momentum."
+        },
+        19: {
+          badge: "🦌 19-Word Streak!",
+          title: "Nineteen Words in a Row!",
+          caption: "Nineteen in a row! Flying faster than Rudolph with a fresh charge."
+        },
+        20: {
+          badge: "🦉 Special Owl Streak!",
+          title: "Twenty Words in a Row!",
+          file: "merry-christmas-owls-merry-christmas copy.gif",
+          caption: "Wide-eyed midnight owls watche silently from frosted pine branches as your twenty-word holiday streak soars high above snowbound rooftops tonight."
+        },
+        22: {
+          badge: "🎅 22-Word Streak!",
+          title: "Twenty-Two Words in a Row!",
+          caption: "Twenty-two straight wins! Santa wants you running quality control in the workshop."
+        },
+        25: {
+          badge: "🌟 25-Word Streak!",
+          title: "Twenty-Five Words in a Row — Untouchable!",
+          caption: "Twenty-five in a row—shining right at the top of the tree!"
+        }
+      }
+    };
 
     /* =========================================================================
        2. LEADERBOARD & PERSISTENCE (Local + optional Cloud hooks)
@@ -585,116 +2559,199 @@
     }
 
     /* =========================================================================
-       3. SYNTHESIZED HOLIDAY SOUNDTRACK & SFX (Web Audio API — zero external MP3s)
-       ========================================================================= */
-    class HolidayAudioEngine {
-      constructor() {
-        this.ctx = null;
-        this.musicOn = true;
-        this.loopTimer = null;
-        this.noteIndex = 0;
-        // Gentle bell melody notes (frequencies in Hz) - inspired by winter chimes
-        this.melody = [
-          659.25, 659.25, 659.25, 0,
-          659.25, 659.25, 659.25, 0,
-          659.25, 783.99, 523.25, 587.33,
-          659.25, 0, 0, 0,
-          698.46, 698.46, 698.46, 698.46,
-          698.46, 659.25, 659.25, 659.25,
-          659.25, 587.33, 587.33, 659.25,
-          587.33, 0, 783.99, 0
-        ];
+   3. HOLIDAY SOUNDTRACK (External Shuffle Playlist) & SYNTHESIZED SFX & fisher yates shuffle!
+   ========================================================================= */
+const HOLIDAY_MUSIC_CONFIG = {
+  folderPath: "./holiday-music/", // Separate folder path relative to your game HTML
+  tracks: [
+    "Brenda_Lee_-_Rockin_Around_The_Christmas_Tree_Official_Music_Video.flac",
+    "Frank_Sinatra_-_Have_Yourself_A_Merry_Little_Christmas_Official_Video.flac",
+    "jose-feliciano-feliz-navidad-official-audio-204-cp-3.flac",
+    "the-grinch-you-re-a-mean-one-mr-grinch-lyric-video-illumination-tbhmly.flac",
+    "Carol of the Bells (From Home Alone Soundtrack).flac",
+     "christmas-in-hollis-run-dmc-die-hard-original-motion-picture-soundtrack-esjir-0.flac",
+     "Elf (110) Best Movie Quote - SANTA! I know him! (2003).flac",
+     "Elmo & Patsy - Grandma Got Run Over By A Reindeer.flac",
+     "it-s-beginning-to-look-like-christmas-k-1-zgur.flac",
+     "Last Rickmas.flac",
+     "Paul McCartney - Wonderful Christmastime.flac",
+     "Pitch Perfect 2 Snoop Dogg x Anna Kendrick — Winter Wonderland Here Comes Santa Claus.flac",
+     "Shell Gas Station Christmas Commercial (1991) - ft Peanuts VHS Charlie Brown, Linus, Snoopy.flac",
+     "Straight No Chaser - The Christmas Can-Can (Single Edit).flac",
+     "The Ronettes - Sleigh Ride (Official Music Video).flac",
+     "tom-hanks-the-polar-express-official-audio-4-kywvq.flac",
+     "wham-last-christmas-official-video-xcms-1-n.flac",
+     "Nat King Cole - The Christmas Song The Nat King Cole Show.flac",
+     "How the Grinch Stole Christmas - Ron Howard Jim Carrey 2000.flac",
+     "Home Alone 1990 Pizza Delivery.flac",
+    // Add or rename your audio files (.mp3, .ogg, .wav, flac, ect...) here
+  ],
+  musicVolume: 0.35 // 0.0 to 1.0
+};
+
+class HolidayAudioEngine {
+  constructor(config = HOLIDAY_MUSIC_CONFIG) {
+    this.ctx = null;
+    this.musicOn = true;
+    this.folderPath = config.folderPath.endsWith("/")
+      ? config.folderPath
+      : `${config.folderPath}/`;
+    this.tracks = [...config.tracks];
+    this.musicVolume = config.musicVolume;
+
+    this.shuffleQueue = [];
+    this.currentTrackIndex = -1;
+    this.bgmAudio = new Audio();
+    this.bgmAudio.loop = false; // Handled manually so each track shuffles next
+    this.bgmAudio.volume = this.musicVolume;
+    this.bgmAudio.preload = "auto";
+
+    this.bgmAudio.addEventListener("ended", () => {
+      if (this.musicOn) {
+        this.playNextShuffledTrack();
       }
+    });
 
-      ensureContext() {
-        if (!this.ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) {
-            this.ctx = new AudioCtx();
-          }
-        }
-        if (this.ctx && this.ctx.state === "suspended") {
-          this.ctx.resume().catch(() => {});
-        }
-        return this.ctx;
+    this.bgmAudio.addEventListener("error", () => {
+      // Skip missing/unplayable files gracefully if a track fails to load
+      if (this.musicOn && this.shuffleQueue.length > 0) {
+        this.playNextShuffledTrack();
       }
+    });
 
-      playTone(freq, duration = 0.28, volume = 0.045, type = "sine") {
-        if (!this.musicOn || !freq) return;
-        const ctx = this.ensureContext();
-        if (!ctx) return;
+    
+  }
 
-        try {
-          const now = ctx.currentTime;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, now);
-
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-
-          osc.start(now);
-          osc.stop(now + duration + 0.02);
-        } catch (e) {
-          // Safe fallback if audio is blocked
-        }
-      }
-
-      playSfx(kind) {
-        if (!this.musicOn) return;
-        if (kind === "correct") {
-          this.playTone(587.33, 0.14, 0.055, "triangle");
-          setTimeout(() => this.playTone(880, 0.2, 0.055, "triangle"), 75);
-        } else if (kind === "miss") {
-          this.playTone(233.08, 0.22, 0.055, "sawtooth");
-        } else if (kind === "win") {
-          [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
-            setTimeout(() => this.playTone(f, 0.28, 0.06, "triangle"), idx * 95);
-          });
-        } else if (kind === "lose") {
-          [392.0, 349.23, 311.13, 261.63].forEach((f, idx) => {
-            setTimeout(() => this.playTone(f, 0.25, 0.05, "sine"), idx * 120);
-          });
-        }
-      }
-
-      startLoop() {
-        this.stopLoop();
-        if (!this.musicOn) return;
-        this.loopTimer = setInterval(() => {
-          if (!this.musicOn) return;
-          const note = this.melody[this.noteIndex % this.melody.length];
-          this.noteIndex += 1;
-          if (note) {
-            this.playTone(note, 0.36, 0.024, "sine");
-          }
-        }, 420);
-      }
-
-      stopLoop() {
-        if (this.loopTimer) {
-          clearInterval(this.loopTimer);
-          this.loopTimer = null;
-        }
-      }
-
-      toggle() {
-        this.musicOn = !this.musicOn;
-        if (this.musicOn) {
-          this.ensureContext();
-          this.startLoop();
-          this.playTone(783.99, 0.18, 0.045, "triangle");
-        } else {
-          this.stopLoop();
-        }
-        return this.musicOn;
+  ensureContext() {
+    if (!this.ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        this.ctx = new AudioCtx();
       }
     }
+    if (this.ctx && this.ctx.state === "suspended") {
+      this.ctx.resume().catch(() => {});
+    }
+    return this.ctx;
+  }
+
+  // Fisher-Yates shuffle so tracks play randomly without immediate repeats
+  buildShuffleQueue(excludeIndex = -1) {
+    const indices = this.tracks.map((_, i) => i);
+    for (let i = indices.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [indices[i], indices[j]] = [indices[j], indices[i]];
+    }
+    if (indices.length > 1 && indices[0] === excludeIndex) {
+      [indices[0], indices[1]] = [indices[1], indices[0]];
+    }
+    this.shuffleQueue = indices;
+  }
+
+  playNextShuffledTrack() {
+    if (!this.musicOn || this.tracks.length === 0) return;
+
+    if (this.shuffleQueue.length === 0) {
+      this.buildShuffleQueue(this.currentTrackIndex);
+    }
+
+    const nextIndex = this.shuffleQueue.shift();
+    this.currentTrackIndex = nextIndex;
+ const trackName = this.tracks[nextIndex];
+    this.bgmAudio.src = `${this.folderPath}${encodeURIComponent(trackName)}`;
+    this.bgmAudio.volume = this.musicVolume;
+    this.bgmAudio.play().catch(() => {
+      // Autoplay may wait until the player's first click/keypress
+    });
+    this.updateVisualScene(trackName);
+  }
+
+  playTone(freq, duration = 0.28, volume = 0.045, type = "sine") {
+    if (!this.musicOn || !freq) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+
+    try {
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    } catch (e) {
+      // Safe fallback if audio is blocked
+    }
+  }
+
+  playSfx(kind) {
+    if (!this.musicOn) return;
+    if (kind === "correct") {
+      this.playTone(587.33, 0.14, 0.055, "triangle");
+      setTimeout(() => this.playTone(880, 0.2, 0.055, "triangle"), 75);
+    } else if (kind === "final_miss") {
+      this.playTone(174.61, 0.28, 0.065, "sawtooth");
+      setTimeout(() => this.playTone(130.81, 0.34, 0.06, "triangle"), 120);
+    } else if (kind === "miss") {
+      this.playTone(233.08, 0.22, 0.055, "sawtooth");
+    } else if (kind === "win") {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+        setTimeout(() => this.playTone(f, 0.28, 0.06, "triangle"), idx * 95);
+      });
+    } else if (kind === "lose") {
+      [392.0, 349.23, 311.13, 261.63].forEach((f, idx) => {
+        setTimeout(() => this.playTone(f, 0.25, 0.05, "sine"), idx * 120);
+      });
+    }
+  }
+
+  updateVisualScene(trackName = "") {
+    const trainLayer = document.getElementById("polar-express-layer");
+    if (!trainLayer) return;
+
+    const isPolarExpress =
+      this.musicOn && /polar[\s_-]*express/i.test(String(trackName));
+
+    trainLayer.classList.toggle("active", isPolarExpress);
+  }
+
+  startLoop() {
+    if (!this.musicOn) return;
+    // Start a fresh shuffled track if nothing is currently loaded or paused
+    if (!this.bgmAudio.src || this.bgmAudio.ended) {
+      this.playNextShuffledTrack();
+    } else {
+      this.bgmAudio.play().catch(() => {});
+      const currentTrack = decodeURIComponent(this.bgmAudio.src.split("/").pop() || "");
+      this.updateVisualScene(currentTrack);
+    }
+  }
+
+  stopLoop() {
+    this.bgmAudio.pause();
+    this.updateVisualScene("");
+  }
+
+  toggle() {
+    this.musicOn = !this.musicOn;
+    if (this.musicOn) {
+      this.ensureContext();
+      this.startLoop();
+      this.playTone(783.99, 0.18, 0.045, "triangle");
+    } else {
+      this.stopLoop();
+    }
+    return this.musicOn;
+  }
+}
 
     /* =========================================================================
        4. SNOW & CELEBRATION CONFETTI CANVAS
@@ -799,9 +2856,185 @@
           this.ctx.restore();
         }
 
+        
+
         requestAnimationFrame(() => this.tick());
       }
+
+      flickSnowBurst() {
+        const colors = ["#fff4da", "#f6c257", "#49a674", "#be3a3e"];
+        for (let i = 0; i < 110; i++) {
+          const isSnow = i % 2 === 0;
+          this.confetti.push({
+            x: Math.random() * this.width,
+            y: this.height - 20 - Math.random() * 60,
+            vx: (Math.random() - 0.5) * 6.5,
+            vy: -(4.5 + Math.random() * 7.5),
+            size: isSnow ? 3 + Math.random() * 3.5 : 6 + Math.random() * 5,
+            color: isSnow ? "#fff4da" : colors[i % colors.length],
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.22,
+            life: 1.25
+          });
+        }
+      }
     }
+
+const PROFANITY_LIST = [
+  // English profanity & vulgar terms
+  "anal", "anus", "arse", "arsehole", "ass", "assbag", "assbandit", "assbitch",
+  "assclown", "asscock", "asscracker", "asses", "assface", "assfuck", "assfucker",
+  "assgoblin", "asshat", "asshead", "asshole", "assholes", "asshopper", "assjacker",
+  "asslick", "asslicker", "assmonkey", "assmunch", "assmuncher", "asspirate",
+  "assshit", "assshole", "asssucker", "asswad", "asswipe", "bastard", "bastards",
+  "beastial", "beastiality", "bestial", "bestiality", "biatch", "bitch", "bitches",
+  "bitchass", "bitcher", "bitchess", "bitchin", "bitching", "bitchy", "blowjob",
+  "blowjobs", "bollock", "bollocks", "bollok", "boner", "boob", "boobs", "bootycall",
+  "bugger", "bullshit", "bullshits", "bullshitted", "buttplug", "clit", "clitoris",
+  "cock", "cockblock", "cockeye", "cockface", "cockhead", "cockholder", "cockish",
+  "cockless", "cockload", "cockmonger", "cockmongrel", "cockmunch", "cockmuncher",
+  "cocknob", "cocknose", "cocknugget", "cockpuss", "cockshit", "cocksmoke",
+  "cocksmoker", "cocksniffer", "cocksuck", "cocksucked", "cocksucker", "cocksucking",
+  "cocksucks", "cocksuka", "cocksukka", "cokmuncher", "coksucka", "coon", "coons",
+  "cootch", "cooter", "cum", "cumdumpster", "cummer", "cumming", "cums", "cumshot",
+  "cunilingus", "cunillingus", "cunnilingus", "cunt", "cuntbag", "cuntface",
+  "cunthole", "cuntlick", "cuntt", "cunts", "damn", "dammit", "dick", "dickbag",
+  "dickbeaters", "dickface", "dickfuck", "dickhead", "dickheads", "dickhole",
+  "dickish", "dickjuice", "dickless", "dicklicker", "dickmilk", "dickmonger",
+  "dickripper", "dicks", "dickslap", "dicksucker", "dickwad", "dickweasel", "dickweed",
+  "dickwod", "dildo", "dildos", "dipshit", "douche", "douchebag", "douchebags",
+  "douchecanoe", "douchewaffle", "dumbass", "dumbfuck", "dumbshit", "dyke", "dykes",
+  "fag", "fagbag", "faggot", "faggots", "faggotry", "fags", "fagtard", "fatass",
+  "felch", "fellate", "fellatio", "feltch", "fingerfuck", "fingerfucked",
+  "fingerfucker", "fingerfucking", "fingerfucks", "fistfuck", "fistfucked",
+  "fistfucker", "fistfucking", "fistfucks", "flange", "fuck", "fuckass", "fuckbag",
+  "fuckboy", "fuckbrain", "fuckbutt", "fucked", "fucker", "fuckers", "fuckface",
+  "fuckfest", "fuckfreak", "fuckhead", "fuckheads", "fuckhole", "fuckin", "fucking",
+  "fuckings", "fuckload", "fuckman", "fuckmonkey", "fucknugget", "fucknut", "fucknutt",
+  "fuckoff", "fuckpig", "fucks", "fuckshit", "fuckstick", "fucktard", "fucktards",
+  "fuckup", "fuckwad", "fuckwhit", "fuckwit", "fudgepacker", "goddamn", "goddammit",
+  "goddamned", "gonorrehea", "gook", "gooks", "handjob", "hardcore", "hell",
+  "heshe", "hoar", "hoare", "hoe", "hoes", "homo", "homos", "honkey", "honky",
+  "hooker", "horny", "hump", "humped", "humping", "hymen", "jackass", "jackoff",
+  "jap", "japs", "jerkoff", "jism", "jizm", "jizz", "kike", "kikes", "knob",
+  "knobead", "knobend", "knobhead", "knobjocky", "knobjokey", "kock", "kondum",
+  "kondums", "kum", "kummer", "kumming", "kums", "kunilingus", "labia", "lezzian",
+  "lesbo", "lmao", "lmfao", "lust", "lusting", "mcfagget", "muff", "muffdiver",
+  "munging", "mutherfucker", "nigga", "nigger", "niggas", "niggers", "niglet",
+  "nob", "nobhead", "nobjokey", "numbnuts", "nutsack", "orgasim", "orgasm",
+  "orgasms", "paki", "pakis", "pecker", "peckerhead", "penis", "penisfucker",
+  "penispuffer", "piss", "pissed", "pisser", "pissers", "pisses", "pissflaps",
+  "pissing", "pissOFF", "pissoff", "poop", "porn", "porno", "pornography",
+  "pornos", "prick", "pricks", "prostitute", "pube", "pubes", "pubic", "pussies",
+  "pussy", "pussyfart", "pussylicker", "pussys", "queaf", "queef", "queer",
+  "queers", "quim", "raghead", "raped", "rapist", "rectum", "retard", "retarded",
+  "rimjob", "rimming", "sadist", "schlong", "screwing", "scrotum", "semen", "sex",
+  "sexy", "shag", "shagger", "shaggin", "shagging", "shemale", "shit", "shitass",
+  "shitbag", "shitbagger", "shitbrains", "shitbreath", "shitcunt", "shitdick",
+  "shite", "shiteating", "shited", "shitey", "shitface", "shitfaced", "shitfuck",
+  "shitfull", "shithead", "shitheads", "shithole", "shithouse", "shiting", "shitings",
+  "shits", "shitspitter", "shitstain", "shitted", "shitter", "shitters", "shittiest",
+  "shitting", "shitty", "shiz", "shiznit", "skank", "skeet", "slut", "slutbag",
+  "sluts", "slutt", "slutty", "smegma", "smut", "snatch", "sonofabitch", "spac",
+  "spastic", "spic", "spick", "spics", "spik", "splooge", "spunk", "suck", "sucks",
+  "tard", "testicle", "threesome", "tit", "titfuck", "tits", "titties", "titty",
+  "turd", "twat", "twats", "twunt", "vagina", "viagra", "vulva", "wank", "wanker",
+  "wankers", "wanking", "wanks", "wetback", "whore", "whorebag", "whoreface",
+  "whores", "wog", "wogs", "xxx",
+
+  // French & Quebecois profanity / sacres / insults
+  "abrutie", "abrutis", "baise", "baiser", "baiseur", "baiseuse", "bander",
+  "batard", "bâtard", "batarde", "bâtarde", "bite", "bites", "bouffon", "bougnoule",
+  "branleur", "branleuse", "branler", "câlice", "câlisse", "câlisseur",
+  "câlisseux", "calice", "calisse", "calisseur", "calisseux", "chiasse", "chier",
+  "chieur", "chieuse", "con", "conasse", "connard", "connarde", "conne", "connerie",
+  "conneries", "couille", "couilles", "criss", "crisse", "crisser", "crisseux",
+  "cul", "culs", "débile", "enculé", "enculée", "enculer", "enculeur", "enfoiré",
+  "enfoirée", "épais", "épaise", "estie", "esti", "faché", "foutre", "fouteur",
+  "garce", "gland", "glands", "gouine", "imbécile", "merde", "merdeuse",
+  "merdeux", "merdique", "mangeux", "nègre", "négresse", "ostie", "osti",
+  "ostifie", "pédé", "pédale", "pétasse", "poufiasse", "pute", "putes", "putain",
+  "sacrament", "sacrer", "salopard", "salope", "salopes", "saloperie", "suce",
+  "sucer", "suceur", "suceuse", "tabarnak", "tabarnaque", "tabarnouche",
+  "tarla", "tarlouze", "têteux", "trouduc", "va te faire foutre", "viarge"
+];
+
+const LEET_MAP = {
+  "0": "o",
+  "1": "i",
+  "3": "e",
+  "4": "a",
+  "5": "s",
+  "6": "g",
+  "7": "t",
+  "8": "b",
+  "9": "g",
+  "@": "a",
+  "$": "s",
+  "!": "i",
+  "+": "t"
+};
+
+function normalizeForProfanityCheck(text) {
+  // 1. Normalize compatibility & strip accents/diacritics
+  let s = text
+    .normalize("NFKC")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+
+  // 2. Map common leet/symbol substitutions
+  s = s.replace(/[013456789@$!+]/g, (ch) => LEET_MAP[ch] || ch);
+
+  // 3. Collapse 3+ repeated letters down to 1-2 to catch "fuuuck" / "shiiit"
+  s = s.replace(/([a-z])\1{2,}/g, "$1$1");
+
+  // 4. Strip non-letters to catch "f.u.c.k", "f_u_c_k", "f-u-c-k", spaces, etc.
+  const lettersOnly = s.replace(/[^a-z]/g, "");
+  return { spaced: s, compact: lettersOnly };
+}
+
+function containsProfanity(text) {
+  const { spaced, compact } = normalizeForProfanityCheck(text);
+  // Word-boundary check on spaced version + substring check on compact version
+  const wordTokens = spaced.split(/[^a-z]+/).filter(Boolean);
+
+  for (const bad of PROFANITY_LIST) {
+    if (compact.includes(bad) || wordTokens.includes(bad)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function sanitizeUsername(rawInput, fallback = "Holiday Guest") {
+  if (typeof rawInput !== "string") return fallback;
+
+  // Strip invisible/zero-width chars and control chars, normalize whitespace
+  let cleaned = rawInput
+    .replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200D\uFEFF]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  // Keep letters, numbers, spaces, apostrophes, hyphens, underscores, and &
+  cleaned = cleaned.replace(/[^\p{L}\p{N} '&_-]/gu, "").trim();
+
+  // Avoid names that are purely punctuation/symbols/numbers with no letters
+  if (!/\p{L}/u.test(cleaned)) {
+    return fallback;
+  }
+
+  // Enforce max length of 24 characters
+  cleaned = cleaned.slice(0, 24).trim();
+  if (!cleaned) return fallback;
+
+  // Reject or replace if any swear word or obfuscated variant is detected
+  if (containsProfanity(cleaned)) {
+    return fallback;
+  }
+
+  return cleaned;
+}
 
     /* =========================================================================
        5. MAIN APPLICATION CONTROLLER
@@ -839,12 +3072,26 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
         this.audio = new HolidayAudioEngine();
         this.fx = new HolidayCanvasFX(document.getElementById("holiday-canvas"));
         this.leaderboard = loadLeaderboard();
+        this.lastFlaggedProfanityKey = "";
+
+        this.gameMode = "solo"; // "solo" | "remote"
+        this.players = [];
+this.currentTurnIdx = 0;
+
+        this.remoteRoomCode = null;
+this.remoteSeat = null;
+this.remoteVersion = 0;
+this.remotePollTimer = null;
 
         this.playerName = "Holiday Guest";
         this.holidayDay = "Christmas Day";
         this.difficulty = "Easy";
         this.score = 0;
         this.wins = 0;
+        this.streak = 0;
+        this.streakGifQueue = [];
+        this.lastStreakGif = "";
+        this.unlockedEggs = new Set();
         this.maxMisses = 6;
         this.misses = 0;
         this.guessed = new Set();
@@ -857,12 +3104,20 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
 
         this.bindElements();
         this.renderStringLights();
+        this.initGiftWrap();
+        this.placeShelfElf();
         this.buildKeyboard();
         this.bindEvents();
         this.syncSelectorsUI();
         this.renderMenuTopScores();
         this.refreshLeaderboard(); // Load the shared JSON leaderboard when the game opens.
+        const urlRoom = new URLSearchParams(window.location.search).get("room");
+if (urlRoom) {
+  this.joinRemoteRoom(urlRoom);
+}
         this.fx.tick();
+        this.finaleUnlockedKey = "gtcw_finale_15_unlocked_v1";
+        this.bindFinaleEvents();
       }
 
       bindElements() {
@@ -872,7 +3127,7 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
         this.headerPlayerName = document.getElementById("header-player-name");
         this.menuBestScore = document.getElementById("menu-best-score");
         this.menuTopScores = document.getElementById("menu-top-scores");
-
+        this.eeModal = document.getElementById("easter-egg-modal");
         this.hudPlayer = document.getElementById("hud-player");
         this.hudDay = document.getElementById("hud-day");
         this.hudDiff = document.getElementById("hud-diff");
@@ -913,6 +3168,133 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
         const count = window.innerWidth < 640 ? 11 : 20;
         container.innerHTML = Array.from({ length: count }, () => '<span class="bulb"></span>').join("");
       }
+      
+      initGiftWrap() {
+        const overlay = document.getElementById("gift-wrap-overlay");
+        const grid = document.getElementById("wrap-tiles-grid");
+        const ribbonV = document.getElementById("wrap-ribbon-v");
+        const ribbonH = document.getElementById("wrap-ribbon-h");
+        const tagCard = document.getElementById("gift-tag-card");
+        const progressBar = document.getElementById("unwrap-progress-bar");
+        const statusText = document.getElementById("unwrap-status-text");
+        const skipBtn = document.getElementById("skip-unwrap-btn");
+
+        if (!overlay || !grid) return;
+
+        // Build 12 wrapping paper tiles (3 cols x 4 rows)
+        const totalTiles = 16;
+        grid.innerHTML = Array.from(
+          { length: totalTiles },
+          (_, idx) => `<div class="wrap-tile" data-tile="${idx}"></div>`
+        ).join("");
+
+        // Shuffled order of tile indices to tear off 2 tiles per click (6 clicks total)
+        const remainingIndices = Array.from({ length: totalTiles }, (_, i) => i);
+        for (let i = remainingIndices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [remainingIndices[i], remainingIndices[j]] = [remainingIndices[j], remainingIndices[i]];
+        }
+
+        let isFinished = false;
+
+        const finishUnwrap = () => {
+          if (isFinished) return;
+          isFinished = true;
+
+          grid.querySelectorAll(".wrap-tile").forEach((tile) => tile.classList.add("torn"));
+          ribbonV?.classList.add("ribbon-snapped");
+          ribbonH?.classList.add("ribbon-snapped");
+          if (tagCard) {
+            tagCard.style.opacity = "0";
+            tagCard.style.transform = "scale(0.85)";
+          }
+
+          overlay.classList.add("unwrapped");
+          this.fx.burstConfetti();
+          this.audio.playSfx("win");
+
+          setTimeout(() => {
+            overlay.remove();
+          }, 600);
+        };
+
+        const tearStep = () => {
+          if (isFinished) return;
+
+          // Unlock audio & start holiday playlist on first user interaction
+          this.audio.ensureContext();
+          if (this.audio.musicOn) {
+            this.audio.startLoop();
+          }
+
+          // Pop animation + crisp paper-tear chime
+          tagCard?.classList.remove("tag-pop");
+          void tagCard?.offsetWidth;
+          tagCard?.classList.add("tag-pop");
+          this.audio.playTone(440 + Math.random() * 240, 0.11, 0.05, "triangle");
+
+          // Tear off 2 tiles per tap
+          const batch = remainingIndices.splice(0, 2);
+          for (const idx of batch) {
+            const tile = grid.querySelector(`[data-tile="${idx}"]`);
+            if (tile) tile.classList.add("torn");
+          }
+
+          const tornCount = totalTiles - remainingIndices.length;
+          const pct = Math.min(100, Math.round((tornCount / totalTiles) * 100));
+          if (progressBar) progressBar.style.width = `${pct}%`;
+          if (statusText) {
+            statusText.textContent =
+              pct >= 100 ? "100% Unwrapped • Merry Christmas!" : `${pct}% Unwrapped • Keep Tapping!`;
+          }
+
+          // Snap ribbons halfway through
+          if (pct >= 50) {
+            ribbonV?.classList.add("ribbon-snapped");
+            ribbonH?.classList.add("ribbon-snapped");
+          }
+
+          if (remainingIndices.length === 0) {
+            finishUnwrap();
+          }
+        };
+
+        overlay.addEventListener("click", (e) => {
+          if (e.target === skipBtn) return;
+          tearStep();
+        });
+
+        overlay.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            tearStep();
+          }
+        });
+
+        skipBtn?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          this.audio.ensureContext();
+          if (this.audio.musicOn) {
+            this.audio.startLoop();
+          }
+          finishUnwrap();
+        });
+      }
+
+      openGifModal({ badge, title, file, caption }) {
+      document.getElementById("ee-badge").textContent = badge;
+      document.getElementById("ee-title").textContent = title;
+      document.getElementById("ee-caption").textContent = caption;
+
+      const img = document.getElementById("ee-media");
+      const folder = EASTER_EGGS.folderPath.endsWith("/")
+      ? EASTER_EGGS.folderPath
+       : `${EASTER_EGGS.folderPath}/`;
+      img.src = `${folder}${encodeURIComponent(file)}`;
+
+       this.eeModal.classList.remove("hidden");
+       this.eeModal.classList.add("flex");
+      }
 
       buildKeyboard() {
         const rows = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
@@ -937,12 +3319,44 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
       }
 
       bindEvents() {
-        // Name input sync
-        this.nameInput.addEventListener("input", () => {
-          const cleaned = this.nameInput.value.trim();
-          this.playerName = cleaned || "Holiday Guest";
-          this.headerPlayerName.textContent = this.playerName;
-          this.hudPlayer.textContent = this.playerName;
+      // Name input sync
+      this.nameInput.addEventListener("input", () => {
+        const raw = this.nameInput.value;
+        const { compact } = normalizeForProfanityCheck(raw);
+
+        if (raw.trim() && containsProfanity(raw)) {
+          this.showToast("Nice try, Scrooge! Keep it festive.");
+          if (this.lastFlaggedProfanityKey !== compact) {
+            this.lastFlaggedProfanityKey = compact;
+            this.openGifModal({
+              badge: "COAL LIST ALERT",
+              title: "OH, EXCUSE ME!",
+              file: "streak-5.gif",
+              caption: "Santa saw that!!!  straight to the naughty list with you!"
+            });
+          }
+        } else if (!compact) {
+          this.lastFlaggedProfanityKey = "";
+        }
+
+        this.playerName = sanitizeUsername(raw);
+        this.headerPlayerName.textContent = this.playerName;
+        this.hudPlayer.textContent = this.playerName;
+      });
+
+        this.nameInput.addEventListener("blur", () => {
+        const clean = sanitizeUsername(this.nameInput.value, "");
+        this.nameInput.value = clean;
+        this.playerName = clean || "Holiday Guest";
+        this.headerPlayerName.textContent = this.playerName;
+           this.hudPlayer.textContent = this.playerName;
+        });
+
+        
+        document.getElementById("close-ee-btn").addEventListener("click", () => this.closeEasterEgg());
+        document.getElementById("ee-continue-btn").addEventListener("click", () => this.closeEasterEgg());
+        this.eeModal.addEventListener("click", (e) => {
+          if (e.target === this.eeModal) this.closeEasterEgg();
         });
 
         document.getElementById("quick-name-btn").addEventListener("click", () => {
@@ -952,6 +3366,28 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
           this.headerPlayerName.textContent = pick;
           this.hudPlayer.textContent = pick;
           this.audio.playTone(659.25, 0.14, 0.04, "triangle");
+        });
+
+        const slothEl = document.getElementById("christmas-sloth-layer");
+        let slothTaps = 0;
+        const triggerSlothBoop = () => {
+          slothTaps += 1;
+          this.audio.playTone(523.25 + (slothTaps % 4) * 65, 0.14, 0.05, "triangle");
+          if (slothTaps === 1) {
+            this.score += 5;
+            this.updateHud();
+            this.fx.burstConfetti();
+            this.showToast("🦥 Festive Sloth says: 'No rush, enjoy the holidays!' (+5 pts)");
+          } else {
+            this.showToast("🦥 Still swinging at maximum chill speed...");
+          }
+        };
+        slothEl?.addEventListener("click", triggerSlothBoop);
+        slothEl?.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            triggerSlothBoop();
+          }
         });
 
         // Holiday Day pills
@@ -971,16 +3407,25 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
         });
 
         // Start & Navigation
-        document.getElementById("start-game-btn").addEventListener("click", () => {
-          this.audio.ensureContext();
-          if (this.audio.musicOn && !this.audio.loopTimer) {
-            this.audio.startLoop();
+        document.getElementById("start-game-btn").addEventListener("click", async () => {
+          if (this.gameMode === "remote") {
+            this.showToast("Choose Host Room or Join Room to start multiplayer.");
+            document.getElementById("remote-room-box")?.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
           }
-          this.playerName = this.nameInput.value.trim() || "Holiday Guest";
+          this.audio.ensureContext();
+          if (this.audio.musicOn && !this.audio.loopTimer) this.audio.startLoop();
+          this.playerName = sanitizeUsername(this.nameInput.value);
+          this.nameInput.value = this.playerName === "Holiday Guest" ? "" : this.playerName;
           this.headerPlayerName.textContent = this.playerName;
           this.score = 0;
           this.wins = 0;
-          this.startNewRound();
+          this.streak = 0;
+          this.remoteRoomCode = null;
+          this.remoteSeat = null;
+          clearInterval(this.remotePollTimer);
+          this.remotePollTimer = null;
+          await this.startNewRound();
           this.switchScene("game");
         });
 
@@ -1054,16 +3499,55 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
           const on = this.audio.toggle();
           this.musicBtn.textContent = on ? "MUSIC ON" : "MUSIC OFF";
           this.musicLabel.textContent = on
-            ? "Holiday Chimes (Web Audio) • Playing"
-            : "Holiday Chimes (Web Audio) • Muted";
+            ? "Funky Holiday TuneZZZ (Web Audio) • Playing"
+            : "Holiday Tunes (Web Audio) • Muted";
         });
 
         // Copy invite / score summary
-        document.getElementById("share-card-btn").addEventListener("click", () => {
-          const text = `🎄 Guess the Christmas Word (${this.holidayDay}) — ${this.playerName} has ${this.score} pts and ${this.wins} win(s) in ${this.difficulty}! Come beat the score!`;
+       document.getElementById("share-card-btn").addEventListener("click", () => {
+          const shareTarget = this.remoteRoomCode ? this.getInviteUrl() : window.location.href;
+          const text = `🎄 Guess the Christmas Word (${this.holidayDay}) — ${this.playerName} has ${this.score} pts and ${this.wins} win(s) in ${this.difficulty}! Join & beat the score: ${shareTarget}`;
           this.copyToClipboard(text);
-          this.showToast("Holiday score & invite copied to clipboard!");
+          this.showToast(
+            this.remoteRoomCode
+              ? `Room ${this.remoteRoomCode} invite link & score copied!`
+              : "Holiday score & invite copied to clipboard!"
+          );
         });
+
+        document.querySelectorAll(".mode-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (this.remoteRoomCode) {
+              this.showToast("Leave the current room before changing game mode.");
+              return;
+            }
+            this.gameMode = btn.dataset.mode;
+            this.syncSelectorsUI();
+          });
+        });
+
+        document.getElementById("create-remote-room-btn")?.addEventListener("click", async () => {
+  this.playerName = sanitizeUsername(this.nameInput.value);
+  this.audio.ensureContext();
+  if (this.audio.musicOn) this.audio.startLoop();
+  try {
+    await this.createRemoteRoom();
+    document.getElementById("remote-room-badge").textContent = `Room ${this.remoteRoomCode} (Seat ${this.remoteSeat + 1})`;
+    this.switchScene("game");
+  } catch (err) {
+    console.error("Room creation failed:", err);
+    this.showToast(err.message || "Could not create room. Check your connection.");
+  }
+});
+
+document.getElementById("join-remote-room-btn")?.addEventListener("click", async () => {
+  const code = document.getElementById("join-room-code-input")?.value || "";
+  this.playerName = sanitizeUsername(this.nameInput.value);
+  this.audio.ensureContext();
+  if (this.audio.musicOn) this.audio.startLoop();
+  await this.joinRemoteRoom(code);
+});
+
       }
 
       copyToClipboard(text) {
@@ -1082,6 +3566,19 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
       }
 
       syncSelectorsUI() {
+        document.querySelectorAll(".mode-btn").forEach((btn) => {
+          const active = btn.dataset.mode === this.gameMode;
+          btn.className = active
+            ? "mode-btn tactile-btn rounded-xl py-3 px-3 text-sm font-bold border border-[#f6c257] bg-[#f6c257] text-[#0a1c1b] cursor-pointer"
+            : "mode-btn tactile-btn rounded-xl py-3 px-3 text-sm font-bold border border-[#5f8269]/60 bg-[#102b28] text-[#fff4da] hover:bg-[#173a33] cursor-pointer";
+        });
+        const remoteBox = document.getElementById("remote-room-box");
+        remoteBox?.classList.toggle("hidden", this.gameMode !== "remote");
+        const modeDescription = document.getElementById("game-mode-description");
+        if (modeDescription) modeDescription.textContent = this.gameMode === "remote"
+          ? "Play with someone somewhere else. Host a room or join with a room code."
+          : "Play on your own, guess festive words and build your leaderboard score.";
+
         document.querySelectorAll(".day-pill").forEach((btn) => {
           const active = btn.dataset.day === this.holidayDay;
           btn.className = active
@@ -1102,6 +3599,16 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
 
       switchScene(scene) {
         if (scene === "menu") {
+          if (this.remoteRoomCode) {
+            clearInterval(this.remotePollTimer);
+            this.remotePollTimer = null;
+            this.remoteRoomCode = null;
+            this.remoteSeat = null;
+            this.remoteVersion = 0;
+            this.players = [];
+            this.gameMode = "solo";
+            this.renderMultiScoreboard();
+          }
           this.gameView.classList.add("hidden");
           this.menuView.classList.remove("hidden");
           this.syncSelectorsUI();
@@ -1126,28 +3633,48 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
         return [word, hint];
       }
 
-      startNewRound() {
+      async startNewRound() {
         const [word, hint] = this.pickWord();
+
+        if (this.remoteRoomCode) {
+          try {
+            const res = await fetch(`/api/rooms/${encodeURIComponent(this.remoteRoomCode)}/next`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ word, hint })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.room) throw new Error(data.error || "Could not start the next room round.");
+            this.applyRemoteRoom(data.room);
+            this.scoreSubmittedForRound = false;
+            this.scoreSavedBadge.classList.add("hidden");
+            this.submitScoreBtn.disabled = false;
+            return;
+          } catch (err) {
+            console.error("Remote next round failed:", err);
+            this.showToast(err.message || "Could not sync the next round.");
+            return;
+          }
+        }
+
         this.word = word;
         this.hint = hint;
         this.guessed = new Set();
         this.misses = 0;
+        this.maxMisses = this.difficulty === "Easy" ? 8 : this.difficulty === "Medium" ? 6 : 5;
         this.roundState = "playing";
         this.scoreSubmittedForRound = false;
-
-        this.statusMessage.textContent = "Pick a letter. You have 6 chances!";
-        this.statusMessage.className = "mt-3 text-sm sm:text-base font-medium text-[#adc5b1] min-h-[1.5rem]";
-        this.roundEndPanel.classList.add("hidden");
         this.scoreSavedBadge.classList.add("hidden");
         this.submitScoreBtn.disabled = false;
-
-        document.querySelectorAll(".key-btn").forEach((btn) => {
+        this.roundEndPanel.classList.add("hidden");
+        this.statusMessage.textContent = `Pick a letter. You have ${this.maxMisses} chances!`;
+        this.keyboardEl.querySelectorAll(".key-btn").forEach((btn) => {
           btn.disabled = false;
-          btn.classList.remove("bg-[#49a674]/30", "bg-[#be3a3e]/35", "border-[#49a674]", "border-[#be3a3e]");
+          btn.classList.remove("opacity-40", "line-through");
         });
-
         this.updateHud();
         this.renderWordAndChances();
+        this.renderMultiScoreboard();
       }
 
       updateHud() {
@@ -1161,6 +3688,9 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
       renderWordAndChances() {
         const remaining = this.maxMisses - this.misses;
         this.chancesText.textContent = `${remaining} / ${this.maxMisses}`;
+
+        const isFinalChance = remaining === 1 && this.roundState === "playing";
+        this.wordCard.classList.toggle("final-chance-glow", isFinalChance);
 
         this.chancesDots.innerHTML = Array.from({ length: this.maxMisses }, (_, i) => {
           const active = i < remaining;
@@ -1186,55 +3716,108 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
         this.hintText.textContent = this.hint;
       }
 
-      guessLetter(letter) {
-        if (this.roundState !== "playing" || this.guessed.has(letter)) return;
-        this.guessed.add(letter);
+      async guessLetter(letter) {
+        letter = String(letter || "").toUpperCase();
+        if (!/^[A-Z]$/.test(letter) || this.roundState !== "playing" || this.guessed.has(letter)) return;
 
-        const btn = this.keyboardEl.querySelector(`[data-letter="${letter}"]`);
-        if (btn) btn.disabled = true;
+        if (this.remoteRoomCode) {
+          if (this.remoteSeat !== this.currentTurnIdx) {
+            this.showToast("Wait for the other player's turn!");
+            return;
+          }
+          try {
+            const res = await fetch(`/api/rooms/${encodeURIComponent(this.remoteRoomCode)}/guess`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ seat: this.remoteSeat, letter, version: this.remoteVersion })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.status === 409) {
+              if (data.room) this.applyRemoteRoom(data.room);
+              this.showToast(data.error || "Room state updated — try again.");
+              return;
+            }
+            if (!res.ok || !data.room) throw new Error(data.error || "Could not sync guess.");
+            const oldMisses = this.misses;
+            this.applyRemoteRoom(data.room);
+            if (this.roundState === "playing") {
+              if (this.misses > oldMisses) {
+                this.wordCard.classList.remove("shake-miss");
+                void this.wordCard.offsetWidth;
+                this.wordCard.classList.add("shake-miss");
+                this.audio.playSfx((this.maxMisses - this.misses) === 1 ? "final_miss" : "miss");
+              } else {
+                this.audio.playSfx("correct");
+              }
+            }
+            if (this.roundState === "won") {
+              const me = this.players[this.remoteSeat];
+              if (me && me.score > 0) {
+                this.playerName = me.name;
+                this.score = me.score;
+                this.wins = me.wins;
+                this.recordScoreToLeaderboard(true);
+              }
+            }
+          } catch (err) {
+            console.error("Remote guess failed:", err);
+            this.showToast(err.message || "Could not sync guess.");
+          }
+          return;
+        }
+
+        this.guessed.add(letter);
+        const key = this.keyboardEl.querySelector(`[data-letter="${letter}"]`);
+        if (key) key.disabled = true;
 
         if (this.word.includes(letter)) {
-          if (btn) btn.classList.add("bg-[#49a674]/30", "border-[#49a674]");
-          this.statusMessage.textContent = "Nice one! That's in the word.";
-          this.statusMessage.className = "mt-3 text-sm sm:text-base font-semibold text-[#49a674] min-h-[1.5rem]";
+          const occurrences = [...this.word].filter((ch) => ch === letter).length;
+          const points = occurrences * 3;
+          this.score += points;
           this.audio.playSfx("correct");
+          this.statusMessage.textContent = `✨ ${letter} is in the word! +${points} points.`;
+          if ([...this.word].every((ch) => this.guessed.has(ch))) {
+            const bonus = 10 + Math.max(0, this.maxMisses - this.misses) * 2;
+            this.score += bonus;
+            this.wins += 1;
+            this.streak += 1;
+            this.roundState = "won";
+            this.statusMessage.textContent = `🎉 You solved ${this.word}! +${bonus} bonus points.`;
+            this.fx.burstConfetti();
+            this.audio.playSfx("win");
+            this.checkEasterEgg(this.word, this.streak);
+            this.checkFinaleCelebration();
+          }
         } else {
           this.misses += 1;
-          if (btn) btn.classList.add("bg-[#be3a3e]/35", "border-[#be3a3e]");
-          this.statusMessage.textContent = "Not quite! Try another letter.";
-          this.statusMessage.className = "mt-3 text-sm sm:text-base font-semibold text-[#be3a3e] min-h-[1.5rem]";
+          this.statusMessage.textContent = `❄️ ${letter} isn't in the word. ${this.maxMisses - this.misses} chances left.`;
           this.wordCard.classList.remove("shake-miss");
           void this.wordCard.offsetWidth;
           this.wordCard.classList.add("shake-miss");
-          this.audio.playSfx("miss");
-        }
-
-        const allFound = this.word.split("").every((ch) => this.guessed.has(ch));
-        if (allFound) {
-          this.roundState = "won";
-          const pointsEarned = 10 + (this.maxMisses - this.misses) * 2;
-          this.score += pointsEarned;
-          this.wins += 1;
-          this.statusMessage.textContent = `HO HO HO! You got "${this.word}" (+${pointsEarned} pts) 🎉`;
-          this.statusMessage.className = "mt-3 text-sm sm:text-base font-bold text-[#f6c257] min-h-[1.5rem]";
-          this.fx.burstConfetti();
-          this.audio.playSfx("win");
-          // Automatically save score once on win so friends always see progress
-          this.recordScoreToLeaderboard(true);
-          this.roundEndPanel.classList.remove("hidden");
-        } else if (this.misses >= this.maxMisses) {
-          this.roundState = "lost";
-          this.statusMessage.textContent = `The word was "${this.word}". Better luck on the next one!`;
-          this.statusMessage.className = "mt-3 text-sm sm:text-base font-bold text-[#be3a3e] min-h-[1.5rem]";
-          this.audio.playSfx("lose");
-          this.roundEndPanel.classList.remove("hidden");
+          this.audio.playSfx(this.maxMisses - this.misses === 1 ? "final_miss" : "miss");
+          if (this.misses >= this.maxMisses) {
+            this.streak = 0; // reset only on a lost word
+            this.roundState = "lost";
+            this.statusMessage.textContent = `The word was ${this.word}. Better luck next round!`;
+            this.audio.playSfx("lose");
+          }
         }
 
         this.updateHud();
         this.renderWordAndChances();
+        this.keyboardEl.querySelectorAll(".key-btn").forEach((btn) => {
+          if (this.guessed.has(btn.dataset.letter) || this.roundState !== "playing") btn.disabled = true;
+        });
+        if (this.roundState !== "playing") {
+          this.roundEndPanel.classList.remove("hidden");
+          if (this.roundState === "won") this.recordScoreToLeaderboard(true);
+        }
       }
 
     async recordScoreToLeaderboard(silentAutoSave = false) {
+      this.playerName = sanitizeUsername(this.playerName);
+      this.headerPlayerName.textContent = this.playerName;
+      this.hudPlayer.textContent = `★ ${this.playerName}`;
         if (this.score <= 0 && !silentAutoSave) {
           this.showToast("Win a word first to earn points for the leaderboard!");
           return;
@@ -1389,6 +3972,319 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
           .join("");
       }
 
+// elf on a shelf script
+         placeShelfElf() {
+        const elf = document.getElementById("shelf-elf");
+        if (!elf) return;
+
+        // 8 fun hiding spots around the screen & UI ledges
+        const spots = [
+          { top: "10px", left: "14px", transform: "rotate(12deg)" },
+          { top: "10px", right: "14px", transform: "rotate(-12deg)" },
+          { top: "74px", left: "10%", transform: "rotate(6deg)" },
+          { top: "74px", right: "12%", transform: "rotate(-8deg)" },
+          { bottom: "56px", left: "18px", transform: "rotate(8deg)" },
+          { bottom: "56px", right: "22px", transform: "rotate(-10deg)" },
+          { top: "46%", left: "6px", transform: "rotate(22deg)" },
+          { top: "42%", right: "6px", transform: "rotate(-22deg)" }
+        ];
+
+        const spot = spots[Math.floor(Math.random() * spots.length)];
+        elf.style.top = spot.top || "auto";
+        elf.style.bottom = spot.bottom || "auto";
+        elf.style.left = spot.left || "auto";
+        elf.style.right = spot.right || "auto";
+        elf.style.transform = spot.transform;
+        elf.classList.remove("hidden");
+
+        let foundAlready = false;
+        const quips = [
+          "👀 Shhh! Don't tell Santa where I'm hiding! (+5 bonus pts)",
+          "🧝 Caught me! I was just checking the leaderboard... (+5 bonus pts)",
+          "🎄 Sneaky! You spotted the Elf on the Shelf! (+5 bonus pts)",
+          "🍪 I'm only here for the Christmas cookies! (+5 bonus pts)"
+        ];
+        
+        elf.addEventListener("click", () => {
+          this.audio.playSfx("correct");
+          if (!foundAlready) {
+            foundAlready = true;
+            this.score += 5;
+            this.updateHud();
+            this.fx.burstConfetti();
+            const line = quips[Math.floor(Math.random() * quips.length)];
+            this.showToast(line);
+          } else {
+            this.showToast("🧝 I'll pick a new hiding spot next time you open the game!");
+          }
+        });
+      }
+
+    pickNextStreakGif() {
+        const pool = Array.isArray(EASTER_EGGS.streakPool) ? EASTER_EGGS.streakPool : [];
+        if (pool.length === 0) return "";
+
+        if (this.streakGifQueue.length === 0) {
+          const copy = [...pool];
+          for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+          }
+          if (copy.length > 1 && copy[0] === this.lastStreakGif) {
+            [copy[0], copy[1]] = [copy[1], copy[0]];
+          }
+          this.streakGifQueue = copy;
+        }
+
+        const chosen = this.streakGifQueue.shift();
+        this.lastStreakGif = chosen;
+        return chosen;
+      }
+
+    checkEasterEgg(word, streak) {
+        const wordKey = `word:${word}`;
+
+        let badge = "";
+        let title = "";
+        let caption = "";
+        let file = "";
+
+
+if (EASTER_EGGS.words[word] && !this.unlockedEggs.has(wordKey)) {
+          const egg = EASTER_EGGS.words[word];
+          this.unlockedEggs.add(wordKey);
+          badge = egg.badge;
+          title = egg.title;
+          caption = egg.caption;
+          file = egg.file;
+        } else if (EASTER_EGGS.streakMilestones?.[streak]) {
+          const milestone = EASTER_EGGS.streakMilestones[streak];
+          file = milestone.file || this.pickNextStreakGif();
+          if (!file) return;
+          badge = milestone.badge;
+          title = milestone.title;
+          caption = milestone.caption;
+        }
+
+        if (/sloth/i.test(word)) {
+          this.setSwingingSloth(true);
+        }
+
+        if (!file) return;
+
+        document.getElementById("ee-badge").textContent = badge;
+        document.getElementById("ee-title").textContent = title;
+        document.getElementById("ee-caption").textContent = caption;
+
+        const img = document.getElementById("ee-media");
+        const folder = EASTER_EGGS.folderPath.endsWith("/")
+          ? EASTER_EGGS.folderPath
+          : `${EASTER_EGGS.folderPath}/`;
+        img.src = `${folder}${encodeURIComponent(file)}`;
+
+        this.eeModal.classList.remove("hidden");
+        this.eeModal.classList.add("flex");
+      }
+      closeEasterEgg() {
+        this.eeModal.classList.add("hidden");
+        this.eeModal.classList.remove("flex");
+      }
+
+      setSwingingSloth(active = true) {
+        const slothEl = document.getElementById("christmas-sloth-layer");
+     if (!slothEl) return;
+        slothEl.classList.remove("active");
+        void slothEl.offsetWidth;
+        slothEl.classList.toggle("active", Boolean(active));
+      }
+
+renderMultiScoreboard() {
+  const strip = document.getElementById("multi-turn-strip");
+  const banner = document.getElementById("multi-turn-banner");
+  const board = document.getElementById("multi-scoreboard");
+  if (!strip || !banner || !board) return;
+
+  if (!this.remoteRoomCode) {
+    strip.classList.add("hidden");
+    return;
+  }
+
+  strip.classList.remove("hidden");
+  const active = this.players[this.currentTurnIdx] || this.players[0];
+  banner.textContent = `🎯 ${active.name}'s Turn — Shared Word`;
+
+  board.innerHTML = this.players
+    .map((p, idx) => {
+      const isTurn = idx === this.currentTurnIdx && this.roundState === "playing";
+      return `
+        <div class="rounded-xl px-2.5 py-1.5 text-xs border ${
+          isTurn
+            ? "bg-[#f6c257] text-[#0a1c1b] border-[#fff4da] font-extrabold"
+            : "bg-[#173a33] text-[#fff4da] border-[#4c7052]/60 font-semibold"
+        }">
+          ${this.escapeHtml(p.name)}: <span class="font-word">${p.score}</span> (${p.wins}W)
+        </div>`;
+    })
+    .join("");
+}
+
+
+getInviteUrl() {
+  const url = new URL(window.location.href);
+  if (this.remoteRoomCode) {
+    url.searchParams.set("room", this.remoteRoomCode);
+  } else {
+    url.searchParams.delete("room");
+  }
+  return url.toString();
+}
+
+async createRemoteRoom() {
+  const [word, hint] = this.pickWord();
+  const res = await fetch("/api/rooms", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: this.playerName,
+      day: this.holidayDay,
+      difficulty: this.difficulty,
+      word,
+      hint,
+      maxMisses: this.difficulty === "Easy" ? 8 : this.difficulty === "Medium" ? 6 : 5
+    })
+  });
+  if (!res.ok) throw new Error("Create room failed");
+  const data = await res.json();
+  this.remoteSeat = data.seat;
+  this.applyRemoteRoom(data.room);
+  this.startRemotePolling();
+  this.copyToClipboard(this.getInviteUrl());
+  this.showToast(`Room ${this.remoteRoomCode} created — invite link copied!`);
+}
+
+async joinRemoteRoom(code) {
+  const cleanCode = String(code || "").trim().toUpperCase();
+  if (!cleanCode) {
+    this.showToast("Enter the six-character room code first.");
+    return;
+  }
+  const res = await fetch(`/api/rooms/${encodeURIComponent(cleanCode)}/join`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: this.playerName, seat: this.remoteSeat })
+  });
+  if (!res.ok) {
+    this.showToast("Room not found or expired.");
+    return;
+  }
+  const data = await res.json();
+  this.remoteSeat = data.seat;
+  this.gameMode = "remote";
+  this.syncSelectorsUI();
+  this.applyRemoteRoom(data.room);
+  this.startRemotePolling();
+  this.switchScene("game");
+}
+
+applyRemoteRoom(room) {
+  const prevState = this.roundState;
+  this.remoteRoomCode = room.code;
+  this.gameMode = "remote";
+  this.syncSelectorsUI();
+  this.remoteVersion = room.version;
+  this.holidayDay = room.day;
+  this.difficulty = room.difficulty;
+  this.word = room.word;
+  this.hint = room.hint;
+  this.maxMisses = room.maxMisses;
+  this.misses = room.misses;
+  this.guessed = new Set(room.guessed || []);
+  this.roundState = room.roundState;
+  this.currentTurnIdx = room.currentTurnIdx;
+  this.players = Array.isArray(room.players) ? room.players : [];
+
+  const me = this.players[this.remoteSeat];
+  if (me) {
+    this.score = me.score;
+    this.wins = me.wins;
+    this.streak = me.streak || 0;
+    this.playerName = me.name || this.playerName;
+    this.headerPlayerName.textContent = this.playerName;
+  }
+  this.statusMessage.textContent = room.lastAction || "Your shared Christmas round is ready!";
+
+  this.wordCard.classList.toggle("final-chance-glow", (this.maxMisses - this.misses) === 1 && this.roundState === "playing");
+  this.roundEndPanel.classList.toggle("hidden", this.roundState === "playing");
+  this.keyboardEl.querySelectorAll(".key-btn").forEach((btn) => {
+    const used = this.guessed.has(btn.dataset.letter);
+    const myTurn = this.roundState === "playing" && this.remoteSeat === this.currentTurnIdx;
+    btn.disabled = used || !myTurn;
+  });
+
+  if (prevState === "playing" && this.roundState === "won") {
+    this.fx.burstConfetti();
+    this.audio.playSfx("win");
+    this.checkEasterEgg(this.word, this.streak);
+    this.checkFinaleCelebration();
+  } else if (prevState === "playing" && this.roundState === "lost") {
+    this.audio.playSfx("lose");
+  }
+
+  this.updateHud();
+  this.renderWordAndChances();
+  this.renderMultiScoreboard();
+}
+
+startRemotePolling() {
+  clearInterval(this.remotePollTimer);
+  if (!this.remoteRoomCode) return;
+  this.remotePollTimer = setInterval(async () => {
+    if (document.hidden || !this.remoteRoomCode) return;
+    const res = await fetch(`/api/rooms/${encodeURIComponent(this.remoteRoomCode)}`, { cache: "no-store" });
+    if (!res.ok) return;
+    const { room } = await res.json();
+    if (room.version !== this.remoteVersion) {
+      this.applyRemoteRoom(room);
+    }
+  }, 1200);
+}
+
+bindFinaleEvents() {
+      const wrap = document.getElementById("finale-celebration-wrap");
+      const closeBtn = document.getElementById("close-finale-btn");
+      const reopenBtn = document.getElementById("reopen-finale-btn");
+
+      closeBtn?.addEventListener("click", () => {
+        wrap?.classList.add("hidden");
+      });
+
+      reopenBtn?.addEventListener("click", () => {
+        if (!wrap) return;
+        wrap.classList.remove("hidden");
+        this.fx.burstConfetti();
+        this.fx.flickSnowBurst();
+      });
+    }
+
+    checkFinaleCelebration() {
+      if (this.wins < 15) return;
+
+      const wrap = document.getElementById("finale-celebration-wrap");
+      const reopenBtn = document.getElementById("reopen-finale-btn");
+      reopenBtn?.classList.remove("hidden");
+
+      const firstTime = localStorage.getItem(this.finaleUnlockedKey) !== "1";
+      wrap?.classList.remove("hidden");
+
+      if (firstTime) {
+        localStorage.setItem(this.finaleUnlockedKey, "1");
+        this.fx.burstConfetti();
+        this.fx.flickSnowBurst();
+        setTimeout(() => this.fx.flickSnowBurst(), 550);
+        this.audio.playSfx("win");
+        this.showToast("🎄 15 words guessed! Bonus videos unlocked above the music bar!");
+      }
+    }
       escapeHtml(str) {
         return String(str)
           .replace(/&/g, "&amp;")
@@ -1401,6 +4297,8 @@ const SCORE_API_URL = "/api/scores"; // Same-origin: works through the Cloudflar
     window.addEventListener("DOMContentLoaded", () => {
       new ChristmasWordApp();
     });
+
+ 
   </script>
 </body>
 </html>
